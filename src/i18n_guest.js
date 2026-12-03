@@ -299,3 +299,6 @@ Object.assign(L.en, { gl_back: "Back to the globe", gl_home: "Reset", gl_hover: 
   gl_hint: "Globe: click a country to zoom in and split it into regions. Click a region to filter the whole site by it. Esc or \"Back to the globe\" goes back.",
   gl_aria: "Spinning globe: countries shaded by number of guests",
   i_xarita: "Guests on the globe: the darker the colour, the more guests came from there. Click a country to zoom in and see its regions. Below is the map of Uzbekistan's provinces." });
+Object.assign(L.uz, { img_hero: "Oromgoh.uz — Chorvoq suv ombori bo'yi, Chimyon tog'lari etagi", img_taom: "Ayvonda o'zbekona kechki ovqat: palov, shashlik, tandir non" });
+Object.assign(L.ru, { img_hero: "Oromgoh.uz — берег Чарвакского водохранилища, у подножия Чимгана", img_taom: "Узбекский ужин на террасе: плов, шашлык, лепёшки из тандыра" });
+Object.assign(L.en, { img_hero: "Oromgoh.uz — on the shore of Charvak reservoir, at the foot of Chimgan", img_taom: "Uzbek dinner on the terrace: plov, shashlik, tandir bread" });

@@ -123,6 +123,7 @@ select.sm{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1
 .gl-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:baseline;text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:6px 8px;cursor:pointer}
 .gl-row:hover{background:var(--bg)}.gl-row[aria-pressed="true"]{border-color:var(--lapis);background:var(--lapis-soft)}
 .gl-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gl-row b{font-family:var(--mono);font-variant-numeric:tabular-nums}.gl-row small{color:var(--muted);font-family:var(--mono)}
+
 /* ===== Mehmonlar sayti ===== */
 /* ===== mehmonlar sayti: navigatsiya ===== */
 [data-local]{display:none}.local-mode [data-local]{display:block}
@@ -395,6 +396,21 @@ body::before{background:var(--panel)}
   .tb-l{flex-wrap:wrap;gap:4px 12px}
   .tb-title p{display:none}
 }
+
+/* ===== rasmlar (Gemini) ===== */
+.g-auth-hero{background:linear-gradient(165deg,rgba(14,32,72,.55),rgba(6,22,40,.82)),url(img/oromgoh.webp) center/cover no-repeat;color:#fff;min-height:420px;justify-content:flex-end}
+.g-auth-hero .tb-brand,.g-auth-hero p,.g-auth-hero li{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.g-banner{margin:0;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:21/7;background:var(--line)}
+.g-banner.home{aspect-ratio:21/6}.g-banner.tall{aspect-ratio:16/6}
+.g-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.g-banner figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;color:#fff;font-weight:600;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+@media (max-width:600px){.g-banner,.g-banner.home,.g-banner.tall{aspect-ratio:16/9}}
+.br-type{flex-direction:column!important;padding:0!important;overflow:hidden;position:relative}
+.br-type input{position:absolute;top:10px;left:10px;margin:0!important;z-index:1;width:18px!important;height:18px}
+.br-type .br-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.br-type span{padding:10px 12px 12px}
+.g-card.has-img{padding-top:0}.g-card-img{margin:0 -16px 6px;width:calc(100% + 32px);max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0;display:block}
+.gate-photo{height:120px;margin:-28px -28px 8px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;background:linear-gradient(transparent 40%,var(--panel)),url(img/qabulxona.webp) center 35%/cover no-repeat}
 </style>
 
 <div class="gsite" id="gsite" hidden>

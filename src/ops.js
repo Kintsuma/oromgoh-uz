@@ -284,7 +284,7 @@ async function saveCred(login, pass, rol) {
 const normLogin = s => String(s || '').trim().toLowerCase();
 const loginOk = s => /^[a-z0-9._-]{3,20}$/.test(s);
 const passOk = s => s.length >= 8 && /[A-Za-zА-Яа-яЁё]/.test(s) && /\d/.test(s);
-const gate = html => { $('gate').hidden = false; $('gate-card').innerHTML = `<div class="gate-brand"><b>Oromgoh<span>.uz</span></b><small>${t('brand_sub')}</small></div>` + html + `<p class="gate-back"><button type="button" class="linkbtn" data-gate-back="1">← ${t('gate_back')}</button></p>`; };
+const gate = html => { $('gate').hidden = false; $('gate-card').innerHTML = `<div class="gate-photo" aria-hidden="true"></div><div class="gate-brand"><b>Oromgoh<span>.uz</span></b><small>${t('brand_sub')}</small></div>` + html + `<p class="gate-back"><button type="button" class="linkbtn" data-gate-back="1">← ${t('gate_back')}</button></p>`; };
 $('gate-card').addEventListener('click', e => { if (e.target.closest('[data-gate-back]')) { try { location.hash = 'mehmon'; } catch (x) { enterGuest(); } } });
 const gmsg = (key, v, cls = 'err') => { const el = $('g-msg'); if (el) { el.className = 'formmsg ' + cls; el.textContent = key ? t(key, v) : ''; } };
 let IS_OWNER = false, GSTATE = 'loading', FAILS = 0, WAIT_UNTIL = 0, LVL = null, IS_MGR = false;

@@ -339,6 +339,10 @@ const GGROUPS = [['gg_money', ['hamyon']], ['gg_stay', ['bron', 'qulayliklar']],
 const GBOTTOM = ['bosh', 'hamyon', 'bron', 'taomnoma', 'profil'];
 const uidN = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const arr = x => Array.isArray(x) ? x : [];
+/* Gemini'da yaratilgan rasmlar (img/ papkasi) */
+const GIMG = { hero: 'img/oromgoh.webp', taom: 'img/taom.webp', rooms: ['img/xona-standart.webp', 'img/xona-oilaviy.webp', 'img/xona-lyuks.webp'] };
+const roomImg = (r, i) => { const n = String(r.nom || '').toLowerCase(); return /oila|family|сем/.test(n) ? GIMG.rooms[1] : /lyuks|lux|люкс|suite/.test(n) ? GIMG.rooms[2] : /standart|standard|станд/.test(n) ? GIMG.rooms[0] : GIMG.rooms[Math.min(i, 2)]; };
+const amenImg = a => { const n = (a.nom + ' ' + (a.matn || '')).toLowerCase(); return /basseyn|pool|бассейн/.test(n) && !/spa|hammom/.test(n) ? 'img/basseyn.webp' : /spa|hammom|massaj|сауна/.test(n) ? 'img/spa.webp' : /sayr|tog'|hik|поход/.test(n) && !/qayiq/.test(n) ? 'img/sayr.webp' : /qayiq|suv ombori|boat/.test(n) ? 'img/oromgoh.webp' : /restoran|taom|ovqat/.test(n) ? 'img/taom.webp' : ''; };
 const ROOM_DEF = [{ nom: 'Standart', k: 1, matn: '2 kishilik, tog' + "'" + 'ga qaragan' }, { nom: 'Oilaviy', k: 1.3, matn: '4 kishilik, ikki xonali' }, { nom: 'Lyuks', k: 1.8, matn: 'suv ombori manzarasi, alohida ayvon' }];
 const roomTypes = () => { const r = (KAT.sozlama || {}).turlar; return (Array.isArray(r) && r.length ? r : ROOM_DEF).map(x => ({ nom: String(x.nom || ''), k: +x.k > 0 ? +x.k : 1, matn: String(x.matn || '') })); };
 const stPill = h => `<span class="pill gst-${h}">${t('gs_' + h)}</span>`;
@@ -413,6 +417,7 @@ function gHome(w, nmx) {
     if (k === 'yordam') { const n = arr(p.xabarlar).filter(m => m.javob && daysBetween(String(m.javobAt || '').slice(0, 10), td) <= 5).length; return n ? `<b class="badge">${n}</b>` : ''; }
     return ''; };
   return `<section class="g-hello"><h1>${t('g_hi', { x: esc(nmx.split(/\s+/)[0] || '') })}</h1><span class="pill tier t${w.tier.idx}">${t('g_tier_chip', { t: esc(w.tier.nom), c: w.tier.ch })}</span></section>
+    <figure class="g-banner home"><img src="${GIMG.hero}" alt="${esc(t('img_hero'))}"><figcaption>${t('img_hero')}</figcaption></figure>
     ${walletCard(w, true)}
     <div class="g-search"><label for="g-sq" class="sr">${t('g_search')}</label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="g-sq" type="search" placeholder="${esc(t('g_search_ph'))}" autocomplete="off"><div class="g-sres" id="g-sres"></div></div>
     ${ns.length ? `<section class="g-notes"><h2>${t('g_notes')}</h2>${ns.slice(0, 5).map(([c, txt, k]) => `<button type="button" class="g-note n-${c}" data-go-g="${k}"><span>${esc(txt)}</span><span aria-hidden="true">›</span></button>`).join('')}</section>` : ''}
@@ -438,7 +443,7 @@ function gSection(w) {
         <label for="br-ket">${t('bron_ket')}<input id="br-ket" type="date" min="${addDays(td, 1)}" value="${esc(GBR.ket || addDays(td, 10))}"></label>
         <label for="br-katta">${t('bron_katta')}<input id="br-katta" type="number" min="1" max="10" value="${GBR.katta || 2}"></label>
         <label for="br-bola">${t('bron_bola')}<input id="br-bola" type="number" min="0" max="10" value="${GBR.bola ?? 0}"></label>
-        <fieldset class="br-types"><legend>${t('bron_tur')}</legend>${types.map((r, i) => `<label class="br-type"><input type="radio" name="br-tur" value="${i}" ${(GBR.tur || 0) === i ? 'checked' : ''}><span><b>${esc(r.nom)}</b><small>${esc(r.matn)}</small><small>${t('bron_k', { s: som(Math.round(soz().narx * r.k)) })}</small></span></label>`).join('')}</fieldset>
+        <fieldset class="br-types"><legend>${t('bron_tur')}</legend>${types.map((r, i) => `<label class="br-type"><input type="radio" name="br-tur" value="${i}" ${(GBR.tur || 0) === i ? 'checked' : ''}><img class="br-img" src="${roomImg(r, i)}" alt="" loading="lazy"><span><b>${esc(r.nom)}</b><small>${esc(r.matn)}</small><small>${t('bron_k', { s: som(Math.round(soz().narx * r.k)) })}</small></span></label>`).join('')}</fieldset>
         <label for="br-izoh" class="full">${t('bron_izoh')}<input id="br-izoh" maxlength="140" value="${esc(GBR.izoh || '')}" placeholder="${esc(t('bron_izoh_ph'))}"></label>
         <div class="br-est full" id="br-est"></div>
         <button type="submit" class="btn primary big-btn">${t('bron_send')}</button><span class="formmsg" id="br-msg" role="status"></span>
@@ -456,7 +461,7 @@ function gSection(w) {
       <span class="hint cart-w">${jami > w.balans ? t('cart_low', { s: som(w.balans) }) : t('cart_ok', { s: som(w.balans - jami) })}</span>
       <button type="submit" class="btn primary big-btn" ${jami > w.balans ? 'disabled' : ''}>${t('cart_send')}</button><button type="button" class="btn" id="cart-clear">${t('cart_clear')}</button><span class="formmsg" id="ord-msg" role="status"></span></form></section>` : '';
     const cbar = lines.length ? `<a class="cart-bar" href="#cart" id="cart-jump"><span>${t('cart_bar', { n: cartCount() })}</span><b>${som(jami)}</b></a>` : '';
-    return `<section class="g-body">${menu}</section>${cart}${cbar}
+    return `<figure class="g-banner"><img src="${GIMG.taom}" alt="${esc(t('img_taom'))}" loading="lazy"><figcaption>${t('img_taom')}</figcaption></figure><section class="g-body">${menu}</section>${cart}${cbar}
       <section class="g-body"><h2>${t('ord_mine')}</h2>${orders.length ? `<div class="g-list">${orders.map(o => `<div class="g-row"><span>${esc(String(o.at || '').slice(0, 16).replace('T', ' '))} ${stPill(o.holat)}<br><small>${esc(o.items.map(i => `${i.nom} × ${i.soni}`).join(', '))}${o.joy ? ' · ' + esc(o.joy) : ''}</small></span><b>${som(o.jami)}</b></div>`).join('')}</div>` : `<p class="empty">${t('e_ord')}</p>`}</section>`;
   }
   if (GTAB === 'aksiyalar') {
@@ -474,11 +479,11 @@ function gSection(w) {
   }
   if (GTAB === 'qulayliklar') {
     const q = KAT.qulayliklar || [];
-    return q.length ? `<div class="g-cards">${q.map(a => `<article class="g-card"><h3>${esc(a.nom)}</h3><p>${esc(a.matn || '')}</p><small>${a.vaqt ? esc(a.vaqt) + ' · ' : ''}<span class="pill ${a.pullik ? 'st-bron' : 'st-oromgohda'}">${t(a.pullik ? 'q_paid' : 'q_free')}</span></small>${a.pullik ? `<button type="button" class="btn sm" data-ask="${esc(a.nom)}">${t('q_ask')}</button>` : ''}</article>`).join('')}</div>` : `<p class="empty">${t('e_amen')}</p>`;
+    return q.length ? `<div class="g-cards">${q.map(a => `<article class="g-card ${amenImg(a) ? 'has-img' : ''}">${amenImg(a) ? `<img class="g-card-img" src="${amenImg(a)}" alt="" loading="lazy">` : ''}<h3>${esc(a.nom)}</h3><p>${esc(a.matn || '')}</p><small>${a.vaqt ? esc(a.vaqt) + ' · ' : ''}<span class="pill ${a.pullik ? 'st-bron' : 'st-oromgohda'}">${t(a.pullik ? 'q_paid' : 'q_free')}</span></small>${a.pullik ? `<button type="button" class="btn sm" data-ask="${esc(a.nom)}">${t('q_ask')}</button>` : ''}</article>`).join('')}</div>` : `<p class="empty">${t('e_amen')}</p>`;
   }
   if (GTAB === 'haqida') {
     const U = MAPS.uz;
-    return `<div class="about-g"><section class="g-card-l"><p>${t('ab_text')}</p>
+    return `<figure class="g-banner tall"><img src="${GIMG.hero}" alt="${esc(t('img_hero'))}" loading="lazy"><figcaption>${t('img_hero')}</figcaption></figure><div class="about-g"><section class="g-card-l"><p>${t('ab_text')}</p>
         <dl class="facts"><div><dt>${t('ab_addr_l')}</dt><dd>${t('ab_addr')}</dd></div><div><dt>${t('ab_in_l')}</dt><dd>14:00</dd></div><div><dt>${t('ab_out_l')}</dt><dd>12:00</dd></div><div><dt>${t('ab_rooms_l')}</dt><dd>${t('ab_rooms')}</dd></div><div><dt>${t('ab_rec_l')}</dt><dd>${t('ab_rec')}</dd></div></dl></section>
       <section class="g-card-l"><svg class="map gmap" viewBox="0 0 ${U.w} ${U.h}" role="img" aria-label="${esc(t('ab_map'))}">${U.nb.map(d => `<path class="nb" d="${d}"></path>`).join('')}${U.r.map(r => `<path class="c" d="${r.p}"></path>`).join('')}<g class="resort"><circle r="8" cx="${U.resort.x}" cy="${U.resort.y}"></circle><text x="${U.resort.x + 11}" y="${U.resort.y - 11}">Oromgoh.uz</text></g></svg><p class="hint">${t('ab_map')}</p></section></div>
       <section class="g-body"><h2>${t('ab_rules_h')}</h2><ul class="rules">${[1, 2, 3, 4, 5].map(i => `<li>${t('ab_rule' + i)}</li>`).join('')}</ul></section>`;

@@ -54,6 +54,7 @@ src/data/           statistika kubi, model koeffitsientlari, klasterlar, xarital
 scripts/            datasetni kengaytirish (kengaytir.py, dunyo.py), boyitish, modellar (Python), xaritalar (build_maps.js, build_world.js)
 data/               oromgoh_dataset.zip — kengaytirilgan dataset
 docs/               rollar va kirish huquqlari jadvali
+img/                sayt rasmlari (Google Gemini'da yaratilgan): oromgoh, xonalar, basseyn, SPA, taomlar, sayr, qabulxona
 ```
 
 O'zgartirishdan keyin saytni qayta yig'ish:
