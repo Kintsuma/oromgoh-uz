@@ -152,6 +152,7 @@ function renderOps() {
   const leavingToday = GUESTS.filter(g => g.holat === 'oromgohda' && g.ketish && g.ketish <= td);
   const inside = GUESTS.filter(g => g.holat === 'oromgohda');
   const cnt = { toza: 0, iflos: 0, band: 0 }; ROOMS.forEach(r => cnt[roomState(r)]++);
+  if (typeof renderOcc === 'function') renderOcc();
   $('op-kpis').innerHTML = `
     <div class="kpi lead"><span class="lbl">${t('k_inside')}</span><b>${fmt(inside.length)}</b><small>${t('k_inside_s', { n: fmt(cnt.band) })}</small></div>
     <div class="kpi"><span class="lbl">${t('k_in_today')}</span><b>${fmt(comingToday.length)}</b><small>${td}</small></div>

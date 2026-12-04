@@ -4,7 +4,7 @@
 const isStaffHash = h => h === 'xodim' || (!!h && h !== 'mehmon' && !!document.querySelector(`.view[data-view="${h}"]`));
 let GMODE = !isStaffHash(location.hash.slice(1)), STAFF_OK = false, INIT_FAILED = false;
 const DEF_SOZ = { narx: 450000, muddatOy: 12, darajalar: [{ nom: 'Bronza', min: 0, ch: 0 }, { nom: 'Kumush', min: 3, ch: 5 }, { nom: 'Oltin', min: 6, ch: 10 }, { nom: 'Platina', min: 10, ch: 15 }] };
-let KAT = { sozlama: null, aksiyalar: [], menyu: [], qulayliklar: [] };
+let KAT = { sozlama: null, aksiyalar: [], menyu: [], qulayliklar: [], sharhlar: [] };
 let CLIENTS = {}, WALLETS = {};
 const MENU_TUR = ['nonushta', 'tushlik', 'kechki', 'ichimlik', 'shirinlik'];
 const PAY_USUL = ['naqd', 'karta', 'otkazma'];
@@ -24,11 +24,11 @@ function walletCalc(w) {
   const left = muddat ? daysBetween(td, muddat) : null, expired = !!muddat && left < 0;
   return { balans, kunlik, narx: s.narx, tier, kunlar: expired || !kunlik ? 0 : Math.floor(balans / kunlik), muddat, left, expired, soon: !!muddat && left >= 0 && left <= 30 };
 }
-const som = n => `${fmt(n || 0)} ${t('som')}`;
+const som = n => money(n);
 
 /* ---- katalog (aksiyalar, menyu, qulayliklar, sozlama) ---- */
 function katFromSnap(s) {
-  const o = { sozlama: null, aksiyalar: [], menyu: [], qulayliklar: [] };
+  const o = { sozlama: null, aksiyalar: [], menyu: [], qulayliklar: [], sharhlar: [] };
   s.docs.forEach(d => { const v = d.data() || {}; if (d.id === 'sozlama') o.sozlama = v; else if (d.id in o) o[d.id] = Array.isArray(v.list) ? v.list : []; });
   return o;
 }
@@ -59,7 +59,7 @@ function renderClients() {
   if (!UNLOCKED || ROLE === 'tozalovchi' || !$('client-list')) return;
   const ids = Object.keys(CLIENTS), td = today();
   const pend = ids.filter(id => CLIENTS[id] && CLIENTS[id].sorov && +CLIENTS[id].sorov.summa > 0);
-  const allPend = pend.length + reqItems('bronlar', b => b.holat === 'kutilmoqda').length + reqItems('buyurtmalar', o => o.holat === 'kutilmoqda').length + reqItems('xabarlar', m => !m.javob).length;
+  const allPend = pend.length + reqItems('bronlar', b => b.holat === 'kutilmoqda').length + reqItems('buyurtmalar', o => o.holat === 'kutilmoqda').length + reqItems('xabarlar', m => !m.javob).length + pendingExtra();
   $('tu-badge').hidden = !allPend; $('tu-badge').textContent = allPend;
   let jami = 0, soon = 0; ids.forEach(id => { const c = walletCalc(WALLETS[id]); jami += c.balans; if (c.soon) soon++; });
   $('cl-kpis').innerHTML = `
@@ -76,7 +76,7 @@ function renderClients() {
     clAct(async () => { await walletOp(id, +q.summa, t('tx_topup') + ' · ' + t('pay_' + q.usul)); await DB.doc('mijozlar/' + id).update({ sorov: null, sorovHal: { holat: 'qabul', summa: +q.summa, at: nowIso() } }); }, 'cl_done_add', { s: som(q.summa), x: CLIENTS[id].ism }); });
   $('topup-list').querySelectorAll('[data-tu-no]').forEach(b => b.onclick = () => { const id = b.dataset.tuNo, q = CLIENTS[id].sorov;
     clAct(() => DB.doc('mijozlar/' + id).update({ sorov: null, sorovHal: { holat: 'rad', summa: +q.summa, at: nowIso() } })); });
-  renderGuestReqs();
+  renderGuestReqs(); renderGuestReqs2(); renderOcc();
   const qq = ($('cl-q').value || '').trim().toLowerCase();
   const list = ids.filter(id => { const c = CLIENTS[id] || {}; return !qq || [c.ism, c.login, c.tel].some(x => String(x || '').toLowerCase().includes(qq)); })
     .sort((a, b) => String(CLIENTS[a].ism).localeCompare(String(CLIENTS[b].ism)));
@@ -253,7 +253,7 @@ function renderG() {
   if (GSTAGE === 'outside') { M.innerHTML = `<div class="g-auth-card solo"><h2>${t('g_out_h')}</h2><p>${t('g_out_p')}</p></div>`; return; }
   if (GSTAGE === 'register' || GSTAGE === 'reset') {
     const reset = GSTAGE === 'reset', p = GPROF || {};
-    M.innerHTML = gAuthCard(`<h2>${t(reset ? 'g_reset_h' : 'g_reg_h')}</h2><p class="g-sub">${t(reset ? 'g_reset_p' : 'g_reg_p')}</p>
+    M.innerHTML = (reset ? (x => x) : gLanding)(gAuthCard(`<h2>${t(reset ? 'g_reset_h' : 'g_reg_h')}</h2><p class="g-sub">${t(reset ? 'g_reset_p' : 'g_reg_p')}</p>
       <form id="gg-form" class="gform" novalidate>
         ${gin('gg-ism', 'g_ism', 'text', 'name', `maxlength="60" value="${esc(p.ism || '')}"`)}${gin('gg-tel', 'g_tel', 'tel', 'tel', `maxlength="20" placeholder="+998 90 123 45 67" value="${esc(p.tel || '')}"`)}
         ${gin('gg-login', 'gt_login_new', 'text', 'username', `maxlength="20" autocapitalize="none" spellcheck="false" value="${esc((GCRED && GCRED.login) || p.login || '')}"`)}<span></span>
@@ -261,8 +261,8 @@ function renderG() {
         <ul class="pwchk" id="gg-chk" aria-live="polite">${['pw_len', 'pw_let', 'pw_dig', 'pw_same'].map(k => `<li data-k="${k}">${t(k)}</li>`).join('')}</ul>
         <button class="btn primary big-btn" type="submit">${t(reset ? 'g_reset_btn' : 'g_reg_btn')}</button><span class="formmsg" id="gg-msg" role="status"></span>
       </form>
-      <p class="g-switch">${t(reset ? 'g_remember' : 'g_have')} <button type="button" class="linkbtn" id="gg-tologin">${t(reset ? 'g_back_login' : 'g_have_btn')}</button></p>`);
-    wireGPw(); $('gg-tologin').onclick = () => { GSTAGE = 'login'; renderG(); };
+      <p class="g-switch">${t(reset ? 'g_remember' : 'g_have')} <button type="button" class="linkbtn" id="gg-tologin">${t(reset ? 'g_back_login' : 'g_have_btn')}</button></p>`));
+    wireGPw(); wireLanding(); $('gg-tologin').onclick = () => { GSTAGE = 'login'; renderG(); };
     $('gg-form').addEventListener('submit', async e => {
       e.preventDefault();
       const ism = $('gg-ism').value.trim().slice(0, 60), tel = $('gg-tel').value.trim().slice(0, 20), login = normLogin($('gg-login').value), p1 = $('gg-pass').value, p2 = $('gg-pass2').value;
@@ -276,20 +276,20 @@ function renderG() {
         const prev = GPROF || {};
         await DB.doc('mijozlar/' + UID).set({ ism, tel, login, createdAt: prev.createdAt || nowIso(), sorov: prev.sorov || null, sorovHal: prev.sorovHal || null });
         try { sessionStorage.setItem('kt_g', UID); } catch (x) {}
-        GSTAGE = 'in'; renderG(); window.scrollTo(0, 0);
+        gAfterLogin();
       } catch (err) { btn.disabled = false; ggmsg(err && err.code === 'invalid_argument' ? 'g_no_write' : 'a_fail'); }
     });
     return;
   }
   if (GSTAGE === 'login') {
-    M.innerHTML = gAuthCard(`<h2>${t('g_login_h')}</h2><p class="g-sub">${t('g_login_p')}</p>
+    M.innerHTML = gLanding(gAuthCard(`<h2>${t('g_login_h')}</h2><p class="g-sub">${t('g_login_p')}</p>
       ${GCRED ? '' : `<p class="notice-s">${t('g_no_acc')}</p>`}
       <form id="gg-form" class="gform one" novalidate>
         ${gin('gg-login', 'gt_login', 'text', 'username', 'maxlength="20" autocapitalize="none" spellcheck="false"')}${gin('gg-pass', 'gt_pass', 'password', 'current-password')}
         <button class="btn primary big-btn" type="submit">${t('gt_enter')}</button><span class="formmsg" id="gg-msg" role="status"></span>
       </form>
-      <p class="g-switch">${t('g_no_have')} <button type="button" class="linkbtn" id="gg-toreg">${t('g_no_have_btn')}</button>${GCRED ? ` · <button type="button" class="linkbtn" id="gg-forgot">${t('gt_forgot')}</button>` : ''}</p>`);
-    wireGPw();
+      <p class="g-switch">${t('g_no_have')} <button type="button" class="linkbtn" id="gg-toreg">${t('g_no_have_btn')}</button>${GCRED ? ` · <button type="button" class="linkbtn" id="gg-forgot">${t('gt_forgot')}</button>` : ''}</p>`));
+    wireGPw(); wireLanding();
     $('gg-toreg').onclick = () => { GSTAGE = GCRED ? 'reset' : 'register'; renderG(); };
     if ($('gg-forgot')) $('gg-forgot').onclick = () => { GSTAGE = 'reset'; renderG(); };
     $('gg-form').addEventListener('submit', async e => {
@@ -299,7 +299,7 @@ function renderG() {
       if (!login || !pass) return ggmsg('gt_fill');
       if (!GCRED) return ggmsg('g_no_acc');
       const h = await passHash(pass, GCRED.salt, GCRED.iter || 150000);
-      if (login === GCRED.login && h === GCRED.hash) { GFAILS = 0; try { sessionStorage.setItem('kt_g', UID); } catch (x) {} GSTAGE = 'in'; renderG(); window.scrollTo(0, 0); }
+      if (login === GCRED.login && h === GCRED.hash) { GFAILS = 0; try { sessionStorage.setItem('kt_g', UID); } catch (x) {} gAfterLogin(); }
       else { GFAILS++; $('gg-pass').value = ''; if (GFAILS >= 5) { GWAIT = Date.now() + 30000; GFAILS = 0; ggmsg('gt_wait', { s: 30 }); } else ggmsg('gt_wrong', { n: 5 - GFAILS }); }
     });
     return;
@@ -308,7 +308,7 @@ function renderG() {
 }
 
 /* ---- yo'naltirish: #mehmon = bosh sahifa, #g-<bo'lim> = bo'lim (brauzerning "Orqaga" tugmasi ham ishlaydi) ---- */
-const GSECS = ['hamyon', 'bron', 'taomnoma', 'aksiyalar', 'chegirmalar', 'qulayliklar', 'haqida', 'yordam', 'profil'];
+const GSECS = ['hamyon', 'bron', 'taomnoma', 'aksiyalar', 'chegirmalar', 'qulayliklar', 'tadbir', 'sertifikat', 'sharh', 'haqida', 'yordam', 'profil'];
 const tabFromHash = h => { h = String(h || '').replace(/^#/, ''); const k = h.startsWith('g-') ? h.slice(2) : ''; return GSECS.includes(k) ? k : 'bosh'; };
 GTAB = tabFromHash(location.hash);
 function goTab(k) { GTOPUP = false; const h = k === 'bosh' ? 'mehmon' : 'g-' + k; try { if (location.hash === '#' + h) { GTAB = k; renderG(); } else location.hash = h; } catch (e) { GTAB = k; renderG(); } window.scrollTo(0, 0); }
@@ -332,19 +332,26 @@ const GICON = {
   haqida: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/>',
   yordam: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/>',
   profil: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+  tadbir: '<path d="M6 21V11M18 21V11M3 11h18M5 11l2-6h10l2 6M9 21v-5h6v5"/>',
+  sertifikat: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>',
+  sharh: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   bosh: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'
 };
 const gic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${GICON[k] || ''}</svg>`;
-const GGROUPS = [['gg_money', ['hamyon']], ['gg_stay', ['bron', 'qulayliklar']], ['gg_food', ['taomnoma']], ['gg_perks', ['aksiyalar', 'chegirmalar']], ['gg_info', ['haqida', 'yordam', 'profil']]];
+const GGROUPS = [['gg_money', ['hamyon', 'sertifikat']], ['gg_stay', ['bron', 'qulayliklar', 'tadbir']], ['gg_food', ['taomnoma']], ['gg_perks', ['aksiyalar', 'chegirmalar']], ['gg_info', ['haqida', 'sharh', 'yordam', 'profil']]];
 const GBOTTOM = ['bosh', 'hamyon', 'bron', 'taomnoma', 'profil'];
 const uidN = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const arr = x => Array.isArray(x) ? x : [];
 /* Gemini'da yaratilgan rasmlar (img/ papkasi) */
 const GIMG = { hero: 'img/oromgoh.webp', taom: 'img/taom.webp', rooms: ['img/xona-standart.webp', 'img/xona-oilaviy.webp', 'img/xona-lyuks.webp'] };
-const roomImg = (r, i) => { const n = String(r.nom || '').toLowerCase(); return /oila|family|сем/.test(n) ? GIMG.rooms[1] : /lyuks|lux|люкс|suite/.test(n) ? GIMG.rooms[2] : /standart|standard|станд/.test(n) ? GIMG.rooms[0] : GIMG.rooms[Math.min(i, 2)]; };
+const roomImg = (r, i) => { const n = String(r.nom || '').toLowerCase(); return /villa|kottej|cottage|коттедж|вилла|chalet/.test(n) ? 'img/oromgoh.webp' : /oila|family|сем/.test(n) ? GIMG.rooms[1] : /lyuks|lux|люкс|suite/.test(n) ? GIMG.rooms[2] : /standart|standard|станд/.test(n) ? GIMG.rooms[0] : GIMG.rooms[Math.min(i, 2)]; };
 const amenImg = a => { const n = (a.nom + ' ' + (a.matn || '')).toLowerCase(); return /basseyn|pool|бассейн/.test(n) && !/spa|hammom/.test(n) ? 'img/basseyn.webp' : /spa|hammom|massaj|сауна/.test(n) ? 'img/spa.webp' : /sayr|tog'|hik|поход/.test(n) && !/qayiq/.test(n) ? 'img/sayr.webp' : /qayiq|suv ombori|boat/.test(n) ? 'img/oromgoh.webp' : /restoran|taom|ovqat/.test(n) ? 'img/taom.webp' : ''; };
-const ROOM_DEF = [{ nom: 'Standart', k: 1, matn: '2 kishilik, tog' + "'" + 'ga qaragan' }, { nom: 'Oilaviy', k: 1.3, matn: '4 kishilik, ikki xonali' }, { nom: 'Lyuks', k: 1.8, matn: 'suv ombori manzarasi, alohida ayvon' }];
-const roomTypes = () => { const r = (KAT.sozlama || {}).turlar; return (Array.isArray(r) && r.length ? r : ROOM_DEF).map(x => ({ nom: String(x.nom || ''), k: +x.k > 0 ? +x.k : 1, matn: String(x.matn || '') })); };
+const ROOM_DEF = [{ nom: 'Standart', k: 1, matn: "2 kishilik, tog'ga qaragan", m2: 28, kishi: 3, karavot: '1 katta yoki 2 alohida', manzara: "tog' manzarasi" },
+  { nom: 'Oilaviy', k: 1.3, matn: '4 kishilik, ikki xonali', m2: 45, kishi: 5, karavot: '1 katta + 2 alohida', manzara: "bog' va basseyn" },
+  { nom: 'Lyuks', k: 1.8, matn: 'suv ombori manzarasi, alohida ayvon', m2: 60, kishi: 3, karavot: '1 king-size', manzara: 'Chorvoq suv ombori' },
+  { nom: 'Villa', k: 3.2, matn: '2 yotoqxonali kottej, oshxona, mangal, shaxsiy hovli', m2: 120, kishi: 6, karavot: '2 katta + 2 alohida', manzara: "tog' va suv ombori" }];
+const roomTypes = () => { const r = (KAT.sozlama || {}).turlar; return (Array.isArray(r) && r.length ? r : ROOM_DEF).map((x, i) => { const d = ROOM_DEF.find(y => y.nom === x.nom) || ROOM_DEF[Math.min(i, ROOM_DEF.length - 1)];
+  return { nom: String(x.nom || ''), k: +x.k > 0 ? +x.k : 1, matn: String(x.matn || ''), m2: +x.m2 > 0 ? +x.m2 : d.m2, kishi: +x.kishi > 0 ? +x.kishi : d.kishi, karavot: String(x.karavot || d.karavot), manzara: String(x.manzara || d.manzara) }; }); };
 const stPill = h => `<span class="pill gst-${h}">${t('gs_' + h)}</span>`;
 async function profPatch(o) { await DB.doc('mijozlar/' + UID).update(o); }
 
@@ -430,6 +437,7 @@ const cartCount = () => Object.values(GCART).reduce((a, b) => a + b, 0);
 const cartLines = () => (KAT.menyu || []).map((i, k) => ({ ...i, k, soni: GCART[k] || 0 })).filter(i => i.soni > 0);
 
 function gSection(w) {
+  const s2 = gSection2(w); if (s2 !== null) return s2;
   const td = today(), ch = w.tier.ch, dp = n => Math.round(n * (100 - ch) / 100), p = GPROF || {};
   if (GTAB === 'hamyon') {
     const tx = arr((GWAL || {}).tarix).slice().reverse();
@@ -443,12 +451,14 @@ function gSection(w) {
         <label for="br-ket">${t('bron_ket')}<input id="br-ket" type="date" min="${addDays(td, 1)}" value="${esc(GBR.ket || addDays(td, 10))}"></label>
         <label for="br-katta">${t('bron_katta')}<input id="br-katta" type="number" min="1" max="10" value="${GBR.katta || 2}"></label>
         <label for="br-bola">${t('bron_bola')}<input id="br-bola" type="number" min="0" max="10" value="${GBR.bola ?? 0}"></label>
-        <fieldset class="br-types"><legend>${t('bron_tur')}</legend>${types.map((r, i) => `<label class="br-type"><input type="radio" name="br-tur" value="${i}" ${(GBR.tur || 0) === i ? 'checked' : ''}><img class="br-img" src="${roomImg(r, i)}" alt="" loading="lazy"><span><b>${esc(r.nom)}</b><small>${esc(r.matn)}</small><small>${t('bron_k', { s: som(Math.round(soz().narx * r.k)) })}</small></span></label>`).join('')}</fieldset>
+        <label for="br-kichik">${t('lp_baby')}<input id="br-kichik" type="number" min="0" max="5" value="${GBR.kichik ?? 0}"></label>
+        <fieldset class="br-types"><legend>${t('bron_tur')}</legend>${types.map((r, i) => `<label class="br-type"><input type="radio" name="br-tur" value="${i}" ${(GBR.tur || 0) === i ? 'checked' : ''}><img class="br-img" src="${roomImg(r, i)}" alt="" loading="lazy"><span><b>${esc(r.nom)}</b><small>${esc(r.matn)}</small><small>${r.m2} m² · ${t('rm_kishi', { n: r.kishi })} · ${esc(r.manzara)}</small><small>${t('lp_from', { s: som(nightPrice(GBR.kel || addDays(td, 7), r)) })}</small></span></label>`).join('')}</fieldset>
+        <fieldset class="br-add full"><legend>${t('ad_h')}</legend>${ADDONS.map(o => `<label class="chk"><input type="checkbox" name="br-add" value="${o.k}" ${arr(GBR.addons).includes(o.k) ? 'checked' : ''}><span><b>${t('ad_' + o.k)}</b><small>${som(o.narx)} ${t(o.per === 'bir' ? 'ad_once' : 'ad_pp')}</small></span></label>`).join('')}</fieldset>
         <label for="br-izoh" class="full">${t('bron_izoh')}<input id="br-izoh" maxlength="140" value="${esc(GBR.izoh || '')}" placeholder="${esc(t('bron_izoh_ph'))}"></label>
         <div class="br-est full" id="br-est"></div>
         <button type="submit" class="btn primary big-btn">${t('bron_send')}</button><span class="formmsg" id="br-msg" role="status"></span>
       </form><p class="hint">${t('bron_how')}</p></section>
-      <section class="g-body"><h2>${t('bron_mine')}</h2>${list.length ? `<div class="g-list">${list.map(b => `<div class="g-row"><span><b>${esc(b.kel)} → ${esc(b.ket)}</b> ${stPill(b.holat)}<br><small>${esc(b.tur)} · ${t('bron_ppl', { a: b.katta, c: b.bola })} · ≈ ${som(b.taxmin)}${b.xona ? ' · ' + t('g_room', { x: esc(b.xona) }) : ''}</small></span>${b.holat === 'kutilmoqda' ? `<button type="button" class="btn sm" data-br-cancel="${b.id}">${t('w_pend_cancel')}</button>` : ''}</div>`).join('')}</div>` : `<p class="empty">${t('e_bron')}</p>`}</section>`;
+      <section class="g-body"><h2>${t('bron_mine')}</h2>${list.length ? `<div class="g-list">${list.map(b => `<div class="g-row"><span><b>${esc(b.kel)} → ${esc(b.ket)}</b> ${stPill(b.holat)}<br><small>${esc(b.tur)} · ${t('bron_ppl', { a: b.katta, c: b.bola })} · ≈ ${som(b.taxmin)}${b.xona ? ' · ' + t('g_room', { x: esc(b.xona) }) : ''}</small></span>${b.holat === 'kutilmoqda' ? `<button type="button" class="btn sm" data-br-cancel="${b.id}">${t('w_pend_cancel')}</button>` : ''}${b.holat === 'qabul' && b.ket >= td ? checkinForm(b, w) : ''}</div>`).join('')}</div>` : `<p class="empty">${t('e_bron')}</p>`}</section>`;
   }
   if (GTAB === 'taomnoma') {
     const items = KAT.menyu || [], lines = cartLines(), jami = lines.reduce((a, i) => a + dp(+i.narx || 0) * i.soni, 0);
@@ -529,15 +539,16 @@ function wireSection(w) {
   });
   /* bron */
   if ($('br-form')) {
-    const read = () => { GBR = { kel: $('br-kel').value, ket: $('br-ket').value, katta: +$('br-katta').value, bola: +$('br-bola').value, tur: +((M.querySelector('[name=br-tur]:checked') || {}).value || 0), izoh: $('br-izoh').value }; };
-    const est = () => { read(); const e = brEstimate(w); $('br-est').innerHTML = e.n > 0 ? `<span>${t('bron_est', { n: e.n, t: esc(e.r.nom), a: e.a, c: e.c })}${w.tier.ch ? ' · ' + t('w_rate_d', { c: w.tier.ch }) : ''}</span><b>≈ ${som(e.sum)}</b><small>${e.sum <= w.balans ? t('bron_cov') : t('bron_nocov', { s: som(e.sum - w.balans) })}</small>` : `<span>${t('bron_dates')}</span>`; };
+    const read = () => { GBR = { kel: $('br-kel').value, ket: $('br-ket').value, katta: +$('br-katta').value, bola: +$('br-bola').value, kichik: +$('br-kichik').value || 0, tur: +((M.querySelector('[name=br-tur]:checked') || {}).value || 0), izoh: $('br-izoh').value, addons: [...M.querySelectorAll('[name=br-add]:checked')].map(x => x.value) }; };
+    const est = () => { read(); const q = quote(GBR, w.tier.ch); $('br-est').innerHTML = quoteHtml(q, w.tier.ch) + (q.n ? `<small>${q.total <= w.balans ? t('bron_cov') : t('bron_nocov', { s: som(q.total - w.balans) })}</small>` : ''); };
     $('br-form').addEventListener('input', est); est();
     $('br-form').addEventListener('submit', async e => {
-      e.preventDefault(); read(); const x = brEstimate(w), td = today();
+      e.preventDefault(); read(); const q = quote(GBR, w.tier.ch), x = { ...brEstimate(w), sum: q.total }, td = today();
+      if (q.over) return say('br-msg', 'err', 'qt_over', { n: q.r.kishi });
       if (!GBR.kel || GBR.kel < td) return say('br-msg', 'err', 'bron_bad_kel');
       if (!(x.n > 0) || x.n > 60) return say('br-msg', 'err', 'bron_bad_ket');
       if (!(x.a >= 1 && x.a <= 10) || x.c > 10) return say('br-msg', 'err', 'bron_bad_ppl');
-      const b = { id: uidN(), kel: GBR.kel, ket: GBR.ket, katta: x.a, bola: x.c, tur: x.r.nom, izoh: String(GBR.izoh || '').slice(0, 140), taxmin: x.sum, holat: 'kutilmoqda', at: nowIso() };
+      const b = { id: uidN(), kel: GBR.kel, ket: GBR.ket, katta: x.a, bola: x.c, tur: x.r.nom, kichik: q.kk, qoshimcha: q.add.map(a => a[0]), taklif: q.best ? q.best.k : '', izoh: String(GBR.izoh || '').slice(0, 140), taxmin: x.sum, holat: 'kutilmoqda', at: nowIso() };
       try { await profPatch({ bronlar: arr((GPROF || {}).bronlar).concat([b]).slice(-20) }); GBR = {}; say('br-msg', 'ok', 'bron_sent'); renderG(); } catch (err) { say('br-msg', 'err', wrErr(err)); }
     });
   }
@@ -573,6 +584,7 @@ function wireSection(w) {
   });
   if ($('pf-pass')) $('pf-pass').onclick = () => { GSTAGE = 'reset'; renderG(); window.scrollTo(0, 0); };
   if ($('pf-out')) $('pf-out').onclick = () => $('g-out').click();
+  wireSection2();
 }
 
 /* ---- demo: namuna mijozlar ---- */
@@ -585,7 +597,10 @@ function demoGuests(rnd, pick, NM_) {
     const b0 = i === 1 ? [{ id: 'db1', kel: addDays(td, 12), ket: addDays(td, 16), katta: 2, bola: 2, tur: 'Oilaviy', izoh: 'Bolalar uchun qo\'shimcha karavot', taxmin: 3159000, holat: 'kutilmoqda', at: `${td}T07:55:00.000Z` }] : i === 8 ? [{ id: 'db2', kel: addDays(td, 3), ket: addDays(td, 5), katta: 2, bola: 0, tur: 'Lyuks', izoh: '', taxmin: 1377000, holat: 'kutilmoqda', at: `${td}T09:20:00.000Z` }] : [];
     const o0 = i === 0 ? [{ id: 'do1', items: [{ nom: 'Choyxona palovi', soni: 2, narx: 72250 }, { nom: "Ko'k choy (choynak)", soni: 1, narx: 12750 }], jami: 157250, joy: 'B214 xona', holat: 'kutilmoqda', at: `${td}T12:10:00.000Z` }] : [];
     const x0 = i === 6 ? [{ id: 'dx1', matn: 'Is there an airport transfer tomorrow at 9 am?', at: `${td}T10:02:00.000Z` }] : [];
-    mijozlar[id] = { bronlar: b0, buyurtmalar: o0, xabarlar: x0, ism, login, tel, createdAt: `${addDays(td, -400 + i * 30)}T10:00:00.000Z`, sorov: i === 2 ? { summa: 1000000, usul: 'karta', at: `${td}T08:40:00.000Z` } : i === 5 ? { summa: 500000, usul: 'naqd', at: `${td}T11:05:00.000Z` } : null };
+    const ex = i === 4 ? { tadbirlar: [{ id: 'de1', tur: 'toy', sana: addDays(td, 40), n: 180, izoh: 'Kechki 18:00, terrasada', holat: 'kutilmoqda', at: `${td}T09:05:00.000Z` }] }
+      : i === 6 ? { sertBuy: [{ id: 'dc1', summa: 1000000, kim: 'Li Na', matn: 'Happy birthday!', holat: 'kutilmoqda', at: `${td}T10:30:00.000Z` }] }
+      : i === 0 ? { sharh: { baho: 5, matn: "Basseyn issiq, xodimlar xushmuomala. Bolalar maydonchasi biroz kichik.", holat: 'kutilmoqda', at: `${td}T08:00:00.000Z` } } : {};
+    mijozlar[id] = { ...ex, bronlar: b0, buyurtmalar: o0, xabarlar: x0, ism, login, tel, createdAt: `${addDays(td, -400 + i * 30)}T10:00:00.000Z`, sorov: i === 2 ? { summa: 1000000, usul: 'karta', at: `${td}T08:40:00.000Z` } : i === 5 ? { summa: 500000, usul: 'naqd', at: `${td}T11:05:00.000Z` } : null };
     const muddat = i === 7 ? addDays(td, 12) : i === 3 ? addDays(td, -20) : addMonths(addDays(td, -Math.floor(rnd() * 200)), 12);
     hamyon[id] = { balans: bal, tashriflar: v, muddat, tarix: bal ? [{ at: `${addDays(td, -40)}T12:00:00.000Z`, summa: bal + 450000, izoh: 'Hisob to\'ldirildi' }, { at: `${addDays(td, -2)}T13:10:00.000Z`, summa: -450000, izoh: 'Turar joy, 1 kun' }] : [] };
   });
@@ -615,6 +630,3 @@ function localReset() { try { localStorage.removeItem('oromgoh_db'); sessionStor
 document.addEventListener('click', e => { const b = e.target.closest('[data-local-reset]'); if (!b) return;
   if (b.dataset.localReset === '1') { b.dataset.localReset = '2'; b.textContent = t('local_reset_q'); return; } localReset(); });
 
-/* ---- ishga tushirish ---- */
-if (GMODE) showGuestShell(true);
-initApp();

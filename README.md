@@ -62,3 +62,21 @@ O'zgartirishdan keyin saytni qayta yig'ish:
 ```bash
 python build.py
 ```
+
+## Raqobatchilardan olingan imkoniyatlar (2026-dekabr)
+
+| Imkoniyat | Qayerdan olingan g'oya |
+|---|---|
+| Ochiq bosh sahifa: sana va mehmonlar bo'yicha qidiruv, hisobsiz narx ko'rish | Booking.com, Expedia, Hyatt (Beldersoy) |
+| Xona kartalari: m², sig'im, karavot, manzara; Villa turi | Hyatt Beldersoy, Charos DeLuxe, Crocus Park |
+| Mavsumiy va dam olish kunlari narxi, kechalar bo'yicha hisob | Amirsoy ("Choose dates to view prices"), Rixos |
+| Takliflar: erta bron −10%, 4–6 kecha −10%, 7+ kecha −15%, 5 yoshgacha bolalar bepul | Rixos, Charos DeLuxe, Hyatt |
+| Bepul bekor qilish va joyida to'lov | Booking.com Genius, Rixos |
+| Qo'shimcha xizmatlar (transfer, nonushta, SPA, chang'i, kech chiqish) | Mews PMS, Amirsoy |
+| Onlayn check-in, darajaga qarab kech chiqish | Mews guest portal, Marriott Bonvoy |
+| To'y, banket, konferensiya, topchan so'rovlari | Charos DeLuxe, Hyatt Beldersoy, OLX Charvak |
+| Sovg'a sertifikati (kod → hamyon) | O'zbekiston bozori (Texnomart va b.) |
+| Faqat dam olganlar sharhi, menejer moderatsiyasi | Amirsoy "Resort Feedback", Booking.com |
+| Valyuta: UZS/USD/EUR/RUB | Trip.com, Booking.com |
+| Yaqin joylar, iqlim, qish/yoz mavsumlari | Amirsoy, Dustlik (tutu.ru) |
+| Xodimlar: 14 kunlik bandlik, ADR, RevPAR | Mews PMS |

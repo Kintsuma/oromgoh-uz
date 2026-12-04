@@ -623,6 +623,90 @@ body::before{background:var(--panel)}
 .br-type span{padding:10px 12px 12px}
 .g-card.has-img{padding-top:0}.g-card-img{margin:0 -16px 6px;width:calc(100% + 32px);max-width:none;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0;display:block}
 .gate-photo{height:120px;margin:-28px -28px 8px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;background:linear-gradient(transparent 40%,var(--panel)),url(img/qabulxona.webp) center 35%/cover no-repeat}
+
+/* ---- ochiq bosh sahifa va yangi bo'limlar ---- */
+.lp-hero{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;background:#16323a url(img/oromgoh.webp) center/cover no-repeat}
+.lp-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,26,.15) 0%,rgba(6,20,26,.78) 100%)}
+.lp-hero-in{position:relative;padding:28px 22px 22px;color:#fff;width:100%;display:flex;flex-direction:column;gap:10px}
+.lp-hero h1{margin:0;font-family:var(--display);font-size:clamp(24px,4.2vw,40px);line-height:1.1;text-wrap:balance;max-width:20ch}
+.lp-hero p{margin:0;max-width:56ch;opacity:.92}
+.lp-search{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:8px;align-items:end;background:var(--panel);color:var(--ink);padding:12px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);margin-top:6px}
+.lp-search label{display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);min-width:0}
+.lp-search input{width:100%;min-width:0}
+@media (max-width:760px){.lp-search{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-search .btn{grid-column:1/-1}}
+.lp-trust{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.lp-trust li::before{content:"✓ ";color:var(--firuza);font-weight:700}
+.lp-sec{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.lp-sec h2{margin:0;font-family:var(--display);font-size:22px;text-wrap:balance}
+.lp-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.lp-sec.lp-two{display:grid}
+.lp-rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.lp-room{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.lp-room img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.lp-room>div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lp-room h3{margin:0;font-size:17px}.lp-room .btn{margin-top:auto;align-self:flex-start}
+.facts-i{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+.facts-i li{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.price-from{margin:0;font-weight:700;color:var(--lapis)}
+.lp-offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.lp-offer{border:1px dashed var(--firuza);background:var(--firuza-soft);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.lp-offer b{font-size:24px;font-family:var(--display);color:var(--lapis)}.lp-offer span{font-weight:600}.lp-offer small{color:var(--muted)}
+.lp-season{position:relative;border-radius:16px;overflow:hidden;min-height:220px;display:flex;align-items:flex-end;margin:0}
+.lp-season img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp-season>div{position:relative;padding:40px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72));width:100%}
+.lp-season h3{margin:0 0 4px;font-size:18px}.lp-season p{margin:0;font-size:14px;opacity:.92}
+.lp-res{display:flex;flex-direction:column;gap:10px}
+.lp-r{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+.lp-r img{width:140px;height:96px;object-fit:cover;border-radius:10px}
+.lp-r.over{opacity:.6}
+.lp-r-main{display:flex;flex-direction:column;gap:4px;min-width:0}.lp-r-main h3{margin:0;font-size:16px}.lp-r-main small{color:var(--muted)}.lp-r-main .pill{align-self:flex-start}
+.lp-r-price{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}.lp-r-price b{font-size:19px}.lp-r-price small{color:var(--muted);font-size:12px}
+@media (max-width:640px){.lp-r{grid-template-columns:96px minmax(0,1fr)}.lp-r img{width:96px;height:80px}.lp-r-price{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}}
+.rv-avg{font-size:14px;font-family:var(--body);color:var(--muted);font-weight:600}
+.rv-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.rv{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.rv b{color:#d99a1e;letter-spacing:.08em}.rv p{margin:0}.rv small{color:var(--muted)}
+.near{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.near li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.near b{white-space:nowrap}
+.clim{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;height:150px}
+.clim-c{display:flex;flex-direction:column;align-items:center;gap:2px;justify-content:flex-end;height:100%}
+.clim-c i{display:block;width:70%;border-radius:4px 4px 0 0;background:linear-gradient(var(--zar),var(--firuza))}
+.clim-c b{font-size:11px}.clim-c small{font-size:10px;color:var(--muted)}
+#lp-auth .g-auth{margin-top:4px}
+.qt{display:flex;flex-direction:column;gap:6px;width:100%}
+.qt-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.qt-row small{color:var(--muted)}
+.qt-row.ok b{color:var(--firuza)}.qt-row.tot{border-top:1px solid var(--line);padding-top:6px;font-size:17px}
+.qt small{color:var(--muted)}.qt small.warn,.warn{color:var(--qizil)}
+.br-add{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.br-add legend{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.chk{display:flex!important;flex-direction:row!important;gap:8px!important;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;text-transform:none!important;letter-spacing:0!important;font-weight:400!important;color:var(--ink)!important;font-size:14px!important}
+.chk:has(input:checked){border-color:var(--firuza);background:var(--firuza-soft)}
+.chk input{width:auto!important;margin-top:3px}.chk span{display:flex;flex-direction:column}.chk small{color:var(--muted)}
+.cert{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:700px){.cert{grid-template-columns:1fr}}
+.cert-card{aspect-ratio:1.6;border-radius:16px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(135deg,var(--lapis),var(--firuza));box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cert-card .tb-brand{color:#fff}.cert-card .tb-brand span{color:#fff;opacity:.8}.cert-sum{font-size:28px;font-family:var(--display)}
+.mono{font-family:var(--mono);letter-spacing:.04em}
+.stars{border:0;padding:0;margin:0;display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
+.stars legend{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:4px;float:left;width:100%}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:28px!important;color:var(--line)!important;cursor:pointer;line-height:1}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#d99a1e!important}
+.stars input:focus-visible+label{outline:2px solid var(--firuza);border-radius:4px}
+.ci-form{grid-column:1/-1;width:100%;margin-top:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;padding:10px;border:1px dashed var(--firuza);border-radius:12px;background:var(--firuza-soft)}
+.ci-form>b,.ci-form .full{grid-column:1/-1}.ci-form label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.ci-form input,.ci-form select{min-width:0}
+@media (max-width:560px){.ci-form{grid-template-columns:1fr}}
+.ci-done{grid-column:1/-1;color:var(--firuza);font-weight:600;font-size:13px;margin-top:6px}
+.g-row:has(.ci-form),.g-row:has(.ci-done){flex-wrap:wrap}
+.occ-grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;overflow-x:auto}
+.occ-d{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:30px}
+.occ-bar{height:110px;width:70%;display:flex;flex-direction:column-reverse;background:var(--bg);border-radius:6px;overflow:hidden}
+.occ-bar i{display:block;background:var(--r-toza-t)}.occ-bar i.p{background:var(--zar)}
+.occ-d b{font-size:11px}.occ-d small{font-size:10px;color:var(--muted)}
+.occ-d.yoz small,.occ-d.qish small{color:var(--lapis);font-weight:700}
+.kpis.occ-kpi{margin-bottom:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.g-curl select{padding:4px 6px;font-size:13px;border-radius:8px}
 </style>
 
 <div class="gsite" id="gsite" hidden>
@@ -630,6 +714,7 @@ body::before{background:var(--panel)}
     <div class="g-brand"><b class="tb-brand" id="g-logo">Oromgoh<span>.uz</span></b><span class="g-tag" data-t="g_tag"></span></div>
     <div class="g-right">
       <div class="langs" role="group" aria-label="Til / Язык / Language"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
+      <label class="g-curl"><span class="sr" data-t="cur_l"></span><select id="g-cur" aria-label="Valyuta"><option value="UZS">UZS</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="RUB">RUB ₽</option></select></label>
       <span class="g-who" id="g-who" hidden><span class="av" id="g-who-av" aria-hidden="true"></span><b id="g-who-n"></b></span>
       <button type="button" class="btn sm" id="g-out" hidden data-t="lock"></button>
     </div>
@@ -931,6 +1016,7 @@ body::before{background:var(--panel)}
     <p class="view-intro" data-t="i_qabulxona"></p>
     <div class="view-actions"><button class="btn primary" type="button" id="open-add"><span aria-hidden="true">＋</span> <span data-t="add_btn"></span></button><span class="formmsg" id="op-msg" role="status"></span><button class="btn" type="button" id="demo-btn" hidden></button><span class="dbstate" id="dbstate"></span></div>
     <div class="kpis" id="op-kpis"></div>
+    <section class="card" id="occ-card"><div class="sec-head"><h2 data-t="h_occ"></h2><p data-t="occ_sub"></p></div><div class="kpis occ-kpi"></div><div class="occ-grid"></div><p class="note" data-t="occ_note"></p></section>
     <div class="grid2">
       <section class="card"><div class="sec-head"><h2 data-t="h_today_in"></h2><p id="sub-today-in"></p></div><div class="oplist" id="today-in"></div></section>
       <section class="card"><div class="sec-head"><h2 data-t="h_today_out"></h2><p id="sub-today-out"></p></div><div class="oplist" id="today-out"></div></section>
@@ -1001,6 +1087,11 @@ body::before{background:var(--panel)}
       <div class="sec-head"><h2 data-t="h_gmsg"></h2><p id="sub-gmsg"></p></div>
       <div class="oplist" id="gmsg-list"></div>
     </section>
+    </div>
+    <div class="g3">
+    <section class="card"><div class="sec-head"><h2 data-t="h_gev"></h2><p id="sub-gev"></p></div><div class="oplist" id="gev-list"></div></section>
+    <section class="card"><div class="sec-head"><h2 data-t="h_gct"></h2><p id="sub-gct"></p></div><div class="oplist" id="gct-list"></div></section>
+    <section class="card"><div class="sec-head"><h2 data-t="h_grv"></h2><p id="sub-grv"></p></div><div class="oplist" id="grv-list"></div></section>
     </div>
     <section class="card">
       <div class="sec-head"><h2 data-t="h_clients"></h2><p id="sub-clients"></p></div>
@@ -2241,6 +2332,128 @@ Object.assign(L.uz, { img_hero: "Oromgoh.uz — Chorvoq suv ombori bo'yi, Chimyo
 Object.assign(L.ru, { img_hero: "Oromgoh.uz — берег Чарвакского водохранилища, у подножия Чимгана", img_taom: "Узбекский ужин на террасе: плов, шашлык, лепёшки из тандыра" });
 Object.assign(L.en, { img_hero: "Oromgoh.uz — on the shore of Charvak reservoir, at the foot of Chimgan", img_taom: "Uzbek dinner on the terrace: plov, shashlik, tandir bread" });
 
+/* ---- Raqobatchilardan olingan yangi bo'limlar: tarjimalar ---- */
+Object.assign(L.uz, {
+  yes: "Ha", no: "Yo'q", cur_l: "Valyuta",
+  ms_yoz: "yozgi mavsum", ms_qish: "qishki mavsum", ms_past: "past mavsum", ms_oddiy: "oddiy mavsum",
+  qt_room: "{t}: {n} kecha × {p} kishi", qt_season: "Narx sanaga qarab: {s}; juma va shanba kechalari biroz qimmatroq", qt_tier: "Doimiy mijoz chegirmasi ({c}%)", qt_total: "Jami taxminan",
+  qt_kids_free: "5 yoshgacha {n} bola — bepul (qo'shimcha karavotsiz)", qt_over: "Bu xonaga ko'pi bilan {n} kishi sig'adi — kattaroq xona tanlang", qt_policy: "Kelishdan 3 kun oldingacha bepul bekor qilish. To'lov joyida yoki elektron hamyondan.",
+  of_erta: "Erta bron", of_uzoq7: "7+ kecha", of_uzoq4: "4–6 kecha", of_kids: "Bolalar bepul",
+  ofd_erta: "Kelishga 30 kun va undan ko'p qolganda", ofd_uzoq7: "Bir hafta va undan uzoq dam olish", ofd_uzoq4: "Uzaytirilgan dam olish kunlari", ofd_kids: "5 yoshgacha bolalar ota-ona bilan bir xonada",
+  ad_h: "Qo'shimcha xizmatlar", ad_transfer: "Toshkentdan transfer", ad_nonushta: "Nonushta", ad_spa: "SPA paketi (2 kishi)", ad_chang: "Chang'i ijarasi (qishda)", ad_kech: "Kech chiqish (16:00 gacha)", ad_once: "bir marta", ad_pp: "kishi/kun",
+  lp_h1: "Chorvoq bo'yida tog' havosi va issiq basseyn", lp_sub: "Sanani tanlang — barcha xonalar narxi bir zumda chiqadi. Hisob ochmasdan ham ko'rish mumkin.",
+  lp_kids: "Bolalar (6–16)", lp_baby: "Bolalar (0–5)", lp_find: "Narxlarni ko'rish",
+  tr_cancel: "3 kun oldingacha bepul bekor qilish", tr_pay: "To'lov joyida yoki hamyondan", tr_kids: "5 yoshgacha bolalar bepul", tr_road: "Toshkentdan ≈ 80 km, 1,5 soat",
+  lp_rooms: "Xonalar va villalar", rm_kishi: "{n} kishigacha", lp_from: "{s} dan / kecha", lp_choose: "Shu xonani tanlash",
+  lp_offers: "Maxsus takliflar",
+  ss_yoz: "Yoz: suv, quyosh, tog'", ss_yoz_p: "Isitiladigan basseyn, qayiqda sayr, tog' yo'laklari, kechqurun mangal va topchanlarda choy.",
+  ss_qish: "Qish: chang'i va chana", ss_qish_p: "Amirsoy va Beldersoy chang'i trassalari yaqin: transfer, chang'i ijarasi va issiq SPA.",
+  lp_events: "To'y, banket va konferensiyalar", ev_toy: "To'y va banketlar", ev_toy_p: "Suv bo'yidagi terrasada 300 kishigacha: menyu, bezak, musiqa.",
+  ev_konf: "Konferensiya va korporativ", ev_konf_p: "Proyektor, ovoz tizimi, kofe-breyk; jamoa uchun turar joy va team-building.", ev_how: "Hisobingizdan so'rov yuboring — menejer narx va bo'sh sanalar bilan javob beradi.",
+  lp_reviews: "Mehmonlar sharhlari", rv_count: "{n} ta sharh", rv_none: "Hozircha sharhlar yo'q. Sharhni faqat bu yerda dam olgan mehmon yoza oladi va u menejer tekshiruvidan so'ng chiqadi.",
+  lp_near: "Yaqin atrofda", near_dam: "Chorvoq to'g'oni", near_amirsoy: "Amirsoy tog' kurorti", near_beldersoy: "Beldersoy (Chimyon)", near_chimgan: "Chimyon tog'i", near_ugam: "Ugom-Chotqol milliy bog'i", near_tashkent: "Toshkent markazi", near_airport: "Toshkent aeroporti", near_here: "shu yerda",
+  lp_climate: "Ob-havo: o'rtacha kunduzgi harorat", clim_note: "Taxminiy ko'p yillik o'rtacha; tog'da kechalari 8–10° salqinroq.",
+  lp_account: "Bron qilish uchun hisobingizga kiring", lp_account_p: "Ro'yxatdan o'tish 1 daqiqa: so'ng bron, hamyon, chegirmalar va onlayn check-in ochiladi.",
+  lp_results: "{a} → {b}, {n} kecha uchun narxlar", lp_total_n: "{n} kecha jami", lp_per: "≈ {s} / kecha", lp_book: "Bron qilish", lp_res_note: "Narx mavsum, dam olish kunlari va takliflar hisobga olingan holda. Aniq narxni menejer tasdiqlaydi.",
+  lp_need_login: "{t} tanlandi — hisobingizga kiring yoki ro'yxatdan o'ting, bron sahifasi shu sanalar bilan ochiladi.",
+  gt_tadbir: "Tadbirlar va topchan", gd_tadbir: "To'y, banket, konferensiya, topchan bron", gt_sertifikat: "Sovg'a sertifikati", gd_sertifikat: "Yaqinlarga dam olish sovg'a qiling", gt_sharh: "Sharh qoldirish", gd_sharh: "Dam olishingiz haqida yozing",
+  ev_new: "Tadbir so'rovi", ev_tur: "Tadbir turi", evt_toy: "To'y", evt_banket: "Banket / tug'ilgan kun", evt_konf: "Konferensiya / seminar", evt_korp: "Korporativ dam olish", evt_topchan: "Topchan (kunlik dam olish)",
+  ev_sana: "Sana", ev_n: "Mehmonlar soni", ev_izoh_ph: "masalan: kechki 18:00, halol menyu, proyektor", ev_send: "So'rov yuborish", ev_mine: "Mening so'rovlarim", ev_ppl: "{n} kishi", e_ev: "Hali so'rov yo'q.",
+  ev_bad_n: "Mehmonlar soni 1 dan 1000 gacha bo'lsin.", ev_sent: "So'rov yuborildi. Menejer narx bilan javob beradi.", ev_ans_ph: "javob: narx, zal, vaqt…",
+  ct_card: "Sovg'a sertifikati", ct_buy: "Sertifikat sotib olish", ct_kim: "Kimga", ct_kim_ph: "masalan: onamga", ct_matn: "Tabrik matni", ct_matn_ph: "Tug'ilgan kuningiz muborak!", ct_send: "Buyurtma berish",
+  ct_how: "Qabulxonada to'lovdan so'ng sizga OROM-XXXX-XXXX kodi beriladi. Kod egasi uni o'z hamyoniga kiritadi.", ct_use: "Sertifikatni hamyonga qo'shish", ct_kod: "Sertifikat kodi", ct_use_btn: "Qo'shish",
+  ct_mine: "Sertifikatlarim", ct_for: "kimga: {x}", ct_redeem_l: "hamyonga qo'shish", e_ct: "Hali sertifikat yo'q.", ct_need_kim: "Kimga ekanini yozing.", ct_sent: "Buyurtma yuborildi — to'lovni qabulxonada qiling.",
+  ct_bad_kod: "Kod OROM-XXXX-XXXX ko'rinishida bo'lsin.", ct_use_sent: "Kod tekshirishga yuborildi.", ct_buy_l: "sertifikat buyurtmasi", ct_paid: "To'landi — kod berish", ct_check: "Tekshirish va qo'shish",
+  ct_made: "Kod yaratildi: {k}", ct_checked: "Sertifikat tekshirildi.", ct_r_none: "bunday kod topilmadi", ct_r_used: "bu kod avval ishlatilgan", tx_cert: "Sovg'a sertifikati",
+  rv_cant: "Sharhni faqat oromgohda dam olgan yoki broni tasdiqlangan mehmon yoza oladi.", rv_mine: "Sizning sharhingiz", rv_new: "Sharh yozing", rv_baho: "Baho", rv_matn: "Taassurotlaringiz",
+  rv_send: "Yuborish", rv_how: "Sharh menejer tekshiruvidan keyin bosh sahifada ism va familiyaning bosh harfi bilan chiqadi.", rv_short: "Kamida 10 ta belgi yozing.", rv_pub: "Chop etish", rv_mgr: "faqat menejer chop etadi",
+  ci_h: "Onlayn check-in", ci_kel: "Kelish vaqti", ci_ket: "Chiqish vaqti", ci_avto: "Avtomobilda", ci_ist: "Istaklar", ci_ist_ph: "masalan: yuqori qavat, bolalar karavoti", ci_send: "Yuborish",
+  ci_late: "Darajangiz bo'yicha bepul chiqish {t} gacha (oddiy — 12:00).", ci_done: "Check-in yuborildi: kelish {k}, chiqish {c}",
+  h_occ: "Bandlik taqvimi (14 kun)", occ_sub: "Yashil — band xonalar, sariq — mehmonlar saytidan kelgan, hali tasdiqlanmagan bronlar.", occ_note: "ADR — o'rtacha kunlik narx, RevPAR — bitta xonaga tushadigan daromad. Narx mavsum koeffitsiyenti bilan.",
+  oc_today: "Bugungi bandlik", oc_rooms: "{n} xona band", oc_adr: "Standart xona, {s}", oc_revpar: "ADR × bandlik",
+  h_gev: "Tadbir so'rovlari", h_gct: "Sovg'a sertifikatlari", h_grv: "Sharhlar (moderatsiya)", e_gev: "Tadbir so'rovi yo'q.", e_gct: "Sertifikat so'rovi yo'q.", e_grv: "Tekshiriladigan sharh yo'q."
+});
+Object.assign(L.ru, {
+  yes: "Да", no: "Нет", cur_l: "Валюта",
+  ms_yoz: "летний сезон", ms_qish: "зимний сезон", ms_past: "низкий сезон", ms_oddiy: "обычный сезон",
+  qt_room: "{t}: {n} ноч. × {p} чел.", qt_season: "Цена зависит от даты: {s}; ночи пятницы и субботы немного дороже", qt_tier: "Скидка постоянного гостя ({c}%)", qt_total: "Итого примерно",
+  qt_kids_free: "{n} детей до 5 лет — бесплатно (без доп. кровати)", qt_over: "В этот номер помещается не более {n} чел. — выберите больше", qt_policy: "Бесплатная отмена за 3 дня до заезда. Оплата на месте или из кошелька.",
+  of_erta: "Раннее бронирование", of_uzoq7: "7+ ночей", of_uzoq4: "4–6 ночей", of_kids: "Дети бесплатно",
+  ofd_erta: "Если до заезда 30 дней и больше", ofd_uzoq7: "Отдых от недели", ofd_uzoq4: "Длинные выходные", ofd_kids: "Дети до 5 лет в номере с родителями",
+  ad_h: "Дополнительные услуги", ad_transfer: "Трансфер из Ташкента", ad_nonushta: "Завтрак", ad_spa: "SPA-пакет (2 чел.)", ad_chang: "Прокат лыж (зимой)", ad_kech: "Поздний выезд (до 16:00)", ad_once: "разово", ad_pp: "чел./день",
+  lp_h1: "Горный воздух и тёплый бассейн у Чарвака", lp_sub: "Выберите даты — цены на все номера появятся сразу. Смотреть можно без регистрации.",
+  lp_kids: "Дети (6–16)", lp_baby: "Дети (0–5)", lp_find: "Показать цены",
+  tr_cancel: "Бесплатная отмена за 3 дня", tr_pay: "Оплата на месте или из кошелька", tr_kids: "Дети до 5 лет бесплатно", tr_road: "≈ 80 км от Ташкента, 1,5 часа",
+  lp_rooms: "Номера и виллы", rm_kishi: "до {n} чел.", lp_from: "от {s} / ночь", lp_choose: "Выбрать номер",
+  lp_offers: "Специальные предложения",
+  ss_yoz: "Лето: вода, солнце, горы", ss_yoz_p: "Подогреваемый бассейн, прогулки на лодке, горные тропы, вечером мангал и чай на топчанах.",
+  ss_qish: "Зима: лыжи и санки", ss_qish_p: "Рядом трассы Амирсоя и Бельдерсая: трансфер, прокат лыж и тёплое SPA.",
+  lp_events: "Свадьбы, банкеты и конференции", ev_toy: "Свадьбы и банкеты", ev_toy_p: "Терраса у воды до 300 гостей: меню, декор, музыка.",
+  ev_konf: "Конференции и корпоративы", ev_konf_p: "Проектор, звук, кофе-брейк; проживание и тимбилдинг для команды.", ev_how: "Отправьте запрос из аккаунта — менеджер ответит с ценой и свободными датами.",
+  lp_reviews: "Отзывы гостей", rv_count: "{n} отзывов", rv_none: "Пока отзывов нет. Отзыв может оставить только гость, который отдыхал здесь, и он публикуется после проверки менеджером.",
+  lp_near: "Рядом", near_dam: "Чарвакская плотина", near_amirsoy: "Курорт Амирсой", near_beldersoy: "Бельдерсай (Чимган)", near_chimgan: "Гора Чимган", near_ugam: "Угам-Чаткальский нацпарк", near_tashkent: "Центр Ташкента", near_airport: "Аэропорт Ташкента", near_here: "здесь",
+  lp_climate: "Погода: средняя дневная температура", clim_note: "Примерные многолетние средние; ночью в горах на 8–10° прохладнее.",
+  lp_account: "Войдите, чтобы забронировать", lp_account_p: "Регистрация за 1 минуту: затем бронь, кошелёк, скидки и онлайн-регистрация.",
+  lp_results: "Цены на {a} → {b}, {n} ноч.", lp_total_n: "всего за {n} ноч.", lp_per: "≈ {s} / ночь", lp_book: "Забронировать", lp_res_note: "С учётом сезона, выходных и предложений. Точную цену подтверждает менеджер.",
+  lp_need_login: "Выбран номер {t} — войдите или зарегистрируйтесь, страница брони откроется с этими датами.",
+  gt_tadbir: "Мероприятия и топчан", gd_tadbir: "Свадьба, банкет, конференция, топчан", gt_sertifikat: "Подарочный сертификат", gd_sertifikat: "Подарите отдых близким", gt_sharh: "Оставить отзыв", gd_sharh: "Расскажите о своём отдыхе",
+  ev_new: "Запрос на мероприятие", ev_tur: "Тип мероприятия", evt_toy: "Свадьба", evt_banket: "Банкет / день рождения", evt_konf: "Конференция / семинар", evt_korp: "Корпоративный отдых", evt_topchan: "Топчан (дневной отдых)",
+  ev_sana: "Дата", ev_n: "Число гостей", ev_izoh_ph: "например: 18:00, халяль-меню, проектор", ev_send: "Отправить запрос", ev_mine: "Мои запросы", ev_ppl: "{n} чел.", e_ev: "Запросов пока нет.",
+  ev_bad_n: "Число гостей от 1 до 1000.", ev_sent: "Запрос отправлен. Менеджер ответит с ценой.", ev_ans_ph: "ответ: цена, зал, время…",
+  ct_card: "Подарочный сертификат", ct_buy: "Купить сертификат", ct_kim: "Кому", ct_kim_ph: "например: маме", ct_matn: "Поздравление", ct_matn_ph: "С днём рождения!", ct_send: "Заказать",
+  ct_how: "После оплаты на ресепшене вы получите код OROM-XXXX-XXXX. Получатель вводит его в своём кошельке.", ct_use: "Добавить сертификат в кошелёк", ct_kod: "Код сертификата", ct_use_btn: "Добавить",
+  ct_mine: "Мои сертификаты", ct_for: "кому: {x}", ct_redeem_l: "зачисление в кошелёк", e_ct: "Сертификатов пока нет.", ct_need_kim: "Укажите, кому.", ct_sent: "Заказ отправлен — оплатите на ресепшене.",
+  ct_bad_kod: "Код в формате OROM-XXXX-XXXX.", ct_use_sent: "Код отправлен на проверку.", ct_buy_l: "заказ сертификата", ct_paid: "Оплачено — выдать код", ct_check: "Проверить и зачислить",
+  ct_made: "Код создан: {k}", ct_checked: "Сертификат проверен.", ct_r_none: "код не найден", ct_r_used: "код уже использован", tx_cert: "Подарочный сертификат",
+  rv_cant: "Отзыв может оставить гость, который отдыхал здесь или чья бронь подтверждена.", rv_mine: "Ваш отзыв", rv_new: "Напишите отзыв", rv_baho: "Оценка", rv_matn: "Ваши впечатления",
+  rv_send: "Отправить", rv_how: "После проверки менеджером отзыв появится на главной с именем и инициалом фамилии.", rv_short: "Минимум 10 символов.", rv_pub: "Опубликовать", rv_mgr: "публикует только менеджер",
+  ci_h: "Онлайн-регистрация", ci_kel: "Время заезда", ci_ket: "Время выезда", ci_avto: "На машине", ci_ist: "Пожелания", ci_ist_ph: "например: верхний этаж, детская кроватка", ci_send: "Отправить",
+  ci_late: "По вашему уровню бесплатный выезд до {t} (обычно 12:00).", ci_done: "Регистрация отправлена: заезд {k}, выезд {c}",
+  h_occ: "Календарь загрузки (14 дней)", occ_sub: "Зелёный — занятые номера, жёлтый — неподтверждённые брони с сайта гостей.", occ_note: "ADR — средняя цена за ночь, RevPAR — доход на номер. Цена с сезонным коэффициентом.",
+  oc_today: "Загрузка сегодня", oc_rooms: "занято {n} номеров", oc_adr: "Стандарт, {s}", oc_revpar: "ADR × загрузка",
+  h_gev: "Запросы на мероприятия", h_gct: "Подарочные сертификаты", h_grv: "Отзывы (модерация)", e_gev: "Запросов нет.", e_gct: "Заказов сертификатов нет.", e_grv: "Нет отзывов на проверку."
+});
+Object.assign(L.en, {
+  yes: "Yes", no: "No", cur_l: "Currency",
+  ms_yoz: "summer season", ms_qish: "winter season", ms_past: "low season", ms_oddiy: "regular season",
+  qt_room: "{t}: {n} nights × {p} guests", qt_season: "Price depends on dates: {s}; Friday and Saturday nights cost a bit more", qt_tier: "Loyalty discount ({c}%)", qt_total: "Estimated total",
+  qt_kids_free: "{n} children under 5 stay free (no extra bed)", qt_over: "This room sleeps at most {n} — choose a larger one", qt_policy: "Free cancellation up to 3 days before arrival. Pay at the resort or from your wallet.",
+  of_erta: "Early booking", of_uzoq7: "7+ nights", of_uzoq4: "4–6 nights", of_kids: "Kids stay free",
+  ofd_erta: "When arrival is 30+ days away", ofd_uzoq7: "Stays of a week or longer", ofd_uzoq4: "Long weekends", ofd_kids: "Under-5s in the parents' room",
+  ad_h: "Add-ons", ad_transfer: "Transfer from Tashkent", ad_nonushta: "Breakfast", ad_spa: "SPA package (2 people)", ad_chang: "Ski rental (winter)", ad_kech: "Late checkout (until 16:00)", ad_once: "one-off", ad_pp: "per person/day",
+  lp_h1: "Mountain air and a heated pool by Charvak lake", lp_sub: "Pick your dates — prices for every room appear instantly. No account needed to look.",
+  lp_kids: "Children (6–16)", lp_baby: "Children (0–5)", lp_find: "Show prices",
+  tr_cancel: "Free cancellation up to 3 days", tr_pay: "Pay at the resort or from wallet", tr_kids: "Under-5s stay free", tr_road: "≈ 80 km from Tashkent, 1.5 h",
+  lp_rooms: "Rooms and villas", rm_kishi: "sleeps {n}", lp_from: "from {s} / night", lp_choose: "Choose this room",
+  lp_offers: "Special offers",
+  ss_yoz: "Summer: water, sun, mountains", ss_yoz_p: "Heated pool, boat trips, mountain trails, evening barbecue and tea on the topchans.",
+  ss_qish: "Winter: skiing and sledging", ss_qish_p: "Amirsoy and Beldersoy slopes are close: transfer, ski rental and a warm SPA.",
+  lp_events: "Weddings, banquets and conferences", ev_toy: "Weddings and banquets", ev_toy_p: "Lakeside terrace for up to 300 guests: menu, décor, music.",
+  ev_konf: "Conferences and corporate", ev_konf_p: "Projector, sound, coffee breaks; rooms and team-building for your team.", ev_how: "Send a request from your account — the manager replies with a price and free dates.",
+  lp_reviews: "Guest reviews", rv_count: "{n} reviews", rv_none: "No reviews yet. Only guests who stayed here can write one, and it is published after the manager checks it.",
+  lp_near: "Nearby", near_dam: "Charvak dam", near_amirsoy: "Amirsoy mountain resort", near_beldersoy: "Beldersoy (Chimgan)", near_chimgan: "Chimgan mountain", near_ugam: "Ugam-Chatkal National Park", near_tashkent: "Tashkent centre", near_airport: "Tashkent airport", near_here: "right here",
+  lp_climate: "Weather: average daytime temperature", clim_note: "Approximate long-term averages; mountain nights are 8–10° cooler.",
+  lp_account: "Sign in to book", lp_account_p: "Sign-up takes a minute: then booking, wallet, discounts and online check-in open up.",
+  lp_results: "Prices for {a} → {b}, {n} nights", lp_total_n: "total for {n} nights", lp_per: "≈ {s} / night", lp_book: "Book", lp_res_note: "Includes season, weekend and offer adjustments. The manager confirms the final price.",
+  lp_need_login: "{t} selected — sign in or sign up and the booking page opens with these dates.",
+  gt_tadbir: "Events and topchan", gd_tadbir: "Wedding, banquet, conference, topchan", gt_sertifikat: "Gift certificate", gd_sertifikat: "Give a stay as a gift", gt_sharh: "Write a review", gd_sharh: "Tell us about your stay",
+  ev_new: "Event request", ev_tur: "Event type", evt_toy: "Wedding", evt_banket: "Banquet / birthday", evt_konf: "Conference / seminar", evt_korp: "Corporate retreat", evt_topchan: "Topchan (day visit)",
+  ev_sana: "Date", ev_n: "Guests", ev_izoh_ph: "e.g. 18:00, halal menu, projector", ev_send: "Send request", ev_mine: "My requests", ev_ppl: "{n} people", e_ev: "No requests yet.",
+  ev_bad_n: "Guests must be between 1 and 1000.", ev_sent: "Request sent. The manager will reply with a price.", ev_ans_ph: "reply: price, hall, time…",
+  ct_card: "Gift certificate", ct_buy: "Buy a certificate", ct_kim: "For", ct_kim_ph: "e.g. my mother", ct_matn: "Message", ct_matn_ph: "Happy birthday!", ct_send: "Order",
+  ct_how: "After paying at reception you get an OROM-XXXX-XXXX code. The recipient enters it in their wallet.", ct_use: "Add a certificate to your wallet", ct_kod: "Certificate code", ct_use_btn: "Add",
+  ct_mine: "My certificates", ct_for: "for: {x}", ct_redeem_l: "add to wallet", e_ct: "No certificates yet.", ct_need_kim: "Say who it is for.", ct_sent: "Order sent — pay at reception.",
+  ct_bad_kod: "Code must look like OROM-XXXX-XXXX.", ct_use_sent: "Code sent for checking.", ct_buy_l: "certificate order", ct_paid: "Paid — issue code", ct_check: "Check and credit",
+  ct_made: "Code created: {k}", ct_checked: "Certificate checked.", ct_r_none: "code not found", ct_r_used: "code already used", tx_cert: "Gift certificate",
+  rv_cant: "Only guests who stayed here or have a confirmed booking can write a review.", rv_mine: "Your review", rv_new: "Write a review", rv_baho: "Rating", rv_matn: "Your impressions",
+  rv_send: "Send", rv_how: "After the manager checks it, the review appears on the home page with your first name and last initial.", rv_short: "Write at least 10 characters.", rv_pub: "Publish", rv_mgr: "only the manager publishes",
+  ci_h: "Online check-in", ci_kel: "Arrival time", ci_ket: "Checkout time", ci_avto: "Arriving by car", ci_ist: "Requests", ci_ist_ph: "e.g. upper floor, baby cot", ci_send: "Send",
+  ci_late: "Your level gives free checkout until {t} (standard 12:00).", ci_done: "Check-in sent: arrival {k}, checkout {c}",
+  h_occ: "Occupancy calendar (14 days)", occ_sub: "Green — occupied rooms, yellow — unconfirmed bookings from the guest site.", occ_note: "ADR — average daily rate, RevPAR — revenue per available room. Prices include the season factor.",
+  oc_today: "Occupancy today", oc_rooms: "{n} rooms occupied", oc_adr: "Standard room, {s}", oc_revpar: "ADR × occupancy",
+  h_gev: "Event requests", h_gct: "Gift certificates", h_grv: "Reviews (moderation)", e_gev: "No event requests.", e_gct: "No certificate orders.", e_grv: "No reviews to check."
+});
+
 /* ================= Yer shari: aylanadigan globus, davlatni bossangiz yaqinlashib hududlarga bo'linadi =================
    d3 va topojson cdnjs'dan yuklanadi; ular bo'lmasa (internet yo'q) eski tekis dunyo xaritasi ko'rsatiladi. */
 const GL = { ok: false, built: false, rot: [-64, -30], k: 1, sel: null, anim: null, byD: new Map(), byV: new Map(), A: null, rows: [], countries: [], adm: new Map(), dots: [], hover: '', selF: [], lbF: [], lastD: undefined };
@@ -3082,6 +3295,7 @@ function renderOps() {
   const leavingToday = GUESTS.filter(g => g.holat === 'oromgohda' && g.ketish && g.ketish <= td);
   const inside = GUESTS.filter(g => g.holat === 'oromgohda');
   const cnt = { toza: 0, iflos: 0, band: 0 }; ROOMS.forEach(r => cnt[roomState(r)]++);
+  if (typeof renderOcc === 'function') renderOcc();
   $('op-kpis').innerHTML = `
     <div class="kpi lead"><span class="lbl">${t('k_inside')}</span><b>${fmt(inside.length)}</b><small>${t('k_inside_s', { n: fmt(cnt.band) })}</small></div>
     <div class="kpi"><span class="lbl">${t('k_in_today')}</span><b>${fmt(comingToday.length)}</b><small>${td}</small></div>
@@ -3516,7 +3730,7 @@ render(); predictAll(); renderModelStatic();
 const isStaffHash = h => h === 'xodim' || (!!h && h !== 'mehmon' && !!document.querySelector(`.view[data-view="${h}"]`));
 let GMODE = !isStaffHash(location.hash.slice(1)), STAFF_OK = false, INIT_FAILED = false;
 const DEF_SOZ = { narx: 450000, muddatOy: 12, darajalar: [{ nom: 'Bronza', min: 0, ch: 0 }, { nom: 'Kumush', min: 3, ch: 5 }, { nom: 'Oltin', min: 6, ch: 10 }, { nom: 'Platina', min: 10, ch: 15 }] };
-let KAT = { sozlama: null, aksiyalar: [], menyu: [], qulayliklar: [] };
+let KAT = { sozlama: null, aksiyalar: [], menyu: [], qulayliklar: [], sharhlar: [] };
 let CLIENTS = {}, WALLETS = {};
 const MENU_TUR = ['nonushta', 'tushlik', 'kechki', 'ichimlik', 'shirinlik'];
 const PAY_USUL = ['naqd', 'karta', 'otkazma'];
@@ -3536,11 +3750,11 @@ function walletCalc(w) {
   const left = muddat ? daysBetween(td, muddat) : null, expired = !!muddat && left < 0;
   return { balans, kunlik, narx: s.narx, tier, kunlar: expired || !kunlik ? 0 : Math.floor(balans / kunlik), muddat, left, expired, soon: !!muddat && left >= 0 && left <= 30 };
 }
-const som = n => `${fmt(n || 0)} ${t('som')}`;
+const som = n => money(n);
 
 /* ---- katalog (aksiyalar, menyu, qulayliklar, sozlama) ---- */
 function katFromSnap(s) {
-  const o = { sozlama: null, aksiyalar: [], menyu: [], qulayliklar: [] };
+  const o = { sozlama: null, aksiyalar: [], menyu: [], qulayliklar: [], sharhlar: [] };
   s.docs.forEach(d => { const v = d.data() || {}; if (d.id === 'sozlama') o.sozlama = v; else if (d.id in o) o[d.id] = Array.isArray(v.list) ? v.list : []; });
   return o;
 }
@@ -3571,7 +3785,7 @@ function renderClients() {
   if (!UNLOCKED || ROLE === 'tozalovchi' || !$('client-list')) return;
   const ids = Object.keys(CLIENTS), td = today();
   const pend = ids.filter(id => CLIENTS[id] && CLIENTS[id].sorov && +CLIENTS[id].sorov.summa > 0);
-  const allPend = pend.length + reqItems('bronlar', b => b.holat === 'kutilmoqda').length + reqItems('buyurtmalar', o => o.holat === 'kutilmoqda').length + reqItems('xabarlar', m => !m.javob).length;
+  const allPend = pend.length + reqItems('bronlar', b => b.holat === 'kutilmoqda').length + reqItems('buyurtmalar', o => o.holat === 'kutilmoqda').length + reqItems('xabarlar', m => !m.javob).length + pendingExtra();
   $('tu-badge').hidden = !allPend; $('tu-badge').textContent = allPend;
   let jami = 0, soon = 0; ids.forEach(id => { const c = walletCalc(WALLETS[id]); jami += c.balans; if (c.soon) soon++; });
   $('cl-kpis').innerHTML = `
@@ -3588,7 +3802,7 @@ function renderClients() {
     clAct(async () => { await walletOp(id, +q.summa, t('tx_topup') + ' · ' + t('pay_' + q.usul)); await DB.doc('mijozlar/' + id).update({ sorov: null, sorovHal: { holat: 'qabul', summa: +q.summa, at: nowIso() } }); }, 'cl_done_add', { s: som(q.summa), x: CLIENTS[id].ism }); });
   $('topup-list').querySelectorAll('[data-tu-no]').forEach(b => b.onclick = () => { const id = b.dataset.tuNo, q = CLIENTS[id].sorov;
     clAct(() => DB.doc('mijozlar/' + id).update({ sorov: null, sorovHal: { holat: 'rad', summa: +q.summa, at: nowIso() } })); });
-  renderGuestReqs();
+  renderGuestReqs(); renderGuestReqs2(); renderOcc();
   const qq = ($('cl-q').value || '').trim().toLowerCase();
   const list = ids.filter(id => { const c = CLIENTS[id] || {}; return !qq || [c.ism, c.login, c.tel].some(x => String(x || '').toLowerCase().includes(qq)); })
     .sort((a, b) => String(CLIENTS[a].ism).localeCompare(String(CLIENTS[b].ism)));
@@ -3765,7 +3979,7 @@ function renderG() {
   if (GSTAGE === 'outside') { M.innerHTML = `<div class="g-auth-card solo"><h2>${t('g_out_h')}</h2><p>${t('g_out_p')}</p></div>`; return; }
   if (GSTAGE === 'register' || GSTAGE === 'reset') {
     const reset = GSTAGE === 'reset', p = GPROF || {};
-    M.innerHTML = gAuthCard(`<h2>${t(reset ? 'g_reset_h' : 'g_reg_h')}</h2><p class="g-sub">${t(reset ? 'g_reset_p' : 'g_reg_p')}</p>
+    M.innerHTML = (reset ? (x => x) : gLanding)(gAuthCard(`<h2>${t(reset ? 'g_reset_h' : 'g_reg_h')}</h2><p class="g-sub">${t(reset ? 'g_reset_p' : 'g_reg_p')}</p>
       <form id="gg-form" class="gform" novalidate>
         ${gin('gg-ism', 'g_ism', 'text', 'name', `maxlength="60" value="${esc(p.ism || '')}"`)}${gin('gg-tel', 'g_tel', 'tel', 'tel', `maxlength="20" placeholder="+998 90 123 45 67" value="${esc(p.tel || '')}"`)}
         ${gin('gg-login', 'gt_login_new', 'text', 'username', `maxlength="20" autocapitalize="none" spellcheck="false" value="${esc((GCRED && GCRED.login) || p.login || '')}"`)}<span></span>
@@ -3773,8 +3987,8 @@ function renderG() {
         <ul class="pwchk" id="gg-chk" aria-live="polite">${['pw_len', 'pw_let', 'pw_dig', 'pw_same'].map(k => `<li data-k="${k}">${t(k)}</li>`).join('')}</ul>
         <button class="btn primary big-btn" type="submit">${t(reset ? 'g_reset_btn' : 'g_reg_btn')}</button><span class="formmsg" id="gg-msg" role="status"></span>
       </form>
-      <p class="g-switch">${t(reset ? 'g_remember' : 'g_have')} <button type="button" class="linkbtn" id="gg-tologin">${t(reset ? 'g_back_login' : 'g_have_btn')}</button></p>`);
-    wireGPw(); $('gg-tologin').onclick = () => { GSTAGE = 'login'; renderG(); };
+      <p class="g-switch">${t(reset ? 'g_remember' : 'g_have')} <button type="button" class="linkbtn" id="gg-tologin">${t(reset ? 'g_back_login' : 'g_have_btn')}</button></p>`));
+    wireGPw(); wireLanding(); $('gg-tologin').onclick = () => { GSTAGE = 'login'; renderG(); };
     $('gg-form').addEventListener('submit', async e => {
       e.preventDefault();
       const ism = $('gg-ism').value.trim().slice(0, 60), tel = $('gg-tel').value.trim().slice(0, 20), login = normLogin($('gg-login').value), p1 = $('gg-pass').value, p2 = $('gg-pass2').value;
@@ -3788,20 +4002,20 @@ function renderG() {
         const prev = GPROF || {};
         await DB.doc('mijozlar/' + UID).set({ ism, tel, login, createdAt: prev.createdAt || nowIso(), sorov: prev.sorov || null, sorovHal: prev.sorovHal || null });
         try { sessionStorage.setItem('kt_g', UID); } catch (x) {}
-        GSTAGE = 'in'; renderG(); window.scrollTo(0, 0);
+        gAfterLogin();
       } catch (err) { btn.disabled = false; ggmsg(err && err.code === 'invalid_argument' ? 'g_no_write' : 'a_fail'); }
     });
     return;
   }
   if (GSTAGE === 'login') {
-    M.innerHTML = gAuthCard(`<h2>${t('g_login_h')}</h2><p class="g-sub">${t('g_login_p')}</p>
+    M.innerHTML = gLanding(gAuthCard(`<h2>${t('g_login_h')}</h2><p class="g-sub">${t('g_login_p')}</p>
       ${GCRED ? '' : `<p class="notice-s">${t('g_no_acc')}</p>`}
       <form id="gg-form" class="gform one" novalidate>
         ${gin('gg-login', 'gt_login', 'text', 'username', 'maxlength="20" autocapitalize="none" spellcheck="false"')}${gin('gg-pass', 'gt_pass', 'password', 'current-password')}
         <button class="btn primary big-btn" type="submit">${t('gt_enter')}</button><span class="formmsg" id="gg-msg" role="status"></span>
       </form>
-      <p class="g-switch">${t('g_no_have')} <button type="button" class="linkbtn" id="gg-toreg">${t('g_no_have_btn')}</button>${GCRED ? ` · <button type="button" class="linkbtn" id="gg-forgot">${t('gt_forgot')}</button>` : ''}</p>`);
-    wireGPw();
+      <p class="g-switch">${t('g_no_have')} <button type="button" class="linkbtn" id="gg-toreg">${t('g_no_have_btn')}</button>${GCRED ? ` · <button type="button" class="linkbtn" id="gg-forgot">${t('gt_forgot')}</button>` : ''}</p>`));
+    wireGPw(); wireLanding();
     $('gg-toreg').onclick = () => { GSTAGE = GCRED ? 'reset' : 'register'; renderG(); };
     if ($('gg-forgot')) $('gg-forgot').onclick = () => { GSTAGE = 'reset'; renderG(); };
     $('gg-form').addEventListener('submit', async e => {
@@ -3811,7 +4025,7 @@ function renderG() {
       if (!login || !pass) return ggmsg('gt_fill');
       if (!GCRED) return ggmsg('g_no_acc');
       const h = await passHash(pass, GCRED.salt, GCRED.iter || 150000);
-      if (login === GCRED.login && h === GCRED.hash) { GFAILS = 0; try { sessionStorage.setItem('kt_g', UID); } catch (x) {} GSTAGE = 'in'; renderG(); window.scrollTo(0, 0); }
+      if (login === GCRED.login && h === GCRED.hash) { GFAILS = 0; try { sessionStorage.setItem('kt_g', UID); } catch (x) {} gAfterLogin(); }
       else { GFAILS++; $('gg-pass').value = ''; if (GFAILS >= 5) { GWAIT = Date.now() + 30000; GFAILS = 0; ggmsg('gt_wait', { s: 30 }); } else ggmsg('gt_wrong', { n: 5 - GFAILS }); }
     });
     return;
@@ -3820,7 +4034,7 @@ function renderG() {
 }
 
 /* ---- yo'naltirish: #mehmon = bosh sahifa, #g-<bo'lim> = bo'lim (brauzerning "Orqaga" tugmasi ham ishlaydi) ---- */
-const GSECS = ['hamyon', 'bron', 'taomnoma', 'aksiyalar', 'chegirmalar', 'qulayliklar', 'haqida', 'yordam', 'profil'];
+const GSECS = ['hamyon', 'bron', 'taomnoma', 'aksiyalar', 'chegirmalar', 'qulayliklar', 'tadbir', 'sertifikat', 'sharh', 'haqida', 'yordam', 'profil'];
 const tabFromHash = h => { h = String(h || '').replace(/^#/, ''); const k = h.startsWith('g-') ? h.slice(2) : ''; return GSECS.includes(k) ? k : 'bosh'; };
 GTAB = tabFromHash(location.hash);
 function goTab(k) { GTOPUP = false; const h = k === 'bosh' ? 'mehmon' : 'g-' + k; try { if (location.hash === '#' + h) { GTAB = k; renderG(); } else location.hash = h; } catch (e) { GTAB = k; renderG(); } window.scrollTo(0, 0); }
@@ -3844,19 +4058,26 @@ const GICON = {
   haqida: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/>',
   yordam: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/>',
   profil: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+  tadbir: '<path d="M6 21V11M18 21V11M3 11h18M5 11l2-6h10l2 6M9 21v-5h6v5"/>',
+  sertifikat: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 13h18M12 8c-2-4-6-4-6-1.5S10 8 12 8zM12 8c2-4 6-4 6-1.5S14 8 12 8z"/>',
+  sharh: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
   bosh: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'
 };
 const gic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${GICON[k] || ''}</svg>`;
-const GGROUPS = [['gg_money', ['hamyon']], ['gg_stay', ['bron', 'qulayliklar']], ['gg_food', ['taomnoma']], ['gg_perks', ['aksiyalar', 'chegirmalar']], ['gg_info', ['haqida', 'yordam', 'profil']]];
+const GGROUPS = [['gg_money', ['hamyon', 'sertifikat']], ['gg_stay', ['bron', 'qulayliklar', 'tadbir']], ['gg_food', ['taomnoma']], ['gg_perks', ['aksiyalar', 'chegirmalar']], ['gg_info', ['haqida', 'sharh', 'yordam', 'profil']]];
 const GBOTTOM = ['bosh', 'hamyon', 'bron', 'taomnoma', 'profil'];
 const uidN = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const arr = x => Array.isArray(x) ? x : [];
 /* Gemini'da yaratilgan rasmlar (img/ papkasi) */
 const GIMG = { hero: 'img/oromgoh.webp', taom: 'img/taom.webp', rooms: ['img/xona-standart.webp', 'img/xona-oilaviy.webp', 'img/xona-lyuks.webp'] };
-const roomImg = (r, i) => { const n = String(r.nom || '').toLowerCase(); return /oila|family|сем/.test(n) ? GIMG.rooms[1] : /lyuks|lux|люкс|suite/.test(n) ? GIMG.rooms[2] : /standart|standard|станд/.test(n) ? GIMG.rooms[0] : GIMG.rooms[Math.min(i, 2)]; };
+const roomImg = (r, i) => { const n = String(r.nom || '').toLowerCase(); return /villa|kottej|cottage|коттедж|вилла|chalet/.test(n) ? 'img/oromgoh.webp' : /oila|family|сем/.test(n) ? GIMG.rooms[1] : /lyuks|lux|люкс|suite/.test(n) ? GIMG.rooms[2] : /standart|standard|станд/.test(n) ? GIMG.rooms[0] : GIMG.rooms[Math.min(i, 2)]; };
 const amenImg = a => { const n = (a.nom + ' ' + (a.matn || '')).toLowerCase(); return /basseyn|pool|бассейн/.test(n) && !/spa|hammom/.test(n) ? 'img/basseyn.webp' : /spa|hammom|massaj|сауна/.test(n) ? 'img/spa.webp' : /sayr|tog'|hik|поход/.test(n) && !/qayiq/.test(n) ? 'img/sayr.webp' : /qayiq|suv ombori|boat/.test(n) ? 'img/oromgoh.webp' : /restoran|taom|ovqat/.test(n) ? 'img/taom.webp' : ''; };
-const ROOM_DEF = [{ nom: 'Standart', k: 1, matn: '2 kishilik, tog' + "'" + 'ga qaragan' }, { nom: 'Oilaviy', k: 1.3, matn: '4 kishilik, ikki xonali' }, { nom: 'Lyuks', k: 1.8, matn: 'suv ombori manzarasi, alohida ayvon' }];
-const roomTypes = () => { const r = (KAT.sozlama || {}).turlar; return (Array.isArray(r) && r.length ? r : ROOM_DEF).map(x => ({ nom: String(x.nom || ''), k: +x.k > 0 ? +x.k : 1, matn: String(x.matn || '') })); };
+const ROOM_DEF = [{ nom: 'Standart', k: 1, matn: "2 kishilik, tog'ga qaragan", m2: 28, kishi: 3, karavot: '1 katta yoki 2 alohida', manzara: "tog' manzarasi" },
+  { nom: 'Oilaviy', k: 1.3, matn: '4 kishilik, ikki xonali', m2: 45, kishi: 5, karavot: '1 katta + 2 alohida', manzara: "bog' va basseyn" },
+  { nom: 'Lyuks', k: 1.8, matn: 'suv ombori manzarasi, alohida ayvon', m2: 60, kishi: 3, karavot: '1 king-size', manzara: 'Chorvoq suv ombori' },
+  { nom: 'Villa', k: 3.2, matn: '2 yotoqxonali kottej, oshxona, mangal, shaxsiy hovli', m2: 120, kishi: 6, karavot: '2 katta + 2 alohida', manzara: "tog' va suv ombori" }];
+const roomTypes = () => { const r = (KAT.sozlama || {}).turlar; return (Array.isArray(r) && r.length ? r : ROOM_DEF).map((x, i) => { const d = ROOM_DEF.find(y => y.nom === x.nom) || ROOM_DEF[Math.min(i, ROOM_DEF.length - 1)];
+  return { nom: String(x.nom || ''), k: +x.k > 0 ? +x.k : 1, matn: String(x.matn || ''), m2: +x.m2 > 0 ? +x.m2 : d.m2, kishi: +x.kishi > 0 ? +x.kishi : d.kishi, karavot: String(x.karavot || d.karavot), manzara: String(x.manzara || d.manzara) }; }); };
 const stPill = h => `<span class="pill gst-${h}">${t('gs_' + h)}</span>`;
 async function profPatch(o) { await DB.doc('mijozlar/' + UID).update(o); }
 
@@ -3942,6 +4163,7 @@ const cartCount = () => Object.values(GCART).reduce((a, b) => a + b, 0);
 const cartLines = () => (KAT.menyu || []).map((i, k) => ({ ...i, k, soni: GCART[k] || 0 })).filter(i => i.soni > 0);
 
 function gSection(w) {
+  const s2 = gSection2(w); if (s2 !== null) return s2;
   const td = today(), ch = w.tier.ch, dp = n => Math.round(n * (100 - ch) / 100), p = GPROF || {};
   if (GTAB === 'hamyon') {
     const tx = arr((GWAL || {}).tarix).slice().reverse();
@@ -3955,12 +4177,14 @@ function gSection(w) {
         <label for="br-ket">${t('bron_ket')}<input id="br-ket" type="date" min="${addDays(td, 1)}" value="${esc(GBR.ket || addDays(td, 10))}"></label>
         <label for="br-katta">${t('bron_katta')}<input id="br-katta" type="number" min="1" max="10" value="${GBR.katta || 2}"></label>
         <label for="br-bola">${t('bron_bola')}<input id="br-bola" type="number" min="0" max="10" value="${GBR.bola ?? 0}"></label>
-        <fieldset class="br-types"><legend>${t('bron_tur')}</legend>${types.map((r, i) => `<label class="br-type"><input type="radio" name="br-tur" value="${i}" ${(GBR.tur || 0) === i ? 'checked' : ''}><img class="br-img" src="${roomImg(r, i)}" alt="" loading="lazy"><span><b>${esc(r.nom)}</b><small>${esc(r.matn)}</small><small>${t('bron_k', { s: som(Math.round(soz().narx * r.k)) })}</small></span></label>`).join('')}</fieldset>
+        <label for="br-kichik">${t('lp_baby')}<input id="br-kichik" type="number" min="0" max="5" value="${GBR.kichik ?? 0}"></label>
+        <fieldset class="br-types"><legend>${t('bron_tur')}</legend>${types.map((r, i) => `<label class="br-type"><input type="radio" name="br-tur" value="${i}" ${(GBR.tur || 0) === i ? 'checked' : ''}><img class="br-img" src="${roomImg(r, i)}" alt="" loading="lazy"><span><b>${esc(r.nom)}</b><small>${esc(r.matn)}</small><small>${r.m2} m² · ${t('rm_kishi', { n: r.kishi })} · ${esc(r.manzara)}</small><small>${t('lp_from', { s: som(nightPrice(GBR.kel || addDays(td, 7), r)) })}</small></span></label>`).join('')}</fieldset>
+        <fieldset class="br-add full"><legend>${t('ad_h')}</legend>${ADDONS.map(o => `<label class="chk"><input type="checkbox" name="br-add" value="${o.k}" ${arr(GBR.addons).includes(o.k) ? 'checked' : ''}><span><b>${t('ad_' + o.k)}</b><small>${som(o.narx)} ${t(o.per === 'bir' ? 'ad_once' : 'ad_pp')}</small></span></label>`).join('')}</fieldset>
         <label for="br-izoh" class="full">${t('bron_izoh')}<input id="br-izoh" maxlength="140" value="${esc(GBR.izoh || '')}" placeholder="${esc(t('bron_izoh_ph'))}"></label>
         <div class="br-est full" id="br-est"></div>
         <button type="submit" class="btn primary big-btn">${t('bron_send')}</button><span class="formmsg" id="br-msg" role="status"></span>
       </form><p class="hint">${t('bron_how')}</p></section>
-      <section class="g-body"><h2>${t('bron_mine')}</h2>${list.length ? `<div class="g-list">${list.map(b => `<div class="g-row"><span><b>${esc(b.kel)} → ${esc(b.ket)}</b> ${stPill(b.holat)}<br><small>${esc(b.tur)} · ${t('bron_ppl', { a: b.katta, c: b.bola })} · ≈ ${som(b.taxmin)}${b.xona ? ' · ' + t('g_room', { x: esc(b.xona) }) : ''}</small></span>${b.holat === 'kutilmoqda' ? `<button type="button" class="btn sm" data-br-cancel="${b.id}">${t('w_pend_cancel')}</button>` : ''}</div>`).join('')}</div>` : `<p class="empty">${t('e_bron')}</p>`}</section>`;
+      <section class="g-body"><h2>${t('bron_mine')}</h2>${list.length ? `<div class="g-list">${list.map(b => `<div class="g-row"><span><b>${esc(b.kel)} → ${esc(b.ket)}</b> ${stPill(b.holat)}<br><small>${esc(b.tur)} · ${t('bron_ppl', { a: b.katta, c: b.bola })} · ≈ ${som(b.taxmin)}${b.xona ? ' · ' + t('g_room', { x: esc(b.xona) }) : ''}</small></span>${b.holat === 'kutilmoqda' ? `<button type="button" class="btn sm" data-br-cancel="${b.id}">${t('w_pend_cancel')}</button>` : ''}${b.holat === 'qabul' && b.ket >= td ? checkinForm(b, w) : ''}</div>`).join('')}</div>` : `<p class="empty">${t('e_bron')}</p>`}</section>`;
   }
   if (GTAB === 'taomnoma') {
     const items = KAT.menyu || [], lines = cartLines(), jami = lines.reduce((a, i) => a + dp(+i.narx || 0) * i.soni, 0);
@@ -4041,15 +4265,16 @@ function wireSection(w) {
   });
   /* bron */
   if ($('br-form')) {
-    const read = () => { GBR = { kel: $('br-kel').value, ket: $('br-ket').value, katta: +$('br-katta').value, bola: +$('br-bola').value, tur: +((M.querySelector('[name=br-tur]:checked') || {}).value || 0), izoh: $('br-izoh').value }; };
-    const est = () => { read(); const e = brEstimate(w); $('br-est').innerHTML = e.n > 0 ? `<span>${t('bron_est', { n: e.n, t: esc(e.r.nom), a: e.a, c: e.c })}${w.tier.ch ? ' · ' + t('w_rate_d', { c: w.tier.ch }) : ''}</span><b>≈ ${som(e.sum)}</b><small>${e.sum <= w.balans ? t('bron_cov') : t('bron_nocov', { s: som(e.sum - w.balans) })}</small>` : `<span>${t('bron_dates')}</span>`; };
+    const read = () => { GBR = { kel: $('br-kel').value, ket: $('br-ket').value, katta: +$('br-katta').value, bola: +$('br-bola').value, kichik: +$('br-kichik').value || 0, tur: +((M.querySelector('[name=br-tur]:checked') || {}).value || 0), izoh: $('br-izoh').value, addons: [...M.querySelectorAll('[name=br-add]:checked')].map(x => x.value) }; };
+    const est = () => { read(); const q = quote(GBR, w.tier.ch); $('br-est').innerHTML = quoteHtml(q, w.tier.ch) + (q.n ? `<small>${q.total <= w.balans ? t('bron_cov') : t('bron_nocov', { s: som(q.total - w.balans) })}</small>` : ''); };
     $('br-form').addEventListener('input', est); est();
     $('br-form').addEventListener('submit', async e => {
-      e.preventDefault(); read(); const x = brEstimate(w), td = today();
+      e.preventDefault(); read(); const q = quote(GBR, w.tier.ch), x = { ...brEstimate(w), sum: q.total }, td = today();
+      if (q.over) return say('br-msg', 'err', 'qt_over', { n: q.r.kishi });
       if (!GBR.kel || GBR.kel < td) return say('br-msg', 'err', 'bron_bad_kel');
       if (!(x.n > 0) || x.n > 60) return say('br-msg', 'err', 'bron_bad_ket');
       if (!(x.a >= 1 && x.a <= 10) || x.c > 10) return say('br-msg', 'err', 'bron_bad_ppl');
-      const b = { id: uidN(), kel: GBR.kel, ket: GBR.ket, katta: x.a, bola: x.c, tur: x.r.nom, izoh: String(GBR.izoh || '').slice(0, 140), taxmin: x.sum, holat: 'kutilmoqda', at: nowIso() };
+      const b = { id: uidN(), kel: GBR.kel, ket: GBR.ket, katta: x.a, bola: x.c, tur: x.r.nom, kichik: q.kk, qoshimcha: q.add.map(a => a[0]), taklif: q.best ? q.best.k : '', izoh: String(GBR.izoh || '').slice(0, 140), taxmin: x.sum, holat: 'kutilmoqda', at: nowIso() };
       try { await profPatch({ bronlar: arr((GPROF || {}).bronlar).concat([b]).slice(-20) }); GBR = {}; say('br-msg', 'ok', 'bron_sent'); renderG(); } catch (err) { say('br-msg', 'err', wrErr(err)); }
     });
   }
@@ -4085,6 +4310,7 @@ function wireSection(w) {
   });
   if ($('pf-pass')) $('pf-pass').onclick = () => { GSTAGE = 'reset'; renderG(); window.scrollTo(0, 0); };
   if ($('pf-out')) $('pf-out').onclick = () => $('g-out').click();
+  wireSection2();
 }
 
 /* ---- demo: namuna mijozlar ---- */
@@ -4097,7 +4323,10 @@ function demoGuests(rnd, pick, NM_) {
     const b0 = i === 1 ? [{ id: 'db1', kel: addDays(td, 12), ket: addDays(td, 16), katta: 2, bola: 2, tur: 'Oilaviy', izoh: 'Bolalar uchun qo\'shimcha karavot', taxmin: 3159000, holat: 'kutilmoqda', at: `${td}T07:55:00.000Z` }] : i === 8 ? [{ id: 'db2', kel: addDays(td, 3), ket: addDays(td, 5), katta: 2, bola: 0, tur: 'Lyuks', izoh: '', taxmin: 1377000, holat: 'kutilmoqda', at: `${td}T09:20:00.000Z` }] : [];
     const o0 = i === 0 ? [{ id: 'do1', items: [{ nom: 'Choyxona palovi', soni: 2, narx: 72250 }, { nom: "Ko'k choy (choynak)", soni: 1, narx: 12750 }], jami: 157250, joy: 'B214 xona', holat: 'kutilmoqda', at: `${td}T12:10:00.000Z` }] : [];
     const x0 = i === 6 ? [{ id: 'dx1', matn: 'Is there an airport transfer tomorrow at 9 am?', at: `${td}T10:02:00.000Z` }] : [];
-    mijozlar[id] = { bronlar: b0, buyurtmalar: o0, xabarlar: x0, ism, login, tel, createdAt: `${addDays(td, -400 + i * 30)}T10:00:00.000Z`, sorov: i === 2 ? { summa: 1000000, usul: 'karta', at: `${td}T08:40:00.000Z` } : i === 5 ? { summa: 500000, usul: 'naqd', at: `${td}T11:05:00.000Z` } : null };
+    const ex = i === 4 ? { tadbirlar: [{ id: 'de1', tur: 'toy', sana: addDays(td, 40), n: 180, izoh: 'Kechki 18:00, terrasada', holat: 'kutilmoqda', at: `${td}T09:05:00.000Z` }] }
+      : i === 6 ? { sertBuy: [{ id: 'dc1', summa: 1000000, kim: 'Li Na', matn: 'Happy birthday!', holat: 'kutilmoqda', at: `${td}T10:30:00.000Z` }] }
+      : i === 0 ? { sharh: { baho: 5, matn: "Basseyn issiq, xodimlar xushmuomala. Bolalar maydonchasi biroz kichik.", holat: 'kutilmoqda', at: `${td}T08:00:00.000Z` } } : {};
+    mijozlar[id] = { ...ex, bronlar: b0, buyurtmalar: o0, xabarlar: x0, ism, login, tel, createdAt: `${addDays(td, -400 + i * 30)}T10:00:00.000Z`, sorov: i === 2 ? { summa: 1000000, usul: 'karta', at: `${td}T08:40:00.000Z` } : i === 5 ? { summa: 500000, usul: 'naqd', at: `${td}T11:05:00.000Z` } : null };
     const muddat = i === 7 ? addDays(td, 12) : i === 3 ? addDays(td, -20) : addMonths(addDays(td, -Math.floor(rnd() * 200)), 12);
     hamyon[id] = { balans: bal, tashriflar: v, muddat, tarix: bal ? [{ at: `${addDays(td, -40)}T12:00:00.000Z`, summa: bal + 450000, izoh: 'Hisob to\'ldirildi' }, { at: `${addDays(td, -2)}T13:10:00.000Z`, summa: -450000, izoh: 'Turar joy, 1 kun' }] : [] };
   });
@@ -4126,6 +4355,255 @@ function localBackend() {
 function localReset() { try { localStorage.removeItem('oromgoh_db'); sessionStorage.clear(); } catch (e) {} location.hash = ''; location.reload(); }
 document.addEventListener('click', e => { const b = e.target.closest('[data-local-reset]'); if (!b) return;
   if (b.dataset.localReset === '1') { b.dataset.localReset = '2'; b.textContent = t('local_reset_q'); return; } localReset(); });
+
+
+/* ================= Raqobatchilardan olingan g'oyalar: ochiq bosh sahifa, mavsumiy narx, takliflar, qo'shimcha xizmatlar,
+   onlayn check-in, tadbirlar, sovg'a sertifikati, sharhlar, valyuta, bandlik taqvimi ================= */
+
+/* ---- valyuta (taxminiy kurs; faqat ko'rsatish uchun, hisob so'mda yuritiladi) ---- */
+const CUR_RATE = { UZS: 1, USD: 12600, EUR: 13700, RUB: 150 };
+let CUR = 'UZS'; try { const c = localStorage.getItem('oromgoh_cur'); if (CUR_RATE[c]) CUR = c; } catch (e) {}
+function money(n) {
+  n = +n || 0;
+  if (!GMODE || CUR === 'UZS') return `${fmt(n)} ${t('som')}`;
+  const v = n / CUR_RATE[CUR], s = { USD: '$', EUR: '€', RUB: '₽' }[CUR];
+  return `≈ ${v >= 100 ? fmt(Math.round(v)) : v.toFixed(1)} ${s}`;
+}
+
+/* ---- mavsumiy narx (Booking/Expedia: sana tanlansa narx; Rixos: mavsum va dam olish kunlari) ---- */
+const DEF_MAVSUM = { yoz: 1.25, qish: 1.15, past: 0.85, dam: 1.1 };
+const mavsum = () => { const m = (KAT.sozlama || {}).mavsum || {}; const o = { ...DEF_MAVSUM }; Object.keys(o).forEach(k => { if (+m[k] > 0) o[k] = +m[k]; }); return o; };
+function seasonOf(d) { const m = +d.slice(5, 7), day = +d.slice(8, 10); if (m >= 6 && m <= 8) return 'yoz'; if ((m === 12 && day >= 20) || m === 1 || m === 2) return 'qish'; if (m === 11 || m === 3) return 'past'; return 'oddiy'; }
+function nightPrice(d, r) {
+  const ms = mavsum(), s = seasonOf(d), f = s === 'oddiy' ? 1 : ms[s], wd = new Date(d + 'T12:00:00').getDay();
+  return Math.round(soz().narx * r.k * f * (wd === 5 || wd === 6 ? ms.dam : 1) / 1000) * 1000;
+}
+/* qo'shimcha xizmatlar (Mews: bron va check-in vaqtida xizmat qo'shish) */
+const ADDONS = [{ k: 'transfer', narx: 350000, per: 'bir' }, { k: 'nonushta', narx: 60000, per: 'kk' }, { k: 'spa', narx: 300000, per: 'bir' }, { k: 'chang', narx: 250000, per: 'kk', qish: true }, { k: 'kech', narx: 150000, per: 'bir' }];
+/* takliflar (Rixos: erta bron, kamida N kecha) */
+const OFFERS = [{ k: 'erta', p: 10, test: q => q.lead >= 30 }, { k: 'uzoq7', p: 15, test: q => q.n >= 7 }, { k: 'uzoq4', p: 10, test: q => q.n >= 4 && q.n < 7 }];
+function quote(s, tierCh = 0) {
+  const types = roomTypes(), r = types[+s.tur || 0] || types[0], n = s.kel && s.ket ? daysBetween(s.kel, s.ket) : 0;
+  if (!(n > 0)) return { n: 0, r };
+  const a = Math.max(1, +s.katta || 1), c = Math.max(0, +s.bola || 0), kk = Math.max(0, +s.kichik || 0), ppl = a + c * 0.5;
+  const nights = []; let base = 0;
+  for (let i = 0; i < n; i++) { const d = addDays(s.kel, i), p = nightPrice(d, r); nights.push([d, p, seasonOf(d)]); base += p; }
+  const room = Math.round(base * ppl), lead = daysBetween(today(), s.kel);
+  const best = OFFERS.filter(o => o.test({ n, lead })).sort((x, y) => y.p - x.p)[0] || null;
+  const disc = best ? Math.round(room * best.p / 100) : 0, tierDisc = Math.round((room - disc) * tierCh / 100);
+  const add = (s.addons || []).map(k => { const o = ADDONS.find(x => x.k === k); return o ? [k, o.per === 'bir' ? o.narx : o.narx * (a + c) * n] : null; }).filter(Boolean);
+  const addSum = add.reduce((x, y) => x + y[1], 0);
+  return { r, n, a, c, kk, nights, ppl, room, best, disc, tierDisc, add, addSum, total: room - disc - tierDisc + addSum, from: Math.min(...nights.map(x => x[1])), over: a + c + kk > (r.kishi || 9) };
+}
+function quoteHtml(q, tierCh) {
+  if (!q.n) return `<span>${t('bron_dates')}</span>`;
+  const seasons = [...new Set(q.nights.map(x => x[2]))].map(s => t('ms_' + s)).join(', ');
+  return `<div class="qt">
+    <div class="qt-row"><span>${t('qt_room', { t: esc(q.r.nom), n: q.n, p: fmt(q.ppl) })}<br><small>${t('qt_season', { s: seasons })}</small></span><b>${money(q.room)}</b></div>
+    ${q.best ? `<div class="qt-row ok"><span>${t('of_' + q.best.k)} (−${q.best.p}%)</span><b>−${money(q.disc)}</b></div>` : ''}
+    ${q.tierDisc ? `<div class="qt-row ok"><span>${t('qt_tier', { c: tierCh })}</span><b>−${money(q.tierDisc)}</b></div>` : ''}
+    ${q.add.map(([k, v]) => `<div class="qt-row"><span>+ ${t('ad_' + k)}</span><b>${money(v)}</b></div>`).join('')}
+    <div class="qt-row tot"><span>${t('qt_total')}</span><b>${money(q.total)}</b></div>
+    ${q.kk ? `<small>${t('qt_kids_free', { n: q.kk })}</small>` : ''}${q.over ? `<small class="warn">${t('qt_over', { n: q.r.kishi })}</small>` : ''}
+    <small>${t('qt_policy')}</small></div>`;
+}
+
+/* ---- ochiq bosh sahifa (kirishdan oldin): qidiruv, xonalar, takliflar, mavsumlar, tadbirlar, sharhlar, yaqin joylar, iqlim ---- */
+let GSRCH = null, GAFTER = null;
+const srch = () => GSRCH || (GSRCH = { kel: addDays(today(), 7), ket: addDays(today(), 10), katta: 2, bola: 0, kichik: 0 });
+const NEAR = [['near_dam', 5], ['near_amirsoy', 22], ['near_beldersoy', 24], ['near_chimgan', 28], ['near_ugam', 1], ['near_tashkent', 80], ['near_airport', 85]];
+const CLIMATE = [3, 5, 11, 18, 23, 29, 32, 31, 26, 19, 11, 5];
+function gLanding(authHtml) {
+  const s = srch(), types = roomTypes(), rev = KAT.sharhlar || [];
+  const avg = rev.length ? (rev.reduce((a, r) => a + (+r.baho || 0), 0) / rev.length).toFixed(1) : null;
+  return `<section class="lp-hero"><div class="lp-hero-in"><h1>${t('lp_h1')}</h1><p>${t('lp_sub')}</p>
+      <form class="lp-search" id="lp-search" novalidate>
+        <label>${t('bron_kel')}<input type="date" id="ls-kel" min="${today()}" value="${esc(s.kel)}"></label>
+        <label>${t('bron_ket')}<input type="date" id="ls-ket" min="${addDays(today(), 1)}" value="${esc(s.ket)}"></label>
+        <label>${t('bron_katta')}<input type="number" id="ls-katta" min="1" max="10" value="${s.katta}"></label>
+        <label>${t('lp_kids')}<input type="number" id="ls-bola" min="0" max="10" value="${s.bola}"></label>
+        <label>${t('lp_baby')}<input type="number" id="ls-kichik" min="0" max="5" value="${s.kichik}"></label>
+        <button type="submit" class="btn primary">${t('lp_find')}</button>
+      </form></div></section>
+    <ul class="lp-trust">${['tr_cancel', 'tr_pay', 'tr_kids', 'tr_road'].map(k => `<li>${t(k)}</li>`).join('')}</ul>
+    <section class="lp-sec" id="lp-results">${lpResults()}</section>
+    <section class="lp-sec"><h2>${t('lp_rooms')}</h2><div class="lp-rooms">${types.map((r, i) => `<article class="lp-room"><img src="${roomImg(r, i)}" alt="" loading="lazy"><div><h3>${esc(r.nom)}</h3>
+        <ul class="facts-i"><li>${r.m2} m²</li><li>${t('rm_kishi', { n: r.kishi })}</li><li>${esc(r.karavot)}</li><li>${esc(r.manzara)}</li></ul>
+        <p class="price-from">${t('lp_from', { s: money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000) })}</p>
+        <button type="button" class="btn sm" data-lp-book="${i}">${t('lp_choose')}</button></div></article>`).join('')}</div></section>
+    <section class="lp-sec"><h2>${t('lp_offers')}</h2><div class="lp-offers">${OFFERS.map(o => `<div class="lp-offer"><b>−${o.p}%</b><span>${t('of_' + o.k)}</span><small>${t('ofd_' + o.k)}</small></div>`).join('')}
+        <div class="lp-offer"><b>0 ${t('som')}</b><span>${t('of_kids')}</span><small>${t('ofd_kids')}</small></div></div></section>
+    <section class="lp-sec lp-two"><article class="lp-season"><img src="img/basseyn.webp" alt="" loading="lazy"><div><h3>${t('ss_yoz')}</h3><p>${t('ss_yoz_p')}</p></div></article>
+      <article class="lp-season"><img src="img/qish.webp" alt="" loading="lazy"><div><h3>${t('ss_qish')}</h3><p>${t('ss_qish_p')}</p></div></article></section>
+    <section class="lp-sec"><h2>${t('lp_events')}</h2><div class="lp-two"><article class="lp-season"><img src="img/banket.webp" alt="" loading="lazy"><div><h3>${t('ev_toy')}</h3><p>${t('ev_toy_p')}</p></div></article>
+      <article class="lp-season"><img src="img/konferensiya.webp" alt="" loading="lazy"><div><h3>${t('ev_konf')}</h3><p>${t('ev_konf_p')}</p></div></article></div>
+      <p class="hint">${t('ev_how')}</p></section>
+    <section class="lp-sec"><h2>${t('lp_reviews')}${avg ? ` <span class="rv-avg">★ ${avg} · ${t('rv_count', { n: rev.length })}</span>` : ''}</h2>
+      ${rev.length ? `<div class="rv-list">${rev.slice(-6).reverse().map(r => `<article class="rv"><b>${'★'.repeat(+r.baho || 0)}${'☆'.repeat(5 - (+r.baho || 0))}</b><p>${esc(r.matn)}</p><small>${esc(r.ism)} · ${esc(r.sana)}</small></article>`).join('')}</div>` : `<p class="empty">${t('rv_none')}</p>`}</section>
+    <section class="lp-sec lp-two"><div><h2>${t('lp_near')}</h2><ul class="near">${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul></div>
+      <div><h2>${t('lp_climate')}</h2><div class="clim">${CLIMATE.map((v, i) => `<div class="clim-c"><i style="height:${Math.max(6, v * 3)}px"></i><b>${v}°</b><small>${(MONTHS_SHORT[LANG] || MONTHS_SHORT.uz)[i]}</small></div>`).join('')}</div><p class="hint">${t('clim_note')}</p></div></section>
+    <section class="lp-sec" id="lp-auth"><h2>${t('lp_account')}</h2><p class="hint">${t('lp_account_p')}</p>${authHtml}</section>`;
+}
+const MONTHS_SHORT = { uz: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'], ru: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
+function lpResults() {
+  const s = srch(), n = daysBetween(s.kel, s.ket);
+  if (!(n > 0)) return `<p class="empty">${t('bron_bad_ket')}</p>`;
+  const rows = roomTypes().map((r, i) => ({ i, r, q: quote({ ...s, tur: i }, 0) }));
+  return `<h2>${t('lp_results', { a: s.kel, b: s.ket, n })}</h2><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
+      <div class="lp-r-main"><h3>${esc(r.nom)}</h3><small>${r.m2} m² · ${t('rm_kishi', { n: r.kishi })} · ${esc(r.manzara)}</small>
+      ${q.best ? `<span class="pill gst-qabul">${t('of_' + q.best.k)} −${q.best.p}%</span>` : ''}${q.over ? `<span class="pill gst-rad">${t('qt_over', { n: r.kishi })}</span>` : ''}</div>
+      <div class="lp-r-price"><small>${t('lp_total_n', { n })}</small><b>${money(q.total)}</b><small>${t('lp_per', { s: money(Math.round(q.total / n)) })}</small>
+      <button type="button" class="btn primary sm" data-lp-book="${i}" ${q.over ? 'disabled' : ''}>${t('lp_book')}</button></div></article>`).join('')}</div>
+    <p class="hint">${t('lp_res_note')}</p>`;
+}
+function wireLanding() {
+  const f = $('lp-search'); if (!f) return;
+  const read = () => { GSRCH = { kel: $('ls-kel').value, ket: $('ls-ket').value, katta: Math.max(1, +$('ls-katta').value || 1), bola: Math.max(0, +$('ls-bola').value || 0), kichik: Math.max(0, +$('ls-kichik').value || 0) }; };
+  f.addEventListener('submit', e => { e.preventDefault(); read(); $('lp-results').innerHTML = lpResults(); wireBook(); $('lp-results').scrollIntoView({ behavior: 'smooth' }); });
+  const wireBook = () => document.querySelectorAll('[data-lp-book]').forEach(b => b.onclick = () => {
+    read(); GBR = { ...GSRCH, tur: +b.dataset.lpBook }; GAFTER = 'bron';
+    const a = $('lp-auth'); a.scrollIntoView({ behavior: 'smooth' }); ggmsg('lp_need_login', { t: roomTypes()[+b.dataset.lpBook].nom }, 'ok');
+  });
+  wireBook();
+}
+function gAfterLogin() { GSTAGE = 'in'; const go = GAFTER; GAFTER = null; if (go) goTab(go); else { renderG(); window.scrollTo(0, 0); } }
+
+/* ---- shaxsiy kabinet: yangi bo'limlar ---- */
+const EV_TYPES = ['toy', 'banket', 'konf', 'korp', 'topchan'];
+function gSection2(w) {
+  const p = GPROF || {}, td = today();
+  if (GTAB === 'tadbir') {
+    const list = arr(p.tadbirlar).slice().reverse();
+    return `<div class="lp-two"><figure class="g-banner"><img src="img/banket.webp" alt="" loading="lazy"><figcaption>${t('ev_toy')}</figcaption></figure><figure class="g-banner"><img src="img/konferensiya.webp" alt="" loading="lazy"><figcaption>${t('ev_konf')}</figcaption></figure></div>
+      <section class="g-card-l"><h2>${t('ev_new')}</h2><form id="ev-form" class="gform" novalidate>
+        <label for="ev-tur">${t('ev_tur')}<select id="ev-tur">${EV_TYPES.map(k => `<option value="${k}">${t('evt_' + k)}</option>`).join('')}</select></label>
+        <label for="ev-sana">${t('ev_sana')}<input id="ev-sana" type="date" min="${addDays(td, 1)}" value="${addDays(td, 14)}"></label>
+        <label for="ev-n">${t('ev_n')}<input id="ev-n" type="number" min="1" max="1000" value="50"></label>
+        <label for="ev-izoh">${t('bron_izoh')}<input id="ev-izoh" maxlength="200" placeholder="${esc(t('ev_izoh_ph'))}"></label>
+        <button type="submit" class="btn primary">${t('ev_send')}</button><span class="formmsg" id="ev-msg" role="status"></span></form>
+        <p class="hint">${t('ev_how')}</p></section>
+      <section class="g-body"><h2>${t('ev_mine')}</h2>${list.length ? `<div class="g-list">${list.map(x => `<div class="g-row"><span><b>${t('evt_' + x.tur)}</b> ${stPill(x.holat)}<br><small>${esc(x.sana)} · ${t('ev_ppl', { n: x.n })}${x.javob ? ' · ' + esc(x.javob) : ''}</small></span></div>`).join('')}</div>` : `<p class="empty">${t('e_ev')}</p>`}</section>`;
+  }
+  if (GTAB === 'sertifikat') {
+    const buys = arr(p.sertBuy).slice().reverse(), uses = arr(p.sertUse).slice().reverse();
+    return `<section class="g-card-l cert"><div class="cert-card"><b class="tb-brand">Oromgoh<span>.uz</span></b><span>${t('ct_card')}</span><b class="cert-sum">${money(GCERT || 1000000)}</b></div>
+        <div><h2>${t('ct_buy')}</h2><form id="ct-form" class="gform" novalidate>
+        <div class="w-amts full">${[500000, 1000000, 2000000, 5000000].map(a => `<button type="button" class="btn sm ${(GCERT || 1000000) === a ? 'sel' : ''}" data-ct="${a}">${fmt(a)}</button>`).join('')}</div>
+        <label for="ct-kim">${t('ct_kim')}<input id="ct-kim" maxlength="60" placeholder="${esc(t('ct_kim_ph'))}"></label>
+        <label for="ct-matn">${t('ct_matn')}<input id="ct-matn" maxlength="120" placeholder="${esc(t('ct_matn_ph'))}"></label>
+        <button type="submit" class="btn primary">${t('ct_send')}</button><span class="formmsg" id="ct-msg" role="status"></span></form>
+        <p class="hint">${t('ct_how')}</p></div></section>
+      <section class="g-card-l"><h2>${t('ct_use')}</h2><form id="cu-form" class="gform one" novalidate><label for="cu-kod">${t('ct_kod')}<input id="cu-kod" maxlength="14" placeholder="OROM-XXXX-XXXX" autocapitalize="characters"></label>
+        <button type="submit" class="btn primary">${t('ct_use_btn')}</button><span class="formmsg" id="cu-msg" role="status"></span></form></section>
+      <section class="g-body"><h2>${t('ct_mine')}</h2>${buys.length + uses.length ? `<div class="g-list">${buys.map(x => `<div class="g-row"><span><b>${money(x.summa)}</b> ${stPill(x.holat)}<br><small>${t('ct_for', { x: esc(x.kim || '—') })}${x.kod ? ` · <b class="mono">${esc(x.kod)}</b>` : ''}</small></span></div>`).join('')}${uses.map(x => `<div class="g-row"><span><b class="mono">${esc(x.kod)}</b> ${stPill(x.holat)}<br><small>${x.sabab ? esc(t(x.sabab)) : t('ct_redeem_l')}</small></span></div>`).join('')}</div>` : `<p class="empty">${t('e_ct')}</p>`}</section>`;
+  }
+  if (GTAB === 'sharh') {
+    const my = p.sharh, can = (+((GWAL || {}).tashriflar) || 0) > 0 || arr(p.bronlar).some(b => b.holat === 'qabul'), rev = KAT.sharhlar || [];
+    return `${!can ? `<p class="notice-s">${t('rv_cant')}</p>` : my && my.holat !== 'rad' ? `<section class="g-card-l"><h2>${t('rv_mine')}</h2><p><b>${'★'.repeat(my.baho)}</b> ${stPill(my.holat === 'chop' ? 'qabul' : my.holat)}</p><p>${esc(my.matn)}</p></section>`
+      : `<section class="g-card-l"><h2>${t('rv_new')}</h2><form id="rv-form" class="gform one" novalidate><fieldset class="stars"><legend>${t('rv_baho')}</legend>${[5, 4, 3, 2, 1].map(n => `<input type="radio" id="st${n}" name="rv-b" value="${n}" ${n === 5 ? 'checked' : ''}><label for="st${n}" title="${n}">★</label>`).join('')}</fieldset>
+        <label for="rv-matn">${t('rv_matn')}<textarea id="rv-matn" rows="3" maxlength="500"></textarea></label><button type="submit" class="btn primary">${t('rv_send')}</button><span class="formmsg" id="rv-msg" role="status"></span></form><p class="hint">${t('rv_how')}</p></section>`}
+      <section class="g-body"><h2>${t('lp_reviews')}</h2>${rev.length ? `<div class="rv-list">${rev.slice().reverse().map(r => `<article class="rv"><b>${'★'.repeat(+r.baho || 0)}</b><p>${esc(r.matn)}</p><small>${esc(r.ism)} · ${esc(r.sana)}</small></article>`).join('')}</div>` : `<p class="empty">${t('rv_none')}</p>`}</section>`;
+  }
+  return null;
+}
+let GCERT = 1000000;
+function wireSection2() {
+  const say = (id, cls, key, v) => { const m = $(id); if (m) { m.className = 'formmsg ' + cls; m.textContent = t(key, v); } };
+  const p = () => GPROF || {}, wrErr = e => e && e.code === 'invalid_argument' ? 'g_no_write' : 'a_fail';
+  if ($('ev-form')) $('ev-form').addEventListener('submit', async e => {
+    e.preventDefault(); const sana = $('ev-sana').value, n = Math.round(+$('ev-n').value || 0);
+    if (!sana || sana <= today()) return say('ev-msg', 'err', 'bron_bad_kel'); if (!(n >= 1 && n <= 1000)) return say('ev-msg', 'err', 'ev_bad_n');
+    try { await profPatch({ tadbirlar: arr(p().tadbirlar).concat([{ id: uidN(), tur: $('ev-tur').value, sana, n, izoh: $('ev-izoh').value.trim().slice(0, 200), holat: 'kutilmoqda', at: nowIso() }]).slice(-20) }); renderG(); say('ev-msg', 'ok', 'ev_sent'); } catch (err) { say('ev-msg', 'err', wrErr(err)); }
+  });
+  document.querySelectorAll('[data-ct]').forEach(b => b.onclick = () => { GCERT = +b.dataset.ct; renderG(); });
+  if ($('ct-form')) $('ct-form').addEventListener('submit', async e => {
+    e.preventDefault(); const kim = $('ct-kim').value.trim().slice(0, 60); if (!kim) return say('ct-msg', 'err', 'ct_need_kim');
+    try { await profPatch({ sertBuy: arr(p().sertBuy).concat([{ id: uidN(), summa: GCERT, kim, matn: $('ct-matn').value.trim().slice(0, 120), holat: 'kutilmoqda', at: nowIso() }]).slice(-20) }); renderG(); say('ct-msg', 'ok', 'ct_sent'); } catch (err) { say('ct-msg', 'err', wrErr(err)); }
+  });
+  if ($('cu-form')) $('cu-form').addEventListener('submit', async e => {
+    e.preventDefault(); const kod = $('cu-kod').value.trim().toUpperCase(); if (!/^OROM-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(kod)) return say('cu-msg', 'err', 'ct_bad_kod');
+    try { await profPatch({ sertUse: arr(p().sertUse).concat([{ id: uidN(), kod, holat: 'kutilmoqda', at: nowIso() }]).slice(-20) }); renderG(); say('cu-msg', 'ok', 'ct_use_sent'); } catch (err) { say('cu-msg', 'err', wrErr(err)); }
+  });
+  if ($('rv-form')) $('rv-form').addEventListener('submit', async e => {
+    e.preventDefault(); const matn = $('rv-matn').value.trim().slice(0, 500), baho = +((document.querySelector('[name=rv-b]:checked') || {}).value || 5);
+    if (matn.length < 10) return say('rv-msg', 'err', 'rv_short');
+    try { await profPatch({ sharh: { baho, matn, holat: 'kutilmoqda', at: nowIso() } }); renderG(); } catch (err) { say('rv-msg', 'err', wrErr(err)); }
+  });
+  /* onlayn check-in (Mews mehmon portali) */
+  document.querySelectorAll('[data-ci-form]').forEach(f => f.addEventListener('submit', async e => {
+    e.preventDefault(); const id = f.dataset.ciForm, g = n => f.querySelector(`[name=${n}]`).value;
+    const ci = { kelish: g('ci-kel'), ketish: g('ci-ket'), avto: g('ci-avto') === '1', istak: g('ci-ist').trim().slice(0, 200), at: nowIso() };
+    try { await profPatch({ bronlar: arr(p().bronlar).map(b => b.id === id ? { ...b, checkin: ci } : b) }); renderG(); } catch (err) { const m = f.querySelector('.formmsg'); if (m) { m.className = 'formmsg err'; m.textContent = t(wrErr(err)); } }
+  }));
+}
+const LATE = ['12:00', '12:00', '13:00', '14:00', '16:00'];
+function checkinForm(b, w) {
+  const late = LATE[Math.min(4, w.tier.idx + 1)] || '12:00', outs = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '16:00'].filter(x => x <= late);
+  if (b.checkin) return `<div class="ci-done">✓ ${t('ci_done', { k: esc(b.checkin.kelish), c: esc(b.checkin.ketish) })}</div>`;
+  return `<form class="ci-form" data-ci-form="${b.id}" novalidate><b>${t('ci_h')}</b>
+    <label>${t('ci_kel')}<select name="ci-kel">${['12:00', '14:00', '16:00', '18:00', '20:00', '22:00'].map(x => `<option ${x === '14:00' ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label>${t('ci_ket')}<select name="ci-ket">${outs.map(x => `<option ${x === late ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+    <label>${t('ci_avto')}<select name="ci-avto"><option value="0">${t('no')}</option><option value="1">${t('yes')}</option></select></label>
+    <label class="full">${t('ci_ist')}<input name="ci-ist" maxlength="200" placeholder="${esc(t('ci_ist_ph'))}"></label>
+    <button type="submit" class="btn sm primary">${t('ci_send')}</button><span class="formmsg" role="status"></span>
+    <small class="full">${t('ci_late', { t: late })}</small></form>`;
+}
+
+/* ================= XODIMLAR: bandlik taqvimi va yangi so'rovlar ================= */
+function renderOcc() {
+  const box = $('occ-card'); if (!box || !UNLOCKED || ROLE === 'tozalovchi') return;
+  const td = today(), days = Array.from({ length: 14 }, (_, i) => addDays(td, i));
+  const occ = days.map(d => GUESTS.filter(g => (g.holat === 'oromgohda' || g.holat === 'bron') && g.sana <= d && (g.ketish || addDays(g.sana, 1)) > d).length);
+  const pend = days.map(d => Object.values(CLIENTS).reduce((a, c) => a + arr((c || {}).bronlar).filter(b => b.holat === 'kutilmoqda' && b.kel <= d && b.ket > d).length, 0));
+  const cap = Math.max(1, ROOMS.length), adr = nightPrice(td, roomTypes()[0]), o0 = Math.min(100, 100 * occ[0] / cap);
+  box.querySelector('.occ-kpi').innerHTML = `<div class="kpi"><span class="lbl">${t('oc_today')}</span><b>${o0.toFixed(1)}%</b><small>${t('oc_rooms', { n: fmt(occ[0]) })}</small></div>
+    <div class="kpi"><span class="lbl">ADR</span><b>${fmt(adr)}</b><small>${t('oc_adr', { s: t('ms_' + seasonOf(td)) })}</small></div>
+    <div class="kpi"><span class="lbl">RevPAR</span><b>${fmt(Math.round(adr * o0 / 100))}</b><small>${t('oc_revpar')}</small></div>`;
+  const mx = Math.max(cap, ...occ.map((x, i) => x + pend[i]));
+  box.querySelector('.occ-grid').innerHTML = days.map((d, i) => `<div class="occ-d ${seasonOf(d)}" title="${d}: ${occ[i]} + ${pend[i]}"><div class="occ-bar"><i style="height:${100 * occ[i] / mx}%"></i>${pend[i] ? `<i class="p" style="height:${Math.max(3, 100 * pend[i] / mx)}%"></i>` : ''}</div>
+    <b>${Math.min(100, Math.round(100 * occ[i] / cap))}%</b><small>${d.slice(8)}.${d.slice(5, 7)}</small></div>`).join('');
+}
+function renderGuestReqs2() {
+  const V = document.querySelector('.view[data-view="mijozlar"]'); if (!V || !$('gev-list')) return;
+  const sp = s => s.split('|');
+  // tadbirlar
+  const evs = reqItems('tadbirlar', x => x.holat === 'kutilmoqda');
+  $('sub-gev').textContent = t('rq_count', { n: evs.length });
+  $('gev-list').innerHTML = evs.length ? evs.map(({ uid, c, x }) => `<div class="op"><div class="op-main"><b>${esc(c.ism || '—')}</b> <span>${esc(c.tel || '')}</span><b>${t('evt_' + x.tur)}</b><span>${esc(x.sana)} · ${t('ev_ppl', { n: x.n })}${x.izoh ? ' · ' + esc(x.izoh) : ''}</span></div>
+    <div class="op-act"><input class="cl-iz" maxlength="120" placeholder="${esc(t('ev_ans_ph'))}" data-ev-in="${uid}|${x.id}"><button type="button" class="btn sm ok" data-ev-ok="${uid}|${x.id}">${t('gb_ok')}</button><button type="button" class="btn sm danger" data-ev-no="${uid}|${x.id}">${t('rq_no')}</button></div></div>`).join('') : emptyBox('e_gev');
+  const evAns = k => (V.querySelector(`[data-ev-in="${k}"]`) || {}).value || '';
+  V.querySelectorAll('[data-ev-ok]').forEach(b => b.onclick = () => { const [u, id] = sp(b.dataset.evOk); clAct(() => patchItem(u, 'tadbirlar', id, { holat: 'qabul', javob: evAns(b.dataset.evOk).trim(), hal: nowIso() })); });
+  V.querySelectorAll('[data-ev-no]').forEach(b => b.onclick = () => { const [u, id] = sp(b.dataset.evNo); clAct(() => patchItem(u, 'tadbirlar', id, { holat: 'rad', javob: evAns(b.dataset.evNo).trim(), hal: nowIso() })); });
+  // sertifikatlar
+  const buys = reqItems('sertBuy', x => x.holat === 'kutilmoqda'), uses = reqItems('sertUse', x => x.holat === 'kutilmoqda');
+  $('sub-gct').textContent = t('rq_count', { n: buys.length + uses.length });
+  $('gct-list').innerHTML = buys.length + uses.length ? buys.map(({ uid, c, x }) => `<div class="op"><div class="op-main"><b>${esc(c.ism || '—')}</b> <span>${t('ct_buy_l')}</span><b>${money(x.summa)}</b><span>${t('ct_for', { x: esc(x.kim) })}</span></div>
+      <div class="op-act"><button type="button" class="btn sm ok" data-ctb-ok="${uid}|${x.id}">${t('ct_paid')}</button><button type="button" class="btn sm danger" data-ctb-no="${uid}|${x.id}">${t('rq_no')}</button></div></div>`).join('')
+    + uses.map(({ uid, c, x }) => `<div class="op"><div class="op-main"><b>${esc(c.ism || '—')}</b> <span>${t('ct_redeem_l')}</span><b class="mono">${esc(x.kod)}</b></div>
+      <div class="op-act"><button type="button" class="btn sm ok" data-ctu-ok="${uid}|${x.id}">${t('ct_check')}</button></div></div>`).join('') : emptyBox('e_gct');
+  V.querySelectorAll('[data-ctb-ok]').forEach(b => b.onclick = () => { const [u, id] = sp(b.dataset.ctbOk), x = arr(CLIENTS[u].sertBuy).find(y => y.id === id); if (!x) return;
+    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r4 = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), v => A[v % A.length]).join(''), kod = `OROM-${r4()}-${r4()}`;
+    clAct(async () => { await DB.doc('sertifikatlar/' + kod).set({ summa: +x.summa, egasi: u, kim: x.kim, at: nowIso(), ishlatildi: false }); await patchItem(u, 'sertBuy', id, { holat: 'qabul', kod, hal: nowIso() }); }, 'ct_made', { k: kod }); });
+  V.querySelectorAll('[data-ctb-no]').forEach(b => b.onclick = () => { const [u, id] = sp(b.dataset.ctbNo); clAct(() => patchItem(u, 'sertBuy', id, { holat: 'rad', hal: nowIso() })); });
+  V.querySelectorAll('[data-ctu-ok]').forEach(b => b.onclick = () => { const [u, id] = sp(b.dataset.ctuOk), x = arr(CLIENTS[u].sertUse).find(y => y.id === id); if (!x) return;
+    clAct(async () => { const s = await DB.doc('sertifikatlar/' + x.kod).get(), d = s.exists ? s.data() : null;
+      if (!d) return patchItem(u, 'sertUse', id, { holat: 'rad', sabab: 'ct_r_none', hal: nowIso() });
+      if (d.ishlatildi) return patchItem(u, 'sertUse', id, { holat: 'rad', sabab: 'ct_r_used', hal: nowIso() });
+      await walletOp(u, +d.summa, t('tx_cert') + ' ' + x.kod); await DB.doc('sertifikatlar/' + x.kod).update({ ishlatildi: true, kimga: u, ishAt: nowIso() });
+      await patchItem(u, 'sertUse', id, { holat: 'qabul', summa: +d.summa, hal: nowIso() }); }, 'ct_checked'); });
+  // sharhlar (faqat menejer chop etadi)
+  const rvs = Object.entries(CLIENTS).filter(([, c]) => c && c.sharh && c.sharh.holat === 'kutilmoqda');
+  $('sub-grv').textContent = t('rq_count', { n: rvs.length });
+  $('grv-list').innerHTML = rvs.length ? rvs.map(([u, c]) => `<div class="op"><div class="op-main"><b>${esc(c.ism || '—')}</b> <b>${'★'.repeat(c.sharh.baho)}</b><span class="msgtxt">${esc(c.sharh.matn)}</span></div>
+    <div class="op-act">${canEditKat() ? `<button type="button" class="btn sm ok" data-rv-ok="${u}">${t('rv_pub')}</button>` : `<small>${t('rv_mgr')}</small>`}<button type="button" class="btn sm danger" data-rv-no="${u}">${t('rq_no')}</button></div></div>`).join('') : emptyBox('e_grv');
+  V.querySelectorAll('[data-rv-ok]').forEach(b => b.onclick = () => { const u = b.dataset.rvOk, c = CLIENTS[u], nm1 = String(c.ism || '').split(/\s+/), ism = nm1[0] + (nm1[1] ? ' ' + nm1[1][0] + '.' : '');
+    clAct(async () => { const list = (KAT.sharhlar || []).concat([{ ism, baho: c.sharh.baho, matn: c.sharh.matn, sana: today() }]).slice(-60); await DB.doc('katalog/sharhlar').set({ list, at: nowIso() }); await DB.doc('mijozlar/' + u).update({ sharh: { ...c.sharh, holat: 'chop' } }); }); });
+  V.querySelectorAll('[data-rv-no]').forEach(b => b.onclick = () => { const u = b.dataset.rvNo; clAct(() => DB.doc('mijozlar/' + u).update({ sharh: { ...CLIENTS[u].sharh, holat: 'rad' } })); });
+}
+function pendingExtra() { return reqItems('tadbirlar', x => x.holat === 'kutilmoqda').length + reqItems('sertBuy', x => x.holat === 'kutilmoqda').length + reqItems('sertUse', x => x.holat === 'kutilmoqda').length + Object.values(CLIENTS).filter(c => c && c.sharh && c.sharh.holat === 'kutilmoqda').length; }
+
+/* valyuta tanlash */
+if ($('g-cur')) { $('g-cur').value = CUR; $('g-cur').onchange = () => { CUR = $('g-cur').value; try { localStorage.setItem('oromgoh_cur', CUR); } catch (e) {} renderG(); }; }
 
 /* ---- ishga tushirish ---- */
 if (GMODE) showGuestShell(true);
