@@ -1,0 +1,14 @@
+{
+  "welcome": "Assalomu alaykum! Oromgoh.uz botiga xush kelibsiz.\nTilni tanlang:",
+  "langSet": "Til: o'zbekcha. Quyidagi menyudan foydalaning.",
+  "menuBranches": "🏕 Filiallar", "menuNearest": "📍 Eng yaqin filial", "menuBook": "📅 Bron qilish", "menuLang": "🌐 Til",
+  "chooseBranch": "Filialni tanlang:", "noBranches": "Hozircha faol filial yo'q.",
+  "address": "Manzil", "landmark": "Mo'ljal", "phone": "Telefon", "hours": "Ish vaqti", "telegram": "Telegram",
+  "btnZones": "🛏 Xonalar va narxlar", "btnBook": "📅 Bron", "btnYandex": "Yandex xarita", "btnGoogle": "Google xarita", "btnBack": "← Filiallar", "btnSite": "Saytda ochish",
+  "zonesTitle": "{name} — xonalar va joylar:", "noZones": "Bu filialda hozircha joylar kiritilmagan.", "perNight": "kecha", "dayVisit": "kunduzgi tashrif", "units": "ta",
+  "sendLocation": "Joylashuvingizni yuboring — eng yaqin filiallarni ko'rsataman.", "btnSendLocation": "📍 Joylashuvni yuborish",
+  "nearest": "Sizga eng yaqin filiallar:", "noCoords": "Koordinatali filial topilmadi. Barcha filiallar:",
+  "bookSoon": "Onlayn bron tez kunda ishga tushadi. Hozircha filial orqali bron qiling:", "bookCall": "📞 Qo'ng'iroq: {phone}",
+  "error": "Kechirasiz, xatolik yuz berdi. Birozdan so'ng qayta urinib ko'ring.", "unknown": "Menyudan tanlang yoki /branches buyrug'ini yuboring.",
+  "km": "km", "m": "m", "sum": "so'm"
+}

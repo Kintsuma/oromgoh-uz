@@ -1,0 +1,44 @@
+{
+  "meta": { "title": "Oromgoh.uz — tog'lardagi dam olish maskanlari", "description": "Oromgoh.uz filiallari, xonalar, narxlar va aksiyalar. Bron Telegram yoki telefon orqali." },
+  "nav": { "branches": "Filiallar", "promotions": "Aksiyalar", "map": "Xarita", "search": "Qidiruv", "language": "Til", "home": "Bosh sahifa", "menu": "Menyu", "skip": "Asosiy qismga o'tish" },
+  "home": {
+    "kicker": "Dam olish maskanlari tarmog'i",
+    "title": "Tog' havosi, suv bo'yi va issiq basseyn — bir necha bosishda",
+    "lead": "Filialni tanlang, xona yoki topchan narxini ko'ring va Telegram yoki telefon orqali bron qiling.",
+    "ctaBranches": "Filiallarni ko'rish", "ctaBook": "Bron qilish",
+    "statBranches": "faol filial", "statUnits": "xona va joy", "statOpen": "ish vaqti",
+    "branchesTitle": "Filiallar", "branchesLead": "Har bir filialda xonalar, narx paketlari va jihozlar ro'yxati bor.",
+    "promosTitle": "Aksiya va yangiliklar", "allPromos": "Barcha aksiyalar",
+    "mapTitle": "Filiallar xaritasi", "mapLead": "Belgini bosing — filial sahifasi ochiladi.",
+    "fromPrice": "{price} dan / kecha", "zonesCount": "{count, plural, one {# joy turi} other {# joy turi}}"
+  },
+  "branch": {
+    "address": "Manzil", "landmark": "Mo'ljal", "phone": "Telefon", "hours": "Ish vaqti", "telegram": "Telegram", "bot": "Bron boti",
+    "yandex": "Yandex xaritada", "google": "Google xaritada", "gallery": "Galereya", "zones": "Xonalar va joylar",
+    "all": "Barchasi", "units": "{count} ta", "perNight": "kecha", "fromNight": "1 kecha", "dayVisit": "kunduzgi tashrif",
+    "specs": "Jihozlar", "prices": "Narx paketlari", "book": "Bron qilish", "noZones": "Bu filialda hozircha joylar kiritilmagan.",
+    "backToList": "Barcha filiallar", "promos": "Shu filial aksiyalari", "details": "Batafsil", "unitCount": "Soni"
+  },
+  "zoneType": { "STANDARD": "Standart", "FAMILY": "Oilaviy", "LUXE": "Lyuks", "VILLA": "Villa / kottej", "TOPCHAN": "Topchan", "CUSTOM": "Boshqa" },
+  "spec": { "area": "Maydoni", "capacity": "Sig'imi", "beds": "Karavotlar", "view": "Manzara", "bathroom": "Hammom", "climate": "Iqlim", "tv": "Televizor", "internet": "Internet", "kitchen": "Oshxona", "terrace": "Ayvon / hovli" },
+  "price": { "price1": "1 kecha", "price3": "3 kecha", "price5": "5 kecha", "price7": "7 kecha", "priceDay": "Kunduzgi tashrif", "priceWeekend": "Dam olish kunlari (2 kecha)" },
+  "promoType": { "EVENT": "Tadbir", "DISCOUNT": "Chegirma", "PACKAGE": "Paket", "NEWS": "Yangilik" },
+  "promo": {
+    "title": "Aksiya va yangiliklar", "lead": "Amaldagi chegirmalar, paketlar va tadbirlar.", "featured": "Tanlangan",
+    "until": "{date} gacha", "from": "{date} dan", "always": "Muddatsiz", "share": "Ulashish", "shareTelegram": "Telegramda ulashish",
+    "shareDevice": "Ulashish oynasi", "copy": "Havolani nusxalash", "copied": "Nusxalandi", "branch": "Filial", "allBranches": "Barcha filiallar",
+    "empty": "Hozircha amaldagi aksiya yo'q.", "back": "Barcha aksiyalar", "type": "Turi"
+  },
+  "booking": {
+    "title": "Bron qilish", "lead": "O'zingizga qulay aloqa usulini tanlang. Bronni filial xodimi yoki bot tasdiqlaydi.",
+    "call": "Qo'ng'iroq qilish", "branchTelegram": "Filial Telegrami", "bot": "Bron boti", "close": "Yopish", "zone": "Tanlangan joy"
+  },
+  "search": {
+    "placeholder": "Filial, xona yoki aksiya…", "title": "Sayt bo'yicha qidiruv", "branches": "Filiallar", "zones": "Xonalar va joylar", "promotions": "Aksiyalar",
+    "none": "Hech narsa topilmadi.", "hint": "Kamida 2 ta harf yozing", "close": "Yopish", "loading": "Qidirilmoqda…"
+  },
+  "notFound": { "title": "Sahifa topilmadi", "text": "Bunday sahifa yo'q yoki o'chirilgan.", "home": "Bosh sahifaga qaytish" },
+  "errors": { "dataDown": "Ma'lumotlarni hozir yuklab bo'lmadi. Birozdan so'ng sahifani yangilang yoki telefon orqali bog'laning." },
+  "footer": { "contacts": "Aloqa", "rights": "Barcha huquqlar himoyalangan", "admin": "Xodimlar uchun" },
+  "units": { "km": "km", "m": "m", "sum": "so'm" }
+}

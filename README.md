@@ -21,6 +21,17 @@ Chorvoq bo'yidagi shartli dam olish oromgohi uchun o'quv loyihasi. Unda ikkita s
 
 > Ma'lumotlar sintetik. Ular Airbnb ochiq datasetini kengaytirish orqali yaratilgan va haqiqiy shaxslarga tegishli emas.
 
+
+## Veb-platforma (TZ bo'yicha): `platforma/`
+
+[`platforma/`](platforma/) papkasida TZ talablariga mos to'liq tizim joylashgan: Next.js 14, PostgreSQL/Prisma, Docker va Telegram bot (grammY). Uning tarkibi:
+- uch tilli jamoat sayti (`/uz`, `/ru`, `/en`);
+- rollarga asoslangan boshqaruv paneli (`/admin`);
+- REST API;
+- Telegram bot (joylashuv bo'yicha eng yaqin filial).
+
+Ishga tushirish: [platforma/README.md](platforma/README.md). TZ bandlari bo'yicha muvofiqlik: [platforma/docs/tz-muvofiqlik.md](platforma/docs/tz-muvofiqlik.md).
+
 ## Ishga tushirish
 
 **Jonli sayt:** https://kintsuma.github.io/oromgoh-uz/

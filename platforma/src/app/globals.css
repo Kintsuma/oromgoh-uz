@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --font-sans: 'Inter Variable'; --font-mono: 'JetBrains Mono'; color-scheme: dark; }
+html { background: #090A0F; }
+body { @apply bg-bg text-ink font-sans antialiased; }
+::selection { background: #CCFF00; color: #090A0F; }
+:focus-visible { outline: 2px solid #CCFF00; outline-offset: 2px; }
+h1, h2, h3 { text-wrap: balance; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .card { @apply rounded-lg border border-line bg-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border border-line px-4 py-2 text-sm font-semibold transition hover:border-accent hover:text-accent disabled:opacity-50; }
+  .btn-accent { @apply border-accent bg-accent text-bg hover:bg-transparent hover:text-accent; }
+  .btn-warn { @apply border-warn text-warn hover:bg-warn hover:text-bg; }
+  .chip { @apply inline-flex items-center rounded-md border border-line px-2 py-0.5 font-mono text-xs text-muted; }
+  .kicker { @apply font-mono text-xs uppercase tracking-[0.18em] text-accent; }
+  .field { @apply w-full rounded-md border border-line bg-bg px-3 py-2 text-sm text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wider text-muted; }
+  .mono { @apply font-mono tabular-nums; }
+}
+.leaflet-container { background: #12141D !important; font-family: var(--font-sans); }
+.leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.4); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #12141D; color: #ECEEF4; border: 1px solid #1F2433; border-radius: 6px; }
+.leaflet-popup-content a { color: #CCFF00; }
+.leaflet-control-attribution { background: rgba(9,10,15,.8) !important; color: #8B91A6 !important; }
+.leaflet-control-attribution a { color: #CCFF00 !important; }

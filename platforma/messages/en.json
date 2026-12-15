@@ -1,0 +1,44 @@
+{
+  "meta": { "title": "Oromgoh.uz — mountain resorts", "description": "Oromgoh.uz branches, rooms, prices and offers. Book via Telegram or by phone." },
+  "nav": { "branches": "Branches", "promotions": "Offers", "map": "Map", "search": "Search", "language": "Language", "home": "Home", "menu": "Menu", "skip": "Skip to content" },
+  "home": {
+    "kicker": "A network of resorts",
+    "title": "Mountain air, a lakeside and a warm pool — a few taps away",
+    "lead": "Pick a branch, check the price of a room or topchan and book via Telegram or by phone.",
+    "ctaBranches": "See branches", "ctaBook": "Book",
+    "statBranches": "branches open", "statUnits": "rooms and places", "statOpen": "opening hours",
+    "branchesTitle": "Branches", "branchesLead": "Every branch lists its rooms, price packages and amenities.",
+    "promosTitle": "Offers and news", "allPromos": "All offers",
+    "mapTitle": "Branch map", "mapLead": "Tap a marker to open the branch page.",
+    "fromPrice": "from {price} / night", "zonesCount": "{count, plural, one {# stay type} other {# stay types}}"
+  },
+  "branch": {
+    "address": "Address", "landmark": "Landmark", "phone": "Phone", "hours": "Opening hours", "telegram": "Telegram", "bot": "Booking bot",
+    "yandex": "On Yandex Maps", "google": "On Google Maps", "gallery": "Gallery", "zones": "Rooms and places",
+    "all": "All", "units": "{count} units", "perNight": "night", "fromNight": "1 night", "dayVisit": "day visit",
+    "specs": "Amenities", "prices": "Price packages", "book": "Book", "noZones": "No rooms have been added for this branch yet.",
+    "backToList": "All branches", "promos": "Offers at this branch", "details": "Details", "unitCount": "Units"
+  },
+  "zoneType": { "STANDARD": "Standard", "FAMILY": "Family", "LUXE": "Suite", "VILLA": "Villa / cottage", "TOPCHAN": "Topchan", "CUSTOM": "Other" },
+  "spec": { "area": "Area", "capacity": "Sleeps", "beds": "Beds", "view": "View", "bathroom": "Bathroom", "climate": "Climate", "tv": "TV", "internet": "Internet", "kitchen": "Kitchen", "terrace": "Terrace / yard" },
+  "price": { "price1": "1 night", "price3": "3 nights", "price5": "5 nights", "price7": "7 nights", "priceDay": "Day visit", "priceWeekend": "Weekend (2 nights)" },
+  "promoType": { "EVENT": "Event", "DISCOUNT": "Discount", "PACKAGE": "Package", "NEWS": "News" },
+  "promo": {
+    "title": "Offers and news", "lead": "Current discounts, packages and events.", "featured": "Featured",
+    "until": "until {date}", "from": "from {date}", "always": "No end date", "share": "Share", "shareTelegram": "Share on Telegram",
+    "shareDevice": "Share sheet", "copy": "Copy link", "copied": "Copied", "branch": "Branch", "allBranches": "All branches",
+    "empty": "No current offers right now.", "back": "All offers", "type": "Type"
+  },
+  "booking": {
+    "title": "Booking", "lead": "Choose how you'd like to get in touch. Branch staff or the bot will confirm your booking.",
+    "call": "Call", "branchTelegram": "Branch Telegram", "bot": "Booking bot", "close": "Close", "zone": "Selected stay"
+  },
+  "search": {
+    "placeholder": "Branch, room or offer…", "title": "Search the site", "branches": "Branches", "zones": "Rooms and places", "promotions": "Offers",
+    "none": "Nothing found.", "hint": "Type at least 2 letters", "close": "Close", "loading": "Searching…"
+  },
+  "notFound": { "title": "Page not found", "text": "This page doesn't exist or has been removed.", "home": "Back to home" },
+  "errors": { "dataDown": "We couldn't load the data right now. Please refresh in a moment or call us." },
+  "footer": { "contacts": "Contacts", "rights": "All rights reserved", "admin": "Staff" },
+  "units": { "km": "km", "m": "m", "sum": "UZS" }
+}

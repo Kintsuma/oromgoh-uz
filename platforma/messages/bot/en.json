@@ -1,0 +1,14 @@
+{
+  "welcome": "Hello! Welcome to the Oromgoh.uz bot.\nChoose your language:",
+  "langSet": "Language: English. Use the menu below.",
+  "menuBranches": "🏕 Branches", "menuNearest": "📍 Nearest branch", "menuBook": "📅 Book", "menuLang": "🌐 Language",
+  "chooseBranch": "Choose a branch:", "noBranches": "No branches are open yet.",
+  "address": "Address", "landmark": "Landmark", "phone": "Phone", "hours": "Opening hours", "telegram": "Telegram",
+  "btnZones": "🛏 Rooms and prices", "btnBook": "📅 Book", "btnYandex": "Yandex Maps", "btnGoogle": "Google Maps", "btnBack": "← Branches", "btnSite": "Open on the site",
+  "zonesTitle": "{name} — rooms and places:", "noZones": "No rooms have been added for this branch yet.", "perNight": "night", "dayVisit": "day visit", "units": "units",
+  "sendLocation": "Send your location and I'll show the nearest branches.", "btnSendLocation": "📍 Send location",
+  "nearest": "Branches nearest to you:", "noCoords": "No branches have coordinates. All branches:",
+  "bookSoon": "Online booking is coming soon. For now, book through the branch:", "bookCall": "📞 Call: {phone}",
+  "error": "Sorry, something went wrong. Please try again shortly.", "unknown": "Pick a menu item or send /branches.",
+  "km": "km", "m": "m", "sum": "UZS"
+}
