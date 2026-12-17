@@ -2,7 +2,7 @@
 <title>Oromgoh.uz</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 
 /* Layout: oromgoh paneli — qit'a bo'limlari va qidiruv tanlovni belgilaydi, pastdagi barcha bloklar shu tanlovga moslashadi */
@@ -707,6 +707,240 @@ body::before{background:var(--panel)}
 .occ-d.yoz small,.occ-d.qish small{color:var(--lapis);font-weight:700}
 .kpis.occ-kpi{margin-bottom:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .g-curl select{padding:4px 6px;font-size:13px;border-radius:8px}
+
+/* ===================== Mehmonlar sayti: kurort uslubi (serif sarlavhalar, issiq ranglar, harakat) ===================== */
+.gsite{--display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;--body:"Manrope","Noto Sans","Segoe UI",system-ui,sans-serif;
+  --bg:#f4efe7;--panel:#fbf8f3;--ink:#1d2a2c;--muted:#6d6f68;--line:#e3d9ca;--lapis:#1f4a4f;--lapis-soft:#e2ebe8;--firuza:#9c7440;--firuza-soft:#f2e7d5;--on-accent:#fff;--zar:#9c7440;
+  --ease:cubic-bezier(.2,.7,.1,1);font-family:var(--body);color:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gsite{--bg:#101619;--panel:#162024;--ink:#ece5d9;--muted:#a59e91;--line:#28343a;--lapis:#93c4c0;--lapis-soft:#1a2c2d;--firuza:#d3ae76;--firuza-soft:#30271a;--on-accent:#101619;--zar:#d3ae76}}
+:root[data-theme="dark"] .gsite{--bg:#101619;--panel:#162024;--ink:#ece5d9;--muted:#a59e91;--line:#28343a;--lapis:#93c4c0;--lapis-soft:#1a2c2d;--firuza:#d3ae76;--firuza-soft:#30271a;--on-accent:#101619;--zar:#d3ae76}
+body:has(.gsite:not([hidden])){background:var(--g-bg,#f4efe7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body:has(.gsite:not([hidden])){--g-bg:#101619}}
+:root[data-theme="dark"] body:has(.gsite:not([hidden])){--g-bg:#101619}
+body:has(.gsite.landing){overflow-x:clip}
+.gsite h1,.gsite h2,.gsite h3{font-family:var(--display);font-weight:500;letter-spacing:0}
+.gsite .tb-brand{font-family:var(--display);font-weight:600;letter-spacing:.01em}
+.gsite .tb-brand span{color:var(--firuza)}
+.gsite .btn{border-radius:3px}
+.gsite .btn.primary{background:var(--lapis);border-color:var(--lapis);color:var(--on-accent);letter-spacing:.06em;text-transform:uppercase;font-size:13px;font-weight:700}
+.gsite .btn.primary:hover{filter:brightness(1.12)}
+.gsite .g-tile,.gsite .g-card-l,.gsite .g-auth-card,.gsite .g-nav,.gsite .g-search input,.gsite .g-sres{border-radius:6px}
+.gsite .g-tile svg,.gsite .g-sech svg{border-radius:50%}
+.gsite .g-tile{transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.gsite .g-tile:hover{transform:translateY(-2px);box-shadow:0 10px 30px -18px rgba(29,42,44,.45)}
+.gsite input,.gsite select,.gsite textarea{border-radius:3px}
+
+/* sarlavha (header) — bosh sahifada rasm ustida shaffof, aylantirilganda to'q */
+.gsite.landing{max-width:1200px}
+.gsite.landing .g-top{position:sticky;top:0;z-index:30;margin-inline:calc(50% - 50vw);padding:18px max(20px,calc(50vw - 600px));border:0;color:#fff;
+  background:linear-gradient(rgba(8,14,16,.45),transparent);transition:background .45s,color .45s,padding .45s,box-shadow .45s}
+.gsite.landing .g-top .tb-brand{color:#fff;font-size:30px;transition:color .45s,font-size .45s}
+.gsite.landing .g-top .tb-brand span{color:#e7c99a}
+.gsite.landing .g-tag{display:none}
+.gsite.landing .g-top .langs{background:transparent;border-color:rgba(255,255,255,.4)}
+.gsite.landing .g-top .langs button{color:inherit}.gsite.landing .g-top .langs button[aria-pressed="true"]{color:var(--on-accent);background:var(--lapis)}.gsite.landing .g-top:not(.scrolled) .langs button[aria-pressed="true"]{background:rgba(255,255,255,.92);color:#1d2a2c}
+.gsite.landing .g-top select{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4)}
+.gsite.landing .g-top select option{color:#1d2a2c}
+.gsite.landing .g-top.scrolled{background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);padding-block:10px;box-shadow:0 1px 0 var(--line)}
+.gsite.landing .g-top.scrolled .tb-brand{color:var(--ink);font-size:24px}
+.gsite.landing .g-top.scrolled .tb-brand span{color:var(--firuza)}
+.gsite.landing .g-top.scrolled .langs,.gsite.landing .g-top.scrolled select{border-color:var(--line)}
+
+/* hero */
+.lp-hero{position:relative;margin-inline:calc(50% - 50vw);margin-top:-92px;height:min(94vh,900px);min-height:560px;overflow:hidden;color:#fff;background:#1d2a2c;border-radius:0;display:block}
+.lp-hero::before{display:none}
+.lp-slides,.lp-slides img{position:absolute;inset:0;width:100%;height:100%}
+.lp-slides img{object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.8s ease}
+.lp-slides img.on{opacity:1;animation:lpKen 9s var(--ease) forwards}
+@keyframes lpKen{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.lp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,16,.35) 0%,rgba(8,14,16,.05) 35%,rgba(8,14,16,.62) 100%);pointer-events:none}
+.lp-hero-in{position:absolute;z-index:2;left:max(20px,calc(50vw - 600px));right:max(20px,calc(50vw - 600px));bottom:clamp(110px,16vh,170px);display:flex;flex-direction:column;gap:18px;
+  transform:translate3d(0,calc(var(--hy,0) * 90px),0);opacity:calc(1 - var(--hy,0) * 1.4)}
+.lp-hero-ey{margin:0;font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:14px;opacity:0;transform:translateY(12px);transition:opacity 1s .15s,transform 1s var(--ease) .15s}
+.lp-hero-ey::before{content:"";width:48px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 1.2s var(--ease) .3s}
+.lp-hero h1{margin:0;font-size:clamp(42px,7.2vw,104px);line-height:.98;font-weight:400;max-width:14ch;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.lp-hero h1 .ln{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.lp-hero h1 .ln>span{display:inline-block;transform:translateY(108%);transition:transform 1.1s var(--ease) calc(var(--i) * 75ms + .25s)}
+.lp-hero-sub{margin:0;max-width:46ch;font-size:17px;line-height:1.55;opacity:0;transform:translateY(14px);transition:opacity 1s .9s,transform 1s var(--ease) .9s}
+.lp-hero.ready .lp-hero-ey,.lp-hero.ready .lp-hero-sub{opacity:.92;transform:none}
+.lp-hero.ready .lp-hero-ey::before{transform:none}
+.lp-hero.ready h1 .ln>span{transform:none}
+.lp-scroll{position:absolute;z-index:2;left:50%;bottom:88px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.lp-scroll i{width:1px;height:46px;background:linear-gradient(#fff,transparent);transform-origin:top;animation:lpCue 2.4s var(--ease) infinite}
+@keyframes lpCue{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.lp-dots{position:absolute;z-index:2;right:max(20px,calc(50vw - 600px));bottom:96px;display:flex;gap:10px}
+.lp-dots button{width:34px;height:2px;padding:0;border:0;background:rgba(255,255,255,.35);cursor:pointer;position:relative;overflow:hidden}
+.lp-dots button::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.lp-dots button.on::after{animation:lpBar 6.5s linear forwards}
+@keyframes lpBar{to{transform:scaleX(1)}}
+
+/* bron paneli */
+.gsite .lp-search{position:relative;z-index:5;margin:-62px auto 0;width:min(100%,1080px);display:grid;grid-template-columns:1.15fr 1.15fr 1fr 1fr 1fr auto;gap:0;align-items:stretch;
+  background:var(--panel);color:var(--ink);border-radius:2px;padding:0;box-shadow:0 30px 60px -30px rgba(15,25,28,.45),0 0 0 1px var(--line);
+  opacity:0;transform:translateY(24px);animation:lpUp 1s var(--ease) 1.1s forwards}
+@keyframes lpUp{to{opacity:1;transform:none}}
+.lp-search .ls-d,.lp-search .ls-g{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:16px 20px;border-right:1px solid var(--line);min-width:0;font-size:inherit;text-transform:none;letter-spacing:0;color:inherit;font-weight:400}
+.lp-search .ls-d>span,.lp-search .ls-g>span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.lp-search input[type=date]{border:0;background:transparent;padding:0;font:600 16px var(--body);color:var(--ink);width:100%;min-width:0}
+.lp-cnt{display:flex;align-items:center;gap:8px}
+.lp-cnt button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;line-height:1;font-size:15px;color:var(--ink);transition:border-color .25s,background .25s;flex:none}
+.lp-cnt button:hover{border-color:var(--firuza);background:var(--firuza-soft)}
+.lp-cnt input{width:2.2em;border:0;background:transparent;text-align:center;font:600 17px var(--body);color:var(--ink);padding:0;-moz-appearance:textfield}
+.lp-cnt input::-webkit-inner-spin-button,.lp-cnt input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.lp-go{display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;background:var(--lapis);color:var(--on-accent);font:700 13px var(--body);letter-spacing:.14em;text-transform:uppercase;padding:0 30px;cursor:pointer;transition:background .35s;border-radius:0}
+.lp-go:hover{background:color-mix(in srgb,var(--lapis) 82%,#000)}
+.lp-go.sm{padding:10px 16px;font-size:11px;border-radius:2px}
+.lp-go:disabled{opacity:.45;cursor:not-allowed}
+.arr{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease);flex:none}
+.lp-go:hover .arr,.lp-link:hover .arr{transform:translateX(5px)}
+@media (max-width:900px){.gsite .lp-search{grid-template-columns:1fr 1fr;margin-top:-40px}.lp-search .ls-d,.lp-search .ls-g{border-bottom:1px solid var(--line)}.lp-go{grid-column:1/-1;padding:18px}}
+
+.gsite .lp-trust{margin:34px auto 0;width:min(100%,1080px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;font-size:13px;color:var(--muted)}
+.gsite .lp-trust li{display:flex;align-items:center;gap:10px;padding:4px 18px;border-left:1px solid var(--line)}
+.gsite .lp-trust li:first-child{border-left:0}
+.gsite .lp-trust li::before{content:none}
+.lp-trust svg{width:20px;height:20px;fill:none;stroke:var(--firuza);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:760px){.gsite .lp-trust{grid-template-columns:1fr 1fr;row-gap:12px}.gsite .lp-trust li:nth-child(3){border-left:0}}
+
+/* bo'limlar */
+.gsite .lp-sec{margin-top:clamp(72px,11vw,130px);gap:34px}
+.lp-h{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:baseline;max-width:820px}
+.lp-k{font-family:var(--display);font-style:italic;font-size:20px;color:var(--firuza)}
+.lp-ey,.lp-h .lp-ey{margin:0;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.lp-h h2,.gsite .lp-sec .lp-h h2{grid-column:1/-1;margin:10px 0 0;font-size:clamp(34px,4.6vw,58px);line-height:1.04;font-weight:400}
+.lp-lead{grid-column:1/-1;margin:16px 0 0;color:var(--muted);font-size:16.5px;max-width:58ch}
+.lp-h3{font-size:26px;margin:0 0 14px}
+
+/* kirish matni va raqamlar */
+.lp-intro{margin-top:clamp(72px,10vw,120px);display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,6vw,90px);align-items:end}
+.lp-quote{margin:14px 0 0;font-family:var(--display);font-size:clamp(26px,3vw,38px);line-height:1.25;font-weight:400}
+.lp-stats{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.lp-stats>div{padding:20px 0 20px 22px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.lp-stats dt{font-size:12px;color:var(--muted);letter-spacing:.06em;order:2}
+.lp-stats dd{margin:0 0 4px;display:flex;align-items:baseline;gap:6px}
+.lp-stats>div{display:flex;flex-direction:column-reverse}
+.lp-stats b{font-family:var(--display);font-size:clamp(44px,5vw,64px);font-weight:400;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.lp-stats small{font-size:14px;color:var(--muted)}
+@media (max-width:820px){.lp-intro{grid-template-columns:1fr}}
+
+/* xonalar */
+.gsite .lp-rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+@media (max-width:980px){.gsite .lp-rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.gsite .lp-rooms{grid-template-columns:1fr}}
+.gsite .lp-room{background:transparent;border:0;border-radius:0;display:flex;flex-direction:column;gap:12px;overflow:visible}
+.lp-room figure{margin:0;position:relative;overflow:hidden;aspect-ratio:3/4}
+.gsite .lp-room figure img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform 1.4s var(--ease)}
+.lp-room:hover figure img{transform:scale(1.07)}
+.lp-room figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;color:#fff;font-size:13px;letter-spacing:.04em;background:linear-gradient(transparent,rgba(8,14,16,.7));transform:translateY(8px);opacity:.92;transition:transform .6s var(--ease)}
+.lp-room:hover figcaption{transform:none}
+.gsite .lp-room h3{font-size:30px;margin:6px 0 0;line-height:1}
+.lp-facts{margin:0;color:var(--muted);font-size:13.5px}
+.lp-facts i{font-style:normal;margin:0 7px;color:var(--firuza)}
+.lp-link{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:6px 0;cursor:pointer;font:700 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--lapis);position:relative}
+.lp-link::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(.35);transform-origin:left;transition:transform .5s var(--ease)}
+.lp-link:hover::after{transform:scaleX(1)}
+
+/* takliflar */
+.gsite .lp-offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gsite .lp-offer{border:0;border-left:1px solid var(--line);background:transparent;border-radius:0;padding:28px 24px;gap:6px}
+.gsite .lp-offer:first-child{border-left:0;padding-left:0}
+.gsite .lp-offer b{font-family:var(--display);font-weight:400;font-size:clamp(46px,5vw,64px);line-height:1;color:var(--firuza)}
+.gsite .lp-offer span{font-weight:700;font-size:15px}
+.gsite .lp-offer small{color:var(--muted);font-size:13.5px}
+@media (max-width:820px){.gsite .lp-offers{grid-template-columns:1fr 1fr}.gsite .lp-offer:nth-child(3){border-left:0;padding-left:0}.gsite .lp-offer{border-top:1px solid var(--line)}.gsite .lp-offer:nth-child(-n+2){border-top:0}}
+
+/* mavsumlar */
+.lp-split{display:flex;flex-direction:column;gap:clamp(40px,7vw,90px)}
+.gsite .lp-season{position:static;display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;min-height:0;border-radius:0;overflow:visible}
+.gsite .lp-season.rev{grid-template-columns:1fr 1.45fr}
+.gsite .lp-season.rev .lp-pic{order:2}
+.lp-pic{overflow:hidden;aspect-ratio:16/10;position:relative}
+.gsite .lp-pic img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.gsite .lp-season .lp-txt{position:static;background:none;color:inherit;padding:0;display:flex;flex-direction:column;gap:12px}
+.gsite .lp-season h3{font-size:clamp(32px,3.6vw,46px);line-height:1.05;margin:0}
+.gsite .lp-season p{margin:0;color:var(--muted);font-size:16px;opacity:1;max-width:40ch}
+@media (max-width:760px){.gsite .lp-season,.gsite .lp-season.rev{grid-template-columns:1fr}.gsite .lp-season.rev .lp-pic{order:0}}
+
+/* tadbirlar */
+.lp-ev{position:relative;overflow:hidden;aspect-ratio:4/3;color:#fff;margin:0}
+.lp-ev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.lp-ev:hover img{transform:scale(1.06)}
+.lp-ev>div{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 24px;background:linear-gradient(transparent,rgba(8,14,16,.78))}
+.lp-ev h3{font-size:clamp(28px,3vw,38px);margin:0 0 6px}
+.lp-ev p{margin:0;opacity:.88;max-width:44ch}
+
+/* sharhlar */
+.gsite .rv{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0 0;margin:0}
+.gsite .rv p{font-family:var(--display);font-style:italic;font-size:22px;line-height:1.35}
+.gsite .rv b{color:var(--firuza);letter-spacing:.2em;font-size:13px}
+.gsite .rv footer{color:var(--muted);font-size:13px;letter-spacing:.04em}
+.lp-empty{margin:0;max-width:62ch;color:var(--muted);font-family:var(--display);font-style:italic;font-size:22px;line-height:1.4;border-left:2px solid var(--firuza);padding-left:20px}
+.gsite .rv-avg{font-family:var(--body);font-size:15px;color:var(--firuza);letter-spacing:.04em;vertical-align:middle}
+
+/* joylashuv va iqlim */
+.gsite .near li{padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gsite .near li b{font-weight:600;color:var(--lapis);font-variant-numeric:tabular-nums}
+.gsite .clim{height:170px;gap:6px}
+.gsite .clim-c i{width:100%;max-width:26px;border-radius:2px 2px 0 0;background:linear-gradient(var(--firuza),color-mix(in srgb,var(--firuza) 35%,transparent));height:0;transition:height 1.1s var(--ease) calc(var(--d) * 55ms)}
+.gsite .clim.in .clim-c i{height:var(--h)}
+.gsite .clim-c b{font-weight:600}
+
+/* natijalar */
+.lp-res-wrap:empty{display:none}
+.lp-rh{display:flex;flex-direction:column;gap:6px}
+.lp-rh h2{font-size:clamp(26px,3vw,36px)}
+.gsite .lp-res{gap:0;border-top:1px solid var(--line)}
+.gsite .lp-r{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 0;grid-template-columns:170px minmax(0,1fr) auto;gap:24px}
+.gsite .lp-r img{width:170px;height:118px;border-radius:0}
+.gsite .lp-r-main h3{font-size:28px}
+.gsite .lp-r-price b{font-family:var(--display);font-size:30px;font-weight:500}
+.lp-tag{align-self:flex-start;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--firuza);border:1px solid currentColor;padding:3px 8px}
+.lp-tag.bad{color:var(--qizil)}
+#lp-results.show .lp-r{animation:lpUp .8s var(--ease) both;animation-delay:calc(var(--d) * 90ms);opacity:0;transform:translateY(18px)}
+@media (max-width:640px){.gsite .lp-r{grid-template-columns:110px minmax(0,1fr)}.gsite .lp-r img{width:110px;height:84px}}
+
+/* kirish/ro'yxatdan o'tish */
+.gsite #lp-auth .g-auth{margin-top:0}
+.gsite .g-auth-hero{border-radius:0}
+.gsite .g-auth-card{border-radius:0;box-shadow:0 30px 60px -40px rgba(15,25,28,.5)}
+
+/* paydo bo'lish */
+[data-rv]{opacity:0;transform:translate3d(0,30px,0);transition:opacity 1s ease,transform 1.1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+[data-rv].in{opacity:1;transform:none}
+.lp-room[data-rv] figure{clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease) calc(var(--d,0) * 110ms + .1s)}
+.lp-room[data-rv].in figure{clip-path:inset(0 0 0 0)}
+.lp-season[data-rv] .lp-pic{clip-path:inset(0 100% 0 0);transition:clip-path 1.5s var(--ease) .1s}
+.lp-season.rev[data-rv] .lp-pic{clip-path:inset(0 0 0 100%)}
+.lp-season[data-rv].in .lp-pic{clip-path:inset(0 0 0 0)}
+
+@media (prefers-reduced-motion:reduce){
+  .gsite *,.gsite *::before,.gsite *::after{animation:none!important;transition:none!important}
+  [data-rv],.lp-search{opacity:1!important;transform:none!important}
+  .lp-room[data-rv] figure,.lp-season[data-rv] .lp-pic{clip-path:none!important}
+  .lp-hero h1 .ln>span{transform:none}.lp-hero-ey,.lp-hero-sub{opacity:.92;transform:none}
+  .gsite .clim-c i{height:var(--h)}
+  .lp-slides img{transform:none}
+}
+@media (max-width:640px){.lp-hero{height:min(88vh,760px);margin-top:-64px}.lp-dots{display:none}.lp-scroll{bottom:64px}.lp-hero-in{bottom:120px}}
+.gsite.landing{padding-top:0}
+.gsite.landing .g-top{height:76px;padding-block:0;flex-wrap:nowrap}
+.gsite.landing .g-top.scrolled{padding-block:0}
+.gsite .g-top .tb-brand{border:0;padding:0;margin:0}
+.lp-hero{margin-top:-96px}
+#lp-results,#lp-auth,#lp-book{scroll-margin-top:96px}
+.gsite .lp-hero-ey{max-width:none}
+.gsite .lp-hero-ey span{max-width:40ch}
+@media (max-width:640px){
+  .gsite.landing .g-top{height:64px}
+  .lp-hero{margin-top:-84px}
+  .gsite.landing .g-top .tb-brand,.gsite.landing .g-top.scrolled .tb-brand{font-size:22px}
+  .gsite.landing .g-top .langs button{padding:5px 7px;font-size:12px}
+  .gsite.landing .g-curl select{padding:3px 2px;font-size:12px}
+  .gsite.landing .g-right{gap:6px;flex-wrap:nowrap}
+  .lp-scroll{display:none}
+  .lp-hero-ey{font-size:10.5px;letter-spacing:.2em}
+}
+.gsite .g-notes h2,.gsite .g-group h2{font-family:var(--body);font-weight:700;font-size:11.5px;letter-spacing:.2em}
 </style>
 
 <div class="gsite" id="gsite" hidden>
@@ -2334,6 +2568,11 @@ Object.assign(L.en, { img_hero: "Oromgoh.uz — on the shore of Charvak reservoi
 
 /* ---- Raqobatchilardan olingan yangi bo'limlar: tarjimalar ---- */
 Object.assign(L.uz, {
+  hero_ey: "Chorvoq suv ombori · Bo'stonliq tog'lari", lp_scroll: "Bron qilish", ey_about: "Oromgoh haqida", ey_avail: "Bo'sh xonalar va narxlar",
+  intro_p: "Toshkentdan bir yarim soatlik yo'lda — tog'lar bag'rida, suv bo'yida. Yozda issiq basseyn va qayiqda sayr, qishda chang'i va kamin yonidagi oqshomlar.",
+  st_road: "Toshkentdan", st_types: "xona va villa turi", st_terrace: "mehmonli terrasa", st_recep: "qabulxona",
+  ey_rooms: "Turar joy", rooms_lead: "Har bir xonadan tog' yoki suv ombori ko'rinadi. Narx sanaga qarab hisoblanadi.", ey_offers: "Takliflar", ey_seasons: "Mavsumlar", ey_seasons_h: "Yil bo'yi ochiq",
+  ey_events: "Tadbirlar", ey_reviews: "Sharhlar", ey_place: "Joylashuv", ey_account: "Shaxsiy kabinet",
   yes: "Ha", no: "Yo'q", cur_l: "Valyuta",
   ms_yoz: "yozgi mavsum", ms_qish: "qishki mavsum", ms_past: "past mavsum", ms_oddiy: "oddiy mavsum",
   qt_room: "{t}: {n} kecha × {p} kishi", qt_season: "Narx sanaga qarab: {s}; juma va shanba kechalari biroz qimmatroq", qt_tier: "Doimiy mijoz chegirmasi ({c}%)", qt_total: "Jami taxminan",
@@ -2374,6 +2613,11 @@ Object.assign(L.uz, {
   h_gev: "Tadbir so'rovlari", h_gct: "Sovg'a sertifikatlari", h_grv: "Sharhlar (moderatsiya)", e_gev: "Tadbir so'rovi yo'q.", e_gct: "Sertifikat so'rovi yo'q.", e_grv: "Tekshiriladigan sharh yo'q."
 });
 Object.assign(L.ru, {
+  hero_ey: "Чарвакское водохранилище · горы Бостанлыка", lp_scroll: "Забронировать", ey_about: "Об Oromgoh", ey_avail: "Свободные номера и цены",
+  intro_p: "В полутора часах от Ташкента — у подножия гор, на берегу воды. Летом тёплый бассейн и прогулки на лодке, зимой лыжи и вечера у камина.",
+  st_road: "от Ташкента", st_types: "типа номеров и вилл", st_terrace: "гостей на террасе", st_recep: "ресепшен",
+  ey_rooms: "Размещение", rooms_lead: "Из каждого номера видны горы или водохранилище. Цена рассчитывается по датам.", ey_offers: "Предложения", ey_seasons: "Сезоны", ey_seasons_h: "Открыто круглый год",
+  ey_events: "Мероприятия", ey_reviews: "Отзывы", ey_place: "Расположение", ey_account: "Личный кабинет",
   yes: "Да", no: "Нет", cur_l: "Валюта",
   ms_yoz: "летний сезон", ms_qish: "зимний сезон", ms_past: "низкий сезон", ms_oddiy: "обычный сезон",
   qt_room: "{t}: {n} ноч. × {p} чел.", qt_season: "Цена зависит от даты: {s}; ночи пятницы и субботы немного дороже", qt_tier: "Скидка постоянного гостя ({c}%)", qt_total: "Итого примерно",
@@ -2414,6 +2658,11 @@ Object.assign(L.ru, {
   h_gev: "Запросы на мероприятия", h_gct: "Подарочные сертификаты", h_grv: "Отзывы (модерация)", e_gev: "Запросов нет.", e_gct: "Заказов сертификатов нет.", e_grv: "Нет отзывов на проверку."
 });
 Object.assign(L.en, {
+  hero_ey: "Charvak Lake · Bostanliq mountains", lp_scroll: "Book a stay", ey_about: "About Oromgoh", ey_avail: "Availability and prices",
+  intro_p: "An hour and a half from Tashkent, at the foot of the mountains and by the water. A warm pool and boat trips in summer; skiing and fireside evenings in winter.",
+  st_road: "from Tashkent", st_types: "room and villa types", st_terrace: "guests on the terrace", st_recep: "reception",
+  ey_rooms: "Stay", rooms_lead: "Every room looks out on the mountains or the lake. Prices are worked out for your dates.", ey_offers: "Offers", ey_seasons: "Seasons", ey_seasons_h: "Open all year",
+  ey_events: "Events", ey_reviews: "Reviews", ey_place: "Location", ey_account: "Your account",
   yes: "Yes", no: "No", cur_l: "Currency",
   ms_yoz: "summer season", ms_qish: "winter season", ms_past: "low season", ms_oddiy: "regular season",
   qt_room: "{t}: {n} nights × {p} guests", qt_season: "Price depends on dates: {s}; Friday and Saturday nights cost a bit more", qt_tier: "Loyalty discount ({c}%)", qt_total: "Estimated total",
@@ -3974,6 +4223,7 @@ function wireGPw() {
 const gAuthCard = (inner) => `<div class="g-auth"><div class="g-auth-hero"><b class="tb-brand">Oromgoh<span>.uz</span></b><p>${t('g_hero')}</p>
   <ul class="g-perks"><li>${t('g_perk1')}</li><li>${t('g_perk2')}</li><li>${t('g_perk3')}</li><li>${t('g_perk4')}</li></ul></div><div class="g-auth-card">${inner}</div></div>`;
 function renderG() {
+  $('gsite').classList.remove('landing'); clearInterval(typeof LP_T !== 'undefined' ? LP_T : 0);
   const M = $('g-main'); $('g-out').hidden = GSTAGE !== 'in'; $('g-who').hidden = GSTAGE !== 'in';
   if (GSTAGE === 'loading') { M.innerHTML = `<div class="g-auth-card solo"><h2>${t('gt_loading')}</h2></div>`; return; }
   if (GSTAGE === 'outside') { M.innerHTML = `<div class="g-auth-card solo"><h2>${t('g_out_h')}</h2><p>${t('g_out_p')}</p></div>`; return; }
@@ -4413,59 +4663,119 @@ let GSRCH = null, GAFTER = null;
 const srch = () => GSRCH || (GSRCH = { kel: addDays(today(), 7), ket: addDays(today(), 10), katta: 2, bola: 0, kichik: 0 });
 const NEAR = [['near_dam', 5], ['near_amirsoy', 22], ['near_beldersoy', 24], ['near_chimgan', 28], ['near_ugam', 1], ['near_tashkent', 80], ['near_airport', 85]];
 const CLIMATE = [3, 5, 11, 18, 23, 29, 32, 31, 26, 19, 11, 5];
+const HERO_IMGS = ['img/oromgoh.webp', 'img/basseyn.webp', 'img/qish.webp', 'img/spa.webp'];
+const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+const lpHead = (k, ey, h, lead) => `<header class="lp-h" data-rv><span class="lp-k">${k}</span><p class="lp-ey">${t(ey)}</p><h2>${h}</h2>${lead ? `<p class="lp-lead">${lead}</p>` : ''}</header>`;
 function gLanding(authHtml) {
   const s = srch(), types = roomTypes(), rev = KAT.sharhlar || [];
   const avg = rev.length ? (rev.reduce((a, r) => a + (+r.baho || 0), 0) / rev.length).toFixed(1) : null;
-  return `<section class="lp-hero"><div class="lp-hero-in"><h1>${t('lp_h1')}</h1><p>${t('lp_sub')}</p>
-      <form class="lp-search" id="lp-search" novalidate>
-        <label>${t('bron_kel')}<input type="date" id="ls-kel" min="${today()}" value="${esc(s.kel)}"></label>
-        <label>${t('bron_ket')}<input type="date" id="ls-ket" min="${addDays(today(), 1)}" value="${esc(s.ket)}"></label>
-        <label>${t('bron_katta')}<input type="number" id="ls-katta" min="1" max="10" value="${s.katta}"></label>
-        <label>${t('lp_kids')}<input type="number" id="ls-bola" min="0" max="10" value="${s.bola}"></label>
-        <label>${t('lp_baby')}<input type="number" id="ls-kichik" min="0" max="5" value="${s.kichik}"></label>
-        <button type="submit" class="btn primary">${t('lp_find')}</button>
-      </form></div></section>
-    <ul class="lp-trust">${['tr_cancel', 'tr_pay', 'tr_kids', 'tr_road'].map(k => `<li>${t(k)}</li>`).join('')}</ul>
-    <section class="lp-sec" id="lp-results">${lpResults()}</section>
-    <section class="lp-sec"><h2>${t('lp_rooms')}</h2><div class="lp-rooms">${types.map((r, i) => `<article class="lp-room"><img src="${roomImg(r, i)}" alt="" loading="lazy"><div><h3>${esc(r.nom)}</h3>
-        <ul class="facts-i"><li>${r.m2} m²</li><li>${t('rm_kishi', { n: r.kishi })}</li><li>${esc(r.karavot)}</li><li>${esc(r.manzara)}</li></ul>
-        <p class="price-from">${t('lp_from', { s: money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000) })}</p>
-        <button type="button" class="btn sm" data-lp-book="${i}">${t('lp_choose')}</button></div></article>`).join('')}</div></section>
-    <section class="lp-sec"><h2>${t('lp_offers')}</h2><div class="lp-offers">${OFFERS.map(o => `<div class="lp-offer"><b>−${o.p}%</b><span>${t('of_' + o.k)}</span><small>${t('ofd_' + o.k)}</small></div>`).join('')}
-        <div class="lp-offer"><b>0 ${t('som')}</b><span>${t('of_kids')}</span><small>${t('ofd_kids')}</small></div></div></section>
-    <section class="lp-sec lp-two"><article class="lp-season"><img src="img/basseyn.webp" alt="" loading="lazy"><div><h3>${t('ss_yoz')}</h3><p>${t('ss_yoz_p')}</p></div></article>
-      <article class="lp-season"><img src="img/qish.webp" alt="" loading="lazy"><div><h3>${t('ss_qish')}</h3><p>${t('ss_qish_p')}</p></div></article></section>
-    <section class="lp-sec"><h2>${t('lp_events')}</h2><div class="lp-two"><article class="lp-season"><img src="img/banket.webp" alt="" loading="lazy"><div><h3>${t('ev_toy')}</h3><p>${t('ev_toy_p')}</p></div></article>
-      <article class="lp-season"><img src="img/konferensiya.webp" alt="" loading="lazy"><div><h3>${t('ev_konf')}</h3><p>${t('ev_konf_p')}</p></div></article></div>
-      <p class="hint">${t('ev_how')}</p></section>
-    <section class="lp-sec"><h2>${t('lp_reviews')}${avg ? ` <span class="rv-avg">★ ${avg} · ${t('rv_count', { n: rev.length })}</span>` : ''}</h2>
-      ${rev.length ? `<div class="rv-list">${rev.slice(-6).reverse().map(r => `<article class="rv"><b>${'★'.repeat(+r.baho || 0)}${'☆'.repeat(5 - (+r.baho || 0))}</b><p>${esc(r.matn)}</p><small>${esc(r.ism)} · ${esc(r.sana)}</small></article>`).join('')}</div>` : `<p class="empty">${t('rv_none')}</p>`}</section>
-    <section class="lp-sec lp-two"><div><h2>${t('lp_near')}</h2><ul class="near">${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul></div>
-      <div><h2>${t('lp_climate')}</h2><div class="clim">${CLIMATE.map((v, i) => `<div class="clim-c"><i style="height:${Math.max(6, v * 3)}px"></i><b>${v}°</b><small>${(MONTHS_SHORT[LANG] || MONTHS_SHORT.uz)[i]}</small></div>`).join('')}</div><p class="hint">${t('clim_note')}</p></div></section>
-    <section class="lp-sec" id="lp-auth"><h2>${t('lp_account')}</h2><p class="hint">${t('lp_account_p')}</p>${authHtml}</section>`;
+  const cnt = (id, v, min, max) => `<div class="lp-cnt"><button type="button" data-step="${id}" data-d="-1" aria-label="−">−</button><input type="number" id="${id}" min="${min}" max="${max}" value="${v}" inputmode="numeric"><button type="button" data-step="${id}" data-d="1" aria-label="+">+</button></div>`;
+  const stats = [['80', 'km', 'st_road'], [String(types.length), '', 'st_types'], ['300', '', 'st_terrace'], ['24/7', '', 'st_recep']];
+  return `<section class="lp-hero" aria-label="${esc(t('lp_h1'))}">
+      <div class="lp-slides" aria-hidden="true">${HERO_IMGS.map((src, i) => `<img src="${src}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} class="${i ? '' : 'on'}">`).join('')}</div>
+      <div class="lp-hero-in">
+        <p class="lp-hero-ey"><span>${t('hero_ey')}</span></p>
+        <h1>${t('lp_h1').split(' ').map((x, i) => `<span class="ln"><span style="--i:${i}">${esc(x)}</span></span>`).join(' ')}</h1>
+        <p class="lp-hero-sub">${t('lp_sub')}</p>
+      </div>
+      <a class="lp-scroll" href="#lp-book"><span>${t('lp_scroll')}</span><i aria-hidden="true"></i></a>
+      <div class="lp-dots" role="tablist">${HERO_IMGS.map((_, i) => `<button type="button" role="tab" aria-label="${i + 1}" data-slide="${i}" class="${i ? '' : 'on'}"></button>`).join('')}</div>
+    </section>
+    <form class="lp-search" id="lp-search" novalidate>
+      <label class="ls-d"><span>${t('bron_kel')}</span><input type="date" id="ls-kel" min="${today()}" value="${esc(s.kel)}"></label>
+      <label class="ls-d"><span>${t('bron_ket')}</span><input type="date" id="ls-ket" min="${addDays(today(), 1)}" value="${esc(s.ket)}"></label>
+      <div class="ls-g"><span>${t('bron_katta')}</span>${cnt('ls-katta', s.katta, 1, 10)}</div>
+      <div class="ls-g"><span>${t('lp_kids')}</span>${cnt('ls-bola', s.bola, 0, 10)}</div>
+      <div class="ls-g"><span>${t('lp_baby')}</span>${cnt('ls-kichik', s.kichik, 0, 5)}</div>
+      <button type="submit" class="lp-go">${t('lp_find')}${ARROW}</button>
+    </form>
+    <ul class="lp-trust" id="lp-book">${[['tr_cancel', 'M5 12l4 4 10-10'], ['tr_pay', 'M3 7h18v10H3zM3 11h18'], ['tr_kids', 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 21v-7l-2-4h12l-2 4v7'], ['tr_road', 'M4 20L10 4M20 20L14 4M12 6v2M12 11v2M12 16v2']].map(([k, d]) => `<li data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t(k)}</li>`).join('')}</ul>
+    <section class="lp-sec lp-res-wrap" id="lp-results"></section>
+    <section class="lp-intro">
+      <div data-rv><p class="lp-ey">${t('ey_about')}</p><p class="lp-quote">${t('intro_p')}</p></div>
+      <dl class="lp-stats">${stats.map(([v, u, k]) => `<div data-rv><dt>${t(k)}</dt><dd><b data-count="${/^\d+$/.test(v) ? v : ''}">${v}</b>${u ? `<small>${u}</small>` : ''}</dd></div>`).join('')}</dl>
+    </section>
+    <section class="lp-sec">${lpHead('01', 'ey_rooms', t('lp_rooms'), t('rooms_lead'))}
+      <div class="lp-rooms">${types.map((r, i) => `<article class="lp-room" data-rv style="--d:${i}">
+        <figure><img src="${roomImg(r, i)}" alt="${esc(r.nom)}" loading="lazy"><figcaption>${t('lp_from', { s: money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000) })}</figcaption></figure>
+        <h3>${esc(r.nom)}</h3>
+        <p class="lp-facts">${[r.m2 + ' m²', t('rm_kishi', { n: r.kishi }), esc(r.manzara)].join('<i>·</i>')}</p>
+        <button type="button" class="lp-link" data-lp-book="${i}">${t('lp_choose')}${ARROW}</button></article>`).join('')}</div></section>
+    <section class="lp-sec">${lpHead('02', 'ey_offers', t('lp_offers'))}
+      <div class="lp-offers">${OFFERS.map(o => [`−${o.p}%`, t('of_' + o.k), t('ofd_' + o.k)]).concat([[`0`, t('of_kids'), t('ofd_kids')]]).map(([b, h, d], i) => `<div class="lp-offer" data-rv style="--d:${i}"><b>${b}</b><span>${h}</span><small>${d}</small></div>`).join('')}</div></section>
+    <section class="lp-sec">${lpHead('03', 'ey_seasons', t('ey_seasons_h'))}
+      <div class="lp-split">${[['img/basseyn.webp', 'ss_yoz', 'ss_yoz_p'], ['img/qish.webp', 'ss_qish', 'ss_qish_p']].map(([src, h, p], i) => `<article class="lp-season${i ? ' rev' : ''}" data-rv>
+        <div class="lp-pic" data-par><img src="${src}" alt="" loading="lazy"></div><div class="lp-txt"><span class="lp-k">${i ? 'II' : 'I'}</span><h3>${t(h)}</h3><p>${t(p)}</p></div></article>`).join('')}</div></section>
+    <section class="lp-sec">${lpHead('04', 'ey_events', t('lp_events'), t('ev_how'))}
+      <div class="lp-two">${[['img/banket.webp', 'ev_toy', 'ev_toy_p'], ['img/konferensiya.webp', 'ev_konf', 'ev_konf_p']].map(([src, h, p], i) => `<article class="lp-ev" data-rv style="--d:${i}"><img src="${src}" alt="" loading="lazy"><div><h3>${t(h)}</h3><p>${t(p)}</p></div></article>`).join('')}</div></section>
+    <section class="lp-sec">${lpHead('05', 'ey_reviews', t('lp_reviews') + (avg ? ` <span class="rv-avg">★ ${avg} · ${t('rv_count', { n: rev.length })}</span>` : ''))}
+      ${rev.length ? `<div class="rv-list">${rev.slice(-6).reverse().map((r, i) => `<blockquote class="rv" data-rv style="--d:${i}"><b aria-label="${+r.baho || 0}/5">${'★'.repeat(+r.baho || 0)}${'☆'.repeat(5 - (+r.baho || 0))}</b><p>${esc(r.matn)}</p><footer>${esc(r.ism)} · ${esc(r.sana)}</footer></blockquote>`).join('')}</div>` : `<p class="lp-empty" data-rv>${t('rv_none')}</p>`}</section>
+    <section class="lp-sec">${lpHead('06', 'ey_place', t('lp_near'))}
+      <div class="lp-two"><ul class="near" data-rv>${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul>
+      <div data-rv><h3 class="lp-h3">${t('lp_climate')}</h3><div class="clim">${CLIMATE.map((v, i) => `<div class="clim-c"><i style="--h:${Math.max(6, v * 3)}px;--d:${i}"></i><b>${v}°</b><small>${(MONTHS_SHORT[LANG] || MONTHS_SHORT.uz)[i]}</small></div>`).join('')}</div><p class="hint">${t('clim_note')}</p></div></div></section>
+    <section class="lp-sec" id="lp-auth">${lpHead('07', 'ey_account', t('lp_account'), t('lp_account_p'))}<div data-rv>${authHtml}</div></section>`;
 }
 const MONTHS_SHORT = { uz: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'], ru: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
 function lpResults() {
   const s = srch(), n = daysBetween(s.kel, s.ket);
   if (!(n > 0)) return `<p class="empty">${t('bron_bad_ket')}</p>`;
   const rows = roomTypes().map((r, i) => ({ i, r, q: quote({ ...s, tur: i }, 0) }));
-  return `<h2>${t('lp_results', { a: s.kel, b: s.ket, n })}</h2><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
-      <div class="lp-r-main"><h3>${esc(r.nom)}</h3><small>${r.m2} m² · ${t('rm_kishi', { n: r.kishi })} · ${esc(r.manzara)}</small>
-      ${q.best ? `<span class="pill gst-qabul">${t('of_' + q.best.k)} −${q.best.p}%</span>` : ''}${q.over ? `<span class="pill gst-rad">${t('qt_over', { n: r.kishi })}</span>` : ''}</div>
+  return `<header class="lp-rh"><p class="lp-ey">${t('ey_avail')}</p><h2>${t('lp_results', { a: s.kel, b: s.ket, n })}</h2></header><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}" style="--d:${i}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
+      <div class="lp-r-main"><h3>${esc(r.nom)}</h3><p class="lp-facts">${r.m2} m²<i>·</i>${t('rm_kishi', { n: r.kishi })}<i>·</i>${esc(r.manzara)}</p>
+      ${q.best ? `<span class="lp-tag">${t('of_' + q.best.k)} −${q.best.p}%</span>` : ''}${q.over ? `<span class="lp-tag bad">${t('qt_over', { n: r.kishi })}</span>` : ''}</div>
       <div class="lp-r-price"><small>${t('lp_total_n', { n })}</small><b>${money(q.total)}</b><small>${t('lp_per', { s: money(Math.round(q.total / n)) })}</small>
-      <button type="button" class="btn primary sm" data-lp-book="${i}" ${q.over ? 'disabled' : ''}>${t('lp_book')}</button></div></article>`).join('')}</div>
+      <button type="button" class="lp-go sm" data-lp-book="${i}" ${q.over ? 'disabled' : ''}>${t('lp_book')}${ARROW}</button></div></article>`).join('')}</div>
     <p class="hint">${t('lp_res_note')}</p>`;
 }
 function wireLanding() {
   const f = $('lp-search'); if (!f) return;
   const read = () => { GSRCH = { kel: $('ls-kel').value, ket: $('ls-ket').value, katta: Math.max(1, +$('ls-katta').value || 1), bola: Math.max(0, +$('ls-bola').value || 0), kichik: Math.max(0, +$('ls-kichik').value || 0) }; };
-  f.addEventListener('submit', e => { e.preventDefault(); read(); $('lp-results').innerHTML = lpResults(); wireBook(); $('lp-results').scrollIntoView({ behavior: 'smooth' }); });
+  f.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { const i = $(b.dataset.step); i.value = Math.min(+i.max, Math.max(+i.min, (+i.value || 0) + +b.dataset.d)); });
+  f.addEventListener('submit', e => { e.preventDefault(); read(); const R = $('lp-results'); R.innerHTML = lpResults(); R.classList.remove('show'); void R.offsetWidth; R.classList.add('show'); wireBook(); R.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   const wireBook = () => document.querySelectorAll('[data-lp-book]').forEach(b => b.onclick = () => {
     read(); GBR = { ...GSRCH, tur: +b.dataset.lpBook }; GAFTER = 'bron';
     const a = $('lp-auth'); a.scrollIntoView({ behavior: 'smooth' }); ggmsg('lp_need_login', { t: roomTypes()[+b.dataset.lpBook].nom }, 'ok');
   });
   wireBook();
+  lpMotion();
 }
+/* ---- harakat (animatsiya): slayd-shou, ko'rinishga kelganda paydo bo'lish, hisoblagich, parallaks ---- */
+let LP_T = null, LP_IO = null, LP_SCROLL = null;
+const REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lpMotion() {
+  const G = $('gsite'), H = G.querySelector('.lp-hero'); if (!H) return;
+  G.classList.add('landing');
+  const rm = REDUCED();
+  // slayd-shou
+  const imgs = [...H.querySelectorAll('.lp-slides img')], dots = [...H.querySelectorAll('[data-slide]')];
+  let cur = 0;
+  const show = n => { cur = (n + imgs.length) % imgs.length; imgs.forEach((im, i) => { im.classList.toggle('on', i === cur); if (i === cur) im.loading = 'eager'; }); dots.forEach((d, i) => { d.classList.toggle('on', i === cur); d.setAttribute('aria-selected', String(i === cur)); }); };
+  clearInterval(LP_T); if (!rm) LP_T = setInterval(() => { if (!document.hidden && document.body.contains(H)) show(cur + 1); else if (!document.body.contains(H)) clearInterval(LP_T); }, 6500);
+  dots.forEach((d, i) => d.onclick = () => { show(i); clearInterval(LP_T); if (!rm) LP_T = setInterval(() => show(cur + 1), 6500); });
+  requestAnimationFrame(() => H.classList.add('ready'));
+  // paydo bo'lish
+  const els = [...G.querySelectorAll('[data-rv], .clim, .lp-stats')];
+  if (LP_IO) LP_IO.disconnect();
+  const count = el => { const end = +el.dataset.count; if (!end || rm) return; const t0 = performance.now(), dur = 1400; const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(step); }; el.textContent = '0'; requestAnimationFrame(step); };
+  if (rm || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
+  else {
+    LP_IO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; en.target.classList.add('in'); en.target.querySelectorAll('[data-count]').forEach(count); LP_IO.unobserve(en.target); }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    els.forEach(e => LP_IO.observe(e));
+  }
+  // sarlavha: aylantirilganda fon paydo bo'ladi; rasmlarda yengil parallaks
+  if (LP_SCROLL) window.removeEventListener('scroll', LP_SCROLL);
+  const pars = [...G.querySelectorAll('[data-par] img')], top = G.querySelector('.g-top');
+  let tick = false;
+  LP_SCROLL = () => { if (tick) return; tick = true; requestAnimationFrame(() => {
+    tick = false;
+    if (!G.classList.contains('landing')) { top.classList.remove('scrolled'); return; }
+    top.classList.toggle('scrolled', window.scrollY > 40);
+    if (!rm) { const vh = innerHeight; H.style.setProperty('--hy', Math.min(1, window.scrollY / vh).toFixed(3));
+      pars.forEach(im => { const r = im.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; im.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) / vh * -40).toFixed(1)}px,0) scale(1.12)`; }); }
+  }); };
+  window.addEventListener('scroll', LP_SCROLL, { passive: true }); LP_SCROLL();
+}
+
 function gAfterLogin() { GSTAGE = 'in'; const go = GAFTER; GAFTER = null; if (go) goTab(go); else { renderG(); window.scrollTo(0, 0); } }
 
 /* ---- shaxsiy kabinet: yangi bo'limlar ---- */

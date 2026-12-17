@@ -54,59 +54,119 @@ let GSRCH = null, GAFTER = null;
 const srch = () => GSRCH || (GSRCH = { kel: addDays(today(), 7), ket: addDays(today(), 10), katta: 2, bola: 0, kichik: 0 });
 const NEAR = [['near_dam', 5], ['near_amirsoy', 22], ['near_beldersoy', 24], ['near_chimgan', 28], ['near_ugam', 1], ['near_tashkent', 80], ['near_airport', 85]];
 const CLIMATE = [3, 5, 11, 18, 23, 29, 32, 31, 26, 19, 11, 5];
+const HERO_IMGS = ['img/oromgoh.webp', 'img/basseyn.webp', 'img/qish.webp', 'img/spa.webp'];
+const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+const lpHead = (k, ey, h, lead) => `<header class="lp-h" data-rv><span class="lp-k">${k}</span><p class="lp-ey">${t(ey)}</p><h2>${h}</h2>${lead ? `<p class="lp-lead">${lead}</p>` : ''}</header>`;
 function gLanding(authHtml) {
   const s = srch(), types = roomTypes(), rev = KAT.sharhlar || [];
   const avg = rev.length ? (rev.reduce((a, r) => a + (+r.baho || 0), 0) / rev.length).toFixed(1) : null;
-  return `<section class="lp-hero"><div class="lp-hero-in"><h1>${t('lp_h1')}</h1><p>${t('lp_sub')}</p>
-      <form class="lp-search" id="lp-search" novalidate>
-        <label>${t('bron_kel')}<input type="date" id="ls-kel" min="${today()}" value="${esc(s.kel)}"></label>
-        <label>${t('bron_ket')}<input type="date" id="ls-ket" min="${addDays(today(), 1)}" value="${esc(s.ket)}"></label>
-        <label>${t('bron_katta')}<input type="number" id="ls-katta" min="1" max="10" value="${s.katta}"></label>
-        <label>${t('lp_kids')}<input type="number" id="ls-bola" min="0" max="10" value="${s.bola}"></label>
-        <label>${t('lp_baby')}<input type="number" id="ls-kichik" min="0" max="5" value="${s.kichik}"></label>
-        <button type="submit" class="btn primary">${t('lp_find')}</button>
-      </form></div></section>
-    <ul class="lp-trust">${['tr_cancel', 'tr_pay', 'tr_kids', 'tr_road'].map(k => `<li>${t(k)}</li>`).join('')}</ul>
-    <section class="lp-sec" id="lp-results">${lpResults()}</section>
-    <section class="lp-sec"><h2>${t('lp_rooms')}</h2><div class="lp-rooms">${types.map((r, i) => `<article class="lp-room"><img src="${roomImg(r, i)}" alt="" loading="lazy"><div><h3>${esc(r.nom)}</h3>
-        <ul class="facts-i"><li>${r.m2} m²</li><li>${t('rm_kishi', { n: r.kishi })}</li><li>${esc(r.karavot)}</li><li>${esc(r.manzara)}</li></ul>
-        <p class="price-from">${t('lp_from', { s: money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000) })}</p>
-        <button type="button" class="btn sm" data-lp-book="${i}">${t('lp_choose')}</button></div></article>`).join('')}</div></section>
-    <section class="lp-sec"><h2>${t('lp_offers')}</h2><div class="lp-offers">${OFFERS.map(o => `<div class="lp-offer"><b>−${o.p}%</b><span>${t('of_' + o.k)}</span><small>${t('ofd_' + o.k)}</small></div>`).join('')}
-        <div class="lp-offer"><b>0 ${t('som')}</b><span>${t('of_kids')}</span><small>${t('ofd_kids')}</small></div></div></section>
-    <section class="lp-sec lp-two"><article class="lp-season"><img src="img/basseyn.webp" alt="" loading="lazy"><div><h3>${t('ss_yoz')}</h3><p>${t('ss_yoz_p')}</p></div></article>
-      <article class="lp-season"><img src="img/qish.webp" alt="" loading="lazy"><div><h3>${t('ss_qish')}</h3><p>${t('ss_qish_p')}</p></div></article></section>
-    <section class="lp-sec"><h2>${t('lp_events')}</h2><div class="lp-two"><article class="lp-season"><img src="img/banket.webp" alt="" loading="lazy"><div><h3>${t('ev_toy')}</h3><p>${t('ev_toy_p')}</p></div></article>
-      <article class="lp-season"><img src="img/konferensiya.webp" alt="" loading="lazy"><div><h3>${t('ev_konf')}</h3><p>${t('ev_konf_p')}</p></div></article></div>
-      <p class="hint">${t('ev_how')}</p></section>
-    <section class="lp-sec"><h2>${t('lp_reviews')}${avg ? ` <span class="rv-avg">★ ${avg} · ${t('rv_count', { n: rev.length })}</span>` : ''}</h2>
-      ${rev.length ? `<div class="rv-list">${rev.slice(-6).reverse().map(r => `<article class="rv"><b>${'★'.repeat(+r.baho || 0)}${'☆'.repeat(5 - (+r.baho || 0))}</b><p>${esc(r.matn)}</p><small>${esc(r.ism)} · ${esc(r.sana)}</small></article>`).join('')}</div>` : `<p class="empty">${t('rv_none')}</p>`}</section>
-    <section class="lp-sec lp-two"><div><h2>${t('lp_near')}</h2><ul class="near">${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul></div>
-      <div><h2>${t('lp_climate')}</h2><div class="clim">${CLIMATE.map((v, i) => `<div class="clim-c"><i style="height:${Math.max(6, v * 3)}px"></i><b>${v}°</b><small>${(MONTHS_SHORT[LANG] || MONTHS_SHORT.uz)[i]}</small></div>`).join('')}</div><p class="hint">${t('clim_note')}</p></div></section>
-    <section class="lp-sec" id="lp-auth"><h2>${t('lp_account')}</h2><p class="hint">${t('lp_account_p')}</p>${authHtml}</section>`;
+  const cnt = (id, v, min, max) => `<div class="lp-cnt"><button type="button" data-step="${id}" data-d="-1" aria-label="−">−</button><input type="number" id="${id}" min="${min}" max="${max}" value="${v}" inputmode="numeric"><button type="button" data-step="${id}" data-d="1" aria-label="+">+</button></div>`;
+  const stats = [['80', 'km', 'st_road'], [String(types.length), '', 'st_types'], ['300', '', 'st_terrace'], ['24/7', '', 'st_recep']];
+  return `<section class="lp-hero" aria-label="${esc(t('lp_h1'))}">
+      <div class="lp-slides" aria-hidden="true">${HERO_IMGS.map((src, i) => `<img src="${src}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} class="${i ? '' : 'on'}">`).join('')}</div>
+      <div class="lp-hero-in">
+        <p class="lp-hero-ey"><span>${t('hero_ey')}</span></p>
+        <h1>${t('lp_h1').split(' ').map((x, i) => `<span class="ln"><span style="--i:${i}">${esc(x)}</span></span>`).join(' ')}</h1>
+        <p class="lp-hero-sub">${t('lp_sub')}</p>
+      </div>
+      <a class="lp-scroll" href="#lp-book"><span>${t('lp_scroll')}</span><i aria-hidden="true"></i></a>
+      <div class="lp-dots" role="tablist">${HERO_IMGS.map((_, i) => `<button type="button" role="tab" aria-label="${i + 1}" data-slide="${i}" class="${i ? '' : 'on'}"></button>`).join('')}</div>
+    </section>
+    <form class="lp-search" id="lp-search" novalidate>
+      <label class="ls-d"><span>${t('bron_kel')}</span><input type="date" id="ls-kel" min="${today()}" value="${esc(s.kel)}"></label>
+      <label class="ls-d"><span>${t('bron_ket')}</span><input type="date" id="ls-ket" min="${addDays(today(), 1)}" value="${esc(s.ket)}"></label>
+      <div class="ls-g"><span>${t('bron_katta')}</span>${cnt('ls-katta', s.katta, 1, 10)}</div>
+      <div class="ls-g"><span>${t('lp_kids')}</span>${cnt('ls-bola', s.bola, 0, 10)}</div>
+      <div class="ls-g"><span>${t('lp_baby')}</span>${cnt('ls-kichik', s.kichik, 0, 5)}</div>
+      <button type="submit" class="lp-go">${t('lp_find')}${ARROW}</button>
+    </form>
+    <ul class="lp-trust" id="lp-book">${[['tr_cancel', 'M5 12l4 4 10-10'], ['tr_pay', 'M3 7h18v10H3zM3 11h18'], ['tr_kids', 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 21v-7l-2-4h12l-2 4v7'], ['tr_road', 'M4 20L10 4M20 20L14 4M12 6v2M12 11v2M12 16v2']].map(([k, d]) => `<li data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t(k)}</li>`).join('')}</ul>
+    <section class="lp-sec lp-res-wrap" id="lp-results"></section>
+    <section class="lp-intro">
+      <div data-rv><p class="lp-ey">${t('ey_about')}</p><p class="lp-quote">${t('intro_p')}</p></div>
+      <dl class="lp-stats">${stats.map(([v, u, k]) => `<div data-rv><dt>${t(k)}</dt><dd><b data-count="${/^\d+$/.test(v) ? v : ''}">${v}</b>${u ? `<small>${u}</small>` : ''}</dd></div>`).join('')}</dl>
+    </section>
+    <section class="lp-sec">${lpHead('01', 'ey_rooms', t('lp_rooms'), t('rooms_lead'))}
+      <div class="lp-rooms">${types.map((r, i) => `<article class="lp-room" data-rv style="--d:${i}">
+        <figure><img src="${roomImg(r, i)}" alt="${esc(r.nom)}" loading="lazy"><figcaption>${t('lp_from', { s: money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000) })}</figcaption></figure>
+        <h3>${esc(r.nom)}</h3>
+        <p class="lp-facts">${[r.m2 + ' m²', t('rm_kishi', { n: r.kishi }), esc(r.manzara)].join('<i>·</i>')}</p>
+        <button type="button" class="lp-link" data-lp-book="${i}">${t('lp_choose')}${ARROW}</button></article>`).join('')}</div></section>
+    <section class="lp-sec">${lpHead('02', 'ey_offers', t('lp_offers'))}
+      <div class="lp-offers">${OFFERS.map(o => [`−${o.p}%`, t('of_' + o.k), t('ofd_' + o.k)]).concat([[`0`, t('of_kids'), t('ofd_kids')]]).map(([b, h, d], i) => `<div class="lp-offer" data-rv style="--d:${i}"><b>${b}</b><span>${h}</span><small>${d}</small></div>`).join('')}</div></section>
+    <section class="lp-sec">${lpHead('03', 'ey_seasons', t('ey_seasons_h'))}
+      <div class="lp-split">${[['img/basseyn.webp', 'ss_yoz', 'ss_yoz_p'], ['img/qish.webp', 'ss_qish', 'ss_qish_p']].map(([src, h, p], i) => `<article class="lp-season${i ? ' rev' : ''}" data-rv>
+        <div class="lp-pic" data-par><img src="${src}" alt="" loading="lazy"></div><div class="lp-txt"><span class="lp-k">${i ? 'II' : 'I'}</span><h3>${t(h)}</h3><p>${t(p)}</p></div></article>`).join('')}</div></section>
+    <section class="lp-sec">${lpHead('04', 'ey_events', t('lp_events'), t('ev_how'))}
+      <div class="lp-two">${[['img/banket.webp', 'ev_toy', 'ev_toy_p'], ['img/konferensiya.webp', 'ev_konf', 'ev_konf_p']].map(([src, h, p], i) => `<article class="lp-ev" data-rv style="--d:${i}"><img src="${src}" alt="" loading="lazy"><div><h3>${t(h)}</h3><p>${t(p)}</p></div></article>`).join('')}</div></section>
+    <section class="lp-sec">${lpHead('05', 'ey_reviews', t('lp_reviews') + (avg ? ` <span class="rv-avg">★ ${avg} · ${t('rv_count', { n: rev.length })}</span>` : ''))}
+      ${rev.length ? `<div class="rv-list">${rev.slice(-6).reverse().map((r, i) => `<blockquote class="rv" data-rv style="--d:${i}"><b aria-label="${+r.baho || 0}/5">${'★'.repeat(+r.baho || 0)}${'☆'.repeat(5 - (+r.baho || 0))}</b><p>${esc(r.matn)}</p><footer>${esc(r.ism)} · ${esc(r.sana)}</footer></blockquote>`).join('')}</div>` : `<p class="lp-empty" data-rv>${t('rv_none')}</p>`}</section>
+    <section class="lp-sec">${lpHead('06', 'ey_place', t('lp_near'))}
+      <div class="lp-two"><ul class="near" data-rv>${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul>
+      <div data-rv><h3 class="lp-h3">${t('lp_climate')}</h3><div class="clim">${CLIMATE.map((v, i) => `<div class="clim-c"><i style="--h:${Math.max(6, v * 3)}px;--d:${i}"></i><b>${v}°</b><small>${(MONTHS_SHORT[LANG] || MONTHS_SHORT.uz)[i]}</small></div>`).join('')}</div><p class="hint">${t('clim_note')}</p></div></div></section>
+    <section class="lp-sec" id="lp-auth">${lpHead('07', 'ey_account', t('lp_account'), t('lp_account_p'))}<div data-rv>${authHtml}</div></section>`;
 }
 const MONTHS_SHORT = { uz: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'], ru: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
 function lpResults() {
   const s = srch(), n = daysBetween(s.kel, s.ket);
   if (!(n > 0)) return `<p class="empty">${t('bron_bad_ket')}</p>`;
   const rows = roomTypes().map((r, i) => ({ i, r, q: quote({ ...s, tur: i }, 0) }));
-  return `<h2>${t('lp_results', { a: s.kel, b: s.ket, n })}</h2><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
-      <div class="lp-r-main"><h3>${esc(r.nom)}</h3><small>${r.m2} m² · ${t('rm_kishi', { n: r.kishi })} · ${esc(r.manzara)}</small>
-      ${q.best ? `<span class="pill gst-qabul">${t('of_' + q.best.k)} −${q.best.p}%</span>` : ''}${q.over ? `<span class="pill gst-rad">${t('qt_over', { n: r.kishi })}</span>` : ''}</div>
+  return `<header class="lp-rh"><p class="lp-ey">${t('ey_avail')}</p><h2>${t('lp_results', { a: s.kel, b: s.ket, n })}</h2></header><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}" style="--d:${i}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
+      <div class="lp-r-main"><h3>${esc(r.nom)}</h3><p class="lp-facts">${r.m2} m²<i>·</i>${t('rm_kishi', { n: r.kishi })}<i>·</i>${esc(r.manzara)}</p>
+      ${q.best ? `<span class="lp-tag">${t('of_' + q.best.k)} −${q.best.p}%</span>` : ''}${q.over ? `<span class="lp-tag bad">${t('qt_over', { n: r.kishi })}</span>` : ''}</div>
       <div class="lp-r-price"><small>${t('lp_total_n', { n })}</small><b>${money(q.total)}</b><small>${t('lp_per', { s: money(Math.round(q.total / n)) })}</small>
-      <button type="button" class="btn primary sm" data-lp-book="${i}" ${q.over ? 'disabled' : ''}>${t('lp_book')}</button></div></article>`).join('')}</div>
+      <button type="button" class="lp-go sm" data-lp-book="${i}" ${q.over ? 'disabled' : ''}>${t('lp_book')}${ARROW}</button></div></article>`).join('')}</div>
     <p class="hint">${t('lp_res_note')}</p>`;
 }
 function wireLanding() {
   const f = $('lp-search'); if (!f) return;
   const read = () => { GSRCH = { kel: $('ls-kel').value, ket: $('ls-ket').value, katta: Math.max(1, +$('ls-katta').value || 1), bola: Math.max(0, +$('ls-bola').value || 0), kichik: Math.max(0, +$('ls-kichik').value || 0) }; };
-  f.addEventListener('submit', e => { e.preventDefault(); read(); $('lp-results').innerHTML = lpResults(); wireBook(); $('lp-results').scrollIntoView({ behavior: 'smooth' }); });
+  f.querySelectorAll('[data-step]').forEach(b => b.onclick = () => { const i = $(b.dataset.step); i.value = Math.min(+i.max, Math.max(+i.min, (+i.value || 0) + +b.dataset.d)); });
+  f.addEventListener('submit', e => { e.preventDefault(); read(); const R = $('lp-results'); R.innerHTML = lpResults(); R.classList.remove('show'); void R.offsetWidth; R.classList.add('show'); wireBook(); R.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   const wireBook = () => document.querySelectorAll('[data-lp-book]').forEach(b => b.onclick = () => {
     read(); GBR = { ...GSRCH, tur: +b.dataset.lpBook }; GAFTER = 'bron';
     const a = $('lp-auth'); a.scrollIntoView({ behavior: 'smooth' }); ggmsg('lp_need_login', { t: roomTypes()[+b.dataset.lpBook].nom }, 'ok');
   });
   wireBook();
+  lpMotion();
 }
+/* ---- harakat (animatsiya): slayd-shou, ko'rinishga kelganda paydo bo'lish, hisoblagich, parallaks ---- */
+let LP_T = null, LP_IO = null, LP_SCROLL = null;
+const REDUCED = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function lpMotion() {
+  const G = $('gsite'), H = G.querySelector('.lp-hero'); if (!H) return;
+  G.classList.add('landing');
+  const rm = REDUCED();
+  // slayd-shou
+  const imgs = [...H.querySelectorAll('.lp-slides img')], dots = [...H.querySelectorAll('[data-slide]')];
+  let cur = 0;
+  const show = n => { cur = (n + imgs.length) % imgs.length; imgs.forEach((im, i) => { im.classList.toggle('on', i === cur); if (i === cur) im.loading = 'eager'; }); dots.forEach((d, i) => { d.classList.toggle('on', i === cur); d.setAttribute('aria-selected', String(i === cur)); }); };
+  clearInterval(LP_T); if (!rm) LP_T = setInterval(() => { if (!document.hidden && document.body.contains(H)) show(cur + 1); else if (!document.body.contains(H)) clearInterval(LP_T); }, 6500);
+  dots.forEach((d, i) => d.onclick = () => { show(i); clearInterval(LP_T); if (!rm) LP_T = setInterval(() => show(cur + 1), 6500); });
+  requestAnimationFrame(() => H.classList.add('ready'));
+  // paydo bo'lish
+  const els = [...G.querySelectorAll('[data-rv], .clim, .lp-stats')];
+  if (LP_IO) LP_IO.disconnect();
+  const count = el => { const end = +el.dataset.count; if (!end || rm) return; const t0 = performance.now(), dur = 1400; const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(step); }; el.textContent = '0'; requestAnimationFrame(step); };
+  if (rm || !('IntersectionObserver' in window)) els.forEach(e => e.classList.add('in'));
+  else {
+    LP_IO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; en.target.classList.add('in'); en.target.querySelectorAll('[data-count]').forEach(count); LP_IO.unobserve(en.target); }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    els.forEach(e => LP_IO.observe(e));
+  }
+  // sarlavha: aylantirilganda fon paydo bo'ladi; rasmlarda yengil parallaks
+  if (LP_SCROLL) window.removeEventListener('scroll', LP_SCROLL);
+  const pars = [...G.querySelectorAll('[data-par] img')], top = G.querySelector('.g-top');
+  let tick = false;
+  LP_SCROLL = () => { if (tick) return; tick = true; requestAnimationFrame(() => {
+    tick = false;
+    if (!G.classList.contains('landing')) { top.classList.remove('scrolled'); return; }
+    top.classList.toggle('scrolled', window.scrollY > 40);
+    if (!rm) { const vh = innerHeight; H.style.setProperty('--hy', Math.min(1, window.scrollY / vh).toFixed(3));
+      pars.forEach(im => { const r = im.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; im.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) / vh * -40).toFixed(1)}px,0) scale(1.12)`; }); }
+  }); };
+  window.addEventListener('scroll', LP_SCROLL, { passive: true }); LP_SCROLL();
+}
+
 function gAfterLogin() { GSTAGE = 'in'; const go = GAFTER; GAFTER = null; if (go) goTab(go); else { renderG(); window.scrollTo(0, 0); } }
 
 /* ---- shaxsiy kabinet: yangi bo'limlar ---- */

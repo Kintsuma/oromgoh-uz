@@ -1,5 +1,10 @@
 /* ---- Raqobatchilardan olingan yangi bo'limlar: tarjimalar ---- */
 Object.assign(L.uz, {
+  hero_ey: "Chorvoq suv ombori · Bo'stonliq tog'lari", lp_scroll: "Bron qilish", ey_about: "Oromgoh haqida", ey_avail: "Bo'sh xonalar va narxlar",
+  intro_p: "Toshkentdan bir yarim soatlik yo'lda — tog'lar bag'rida, suv bo'yida. Yozda issiq basseyn va qayiqda sayr, qishda chang'i va kamin yonidagi oqshomlar.",
+  st_road: "Toshkentdan", st_types: "xona va villa turi", st_terrace: "mehmonli terrasa", st_recep: "qabulxona",
+  ey_rooms: "Turar joy", rooms_lead: "Har bir xonadan tog' yoki suv ombori ko'rinadi. Narx sanaga qarab hisoblanadi.", ey_offers: "Takliflar", ey_seasons: "Mavsumlar", ey_seasons_h: "Yil bo'yi ochiq",
+  ey_events: "Tadbirlar", ey_reviews: "Sharhlar", ey_place: "Joylashuv", ey_account: "Shaxsiy kabinet",
   yes: "Ha", no: "Yo'q", cur_l: "Valyuta",
   ms_yoz: "yozgi mavsum", ms_qish: "qishki mavsum", ms_past: "past mavsum", ms_oddiy: "oddiy mavsum",
   qt_room: "{t}: {n} kecha × {p} kishi", qt_season: "Narx sanaga qarab: {s}; juma va shanba kechalari biroz qimmatroq", qt_tier: "Doimiy mijoz chegirmasi ({c}%)", qt_total: "Jami taxminan",
@@ -40,6 +45,11 @@ Object.assign(L.uz, {
   h_gev: "Tadbir so'rovlari", h_gct: "Sovg'a sertifikatlari", h_grv: "Sharhlar (moderatsiya)", e_gev: "Tadbir so'rovi yo'q.", e_gct: "Sertifikat so'rovi yo'q.", e_grv: "Tekshiriladigan sharh yo'q."
 });
 Object.assign(L.ru, {
+  hero_ey: "Чарвакское водохранилище · горы Бостанлыка", lp_scroll: "Забронировать", ey_about: "Об Oromgoh", ey_avail: "Свободные номера и цены",
+  intro_p: "В полутора часах от Ташкента — у подножия гор, на берегу воды. Летом тёплый бассейн и прогулки на лодке, зимой лыжи и вечера у камина.",
+  st_road: "от Ташкента", st_types: "типа номеров и вилл", st_terrace: "гостей на террасе", st_recep: "ресепшен",
+  ey_rooms: "Размещение", rooms_lead: "Из каждого номера видны горы или водохранилище. Цена рассчитывается по датам.", ey_offers: "Предложения", ey_seasons: "Сезоны", ey_seasons_h: "Открыто круглый год",
+  ey_events: "Мероприятия", ey_reviews: "Отзывы", ey_place: "Расположение", ey_account: "Личный кабинет",
   yes: "Да", no: "Нет", cur_l: "Валюта",
   ms_yoz: "летний сезон", ms_qish: "зимний сезон", ms_past: "низкий сезон", ms_oddiy: "обычный сезон",
   qt_room: "{t}: {n} ноч. × {p} чел.", qt_season: "Цена зависит от даты: {s}; ночи пятницы и субботы немного дороже", qt_tier: "Скидка постоянного гостя ({c}%)", qt_total: "Итого примерно",
@@ -80,6 +90,11 @@ Object.assign(L.ru, {
   h_gev: "Запросы на мероприятия", h_gct: "Подарочные сертификаты", h_grv: "Отзывы (модерация)", e_gev: "Запросов нет.", e_gct: "Заказов сертификатов нет.", e_grv: "Нет отзывов на проверку."
 });
 Object.assign(L.en, {
+  hero_ey: "Charvak Lake · Bostanliq mountains", lp_scroll: "Book a stay", ey_about: "About Oromgoh", ey_avail: "Availability and prices",
+  intro_p: "An hour and a half from Tashkent, at the foot of the mountains and by the water. A warm pool and boat trips in summer; skiing and fireside evenings in winter.",
+  st_road: "from Tashkent", st_types: "room and villa types", st_terrace: "guests on the terrace", st_recep: "reception",
+  ey_rooms: "Stay", rooms_lead: "Every room looks out on the mountains or the lake. Prices are worked out for your dates.", ey_offers: "Offers", ey_seasons: "Seasons", ey_seasons_h: "Open all year",
+  ey_events: "Events", ey_reviews: "Reviews", ey_place: "Location", ey_account: "Your account",
   yes: "Yes", no: "No", cur_l: "Currency",
   ms_yoz: "summer season", ms_qish: "winter season", ms_past: "low season", ms_oddiy: "regular season",
   qt_room: "{t}: {n} nights × {p} guests", qt_season: "Price depends on dates: {s}; Friday and Saturday nights cost a bit more", qt_tier: "Loyalty discount ({c}%)", qt_total: "Estimated total",

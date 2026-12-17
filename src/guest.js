@@ -248,6 +248,7 @@ function wireGPw() {
 const gAuthCard = (inner) => `<div class="g-auth"><div class="g-auth-hero"><b class="tb-brand">Oromgoh<span>.uz</span></b><p>${t('g_hero')}</p>
   <ul class="g-perks"><li>${t('g_perk1')}</li><li>${t('g_perk2')}</li><li>${t('g_perk3')}</li><li>${t('g_perk4')}</li></ul></div><div class="g-auth-card">${inner}</div></div>`;
 function renderG() {
+  $('gsite').classList.remove('landing'); clearInterval(typeof LP_T !== 'undefined' ? LP_T : 0);
   const M = $('g-main'); $('g-out').hidden = GSTAGE !== 'in'; $('g-who').hidden = GSTAGE !== 'in';
   if (GSTAGE === 'loading') { M.innerHTML = `<div class="g-auth-card solo"><h2>${t('gt_loading')}</h2></div>`; return; }
   if (GSTAGE === 'outside') { M.innerHTML = `<div class="g-auth-card solo"><h2>${t('g_out_h')}</h2><p>${t('g_out_p')}</p></div>`; return; }
