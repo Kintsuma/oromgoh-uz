@@ -941,6 +941,85 @@ body:has(.gsite.landing){overflow-x:clip}
   .lp-hero-ey{font-size:10.5px;letter-spacing:.2em}
 }
 .gsite .g-notes h2,.gsite .g-group h2{font-family:var(--body);font-weight:700;font-size:11.5px;letter-spacing:.2em}
+/* ---- telefon moslashuvi ---- */
+.gsite{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.gsite.landing{max-width:1248px}
+@media (max-width:640px){
+  .gsite .lp-sec{margin-top:64px;gap:24px}
+  .lp-h h2,.gsite .lp-sec .lp-h h2{font-size:clamp(30px,9vw,40px)}
+  .lp-lead{font-size:15px}
+  .lp-hero h1{font-size:clamp(38px,11.5vw,54px)}
+  .lp-hero-sub{font-size:15px}
+  .lp-hero-in{left:16px;right:16px}
+  /* bron paneli: sanalar ikki ustun, mehmonlar uch ustun */
+  .gsite .lp-search{grid-template-columns:repeat(6,minmax(0,1fr));margin-top:-36px}
+  .lp-search .ls-d{grid-column:span 3;padding:12px 14px}
+  .lp-search .ls-g{grid-column:span 2;padding:12px 10px;align-items:center;text-align:center}
+  .lp-search .ls-g:nth-of-type(5){border-right:0}
+  .lp-search .ls-d:nth-of-type(2){border-right:0}
+  .lp-search .ls-d>span,.lp-search .ls-g>span{font-size:9.5px;letter-spacing:.12em}
+  .lp-search input[type=date]{font-size:15px}
+  .lp-cnt{gap:4px}.lp-cnt button{width:24px;height:24px}.lp-cnt input{width:1.6em;font-size:16px}
+  .lp-go{grid-column:1/-1;padding:16px}
+  .gsite .lp-trust{font-size:12.5px}
+  .gsite .lp-trust li{padding:4px 10px}
+  /* xonalar: barmoq bilan suriladigan karusel */
+  .gsite .lp-rooms{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    margin-inline:-16px;padding:0 16px 6px;scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .gsite .lp-rooms::-webkit-scrollbar{display:none}
+  .gsite .lp-room{scroll-snap-align:start}
+  .lp-room figure{aspect-ratio:4/5}
+  .gsite .lp-room h3{font-size:26px}
+  .gsite .lp-offer{padding:20px 14px}
+  .gsite .lp-offer b{font-size:40px}
+  .lp-pic{aspect-ratio:4/3}
+  .gsite .lp-season h3{font-size:30px}
+  .lp-ev{aspect-ratio:4/5}
+  .lp-ev>div{padding:40px 18px 18px}
+  .gsite .clim{gap:3px;height:150px}
+  .gsite .clim-c b{font-size:9.5px}.gsite .clim-c small{font-size:9px}
+  .lp-quote{font-size:24px}
+  .lp-stats>div{padding:16px 0 16px 14px}
+  .gsite .rv p,.lp-empty{font-size:19px}
+  .gsite .g-auth-hero{padding:22px}
+}
+@media (max-width:370px){
+  .gsite.landing .g-top .tb-brand,.gsite.landing .g-top.scrolled .tb-brand{font-size:19px}
+  .gsite.landing .g-top .langs button{padding:4px 5px;font-size:11px}
+  .lp-search .ls-g{padding:10px 4px}
+}
+.nw{white-space:nowrap}
+@media (max-width:640px){
+  .gsite .lp-r{grid-template-columns:104px minmax(0,1fr);gap:14px;padding:16px 0}
+  .gsite .lp-r img{width:104px;height:84px}
+  .gsite .lp-r-main h3{font-size:24px}
+  .gsite .lp-r-price{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 12px;text-align:left}
+  .gsite .lp-r-price small:first-child{grid-column:1/-1}
+  .gsite .lp-r-price b{font-size:26px;grid-column:1}
+  .gsite .lp-r-price small:nth-of-type(2){grid-column:1}
+  .gsite .lp-r-price .lp-go{grid-column:2;grid-row:2/4;align-self:center}
+  .lp-rh h2{font-size:26px}
+}
+@media (max-width:640px){
+  .gsite:not(.landing) .g-top{flex-wrap:nowrap;gap:8px;padding-bottom:10px}
+  .gsite:not(.landing) .g-tag,.gsite .g-who b{display:none}
+  .gsite:not(.landing) .g-brand .tb-brand{font-size:21px}
+  .gsite:not(.landing) .g-right{gap:6px;flex-wrap:nowrap}
+  .gsite:not(.landing) .g-top .langs button{padding:5px 6px;font-size:11.5px}
+  .gsite:not(.landing) .g-curl select{padding:3px 2px;font-size:11.5px}
+  .gsite .g-who .av{width:28px;height:28px;font-size:11px}
+  .gsite #g-out{padding:5px 8px;font-size:12px}
+}
+@media (max-width:370px){.gsite:not(.landing) .g-curl{display:none}}
+@media (max-width:640px){
+  .gsite:not(.landing) .g-top .langs,.gsite:not(.landing) .g-right{flex:none}
+  .gsite:not(.landing) .g-brand{min-width:0;overflow:hidden}
+  .gsite:not(.landing) .g-brand .tb-brand{font-size:19px}
+  .gsite #g-out{font-size:0;width:32px;height:30px;padding:0;display:inline-grid;place-items:center}
+  .gsite #g-out::before{content:"";width:16px;height:16px;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10'/%3E%3C/svg%3E") center/contain no-repeat}
+}
 </style>
 
 <div class="gsite" id="gsite" hidden>
@@ -4720,7 +4799,7 @@ function lpResults() {
   const s = srch(), n = daysBetween(s.kel, s.ket);
   if (!(n > 0)) return `<p class="empty">${t('bron_bad_ket')}</p>`;
   const rows = roomTypes().map((r, i) => ({ i, r, q: quote({ ...s, tur: i }, 0) }));
-  return `<header class="lp-rh"><p class="lp-ey">${t('ey_avail')}</p><h2>${t('lp_results', { a: s.kel, b: s.ket, n })}</h2></header><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}" style="--d:${i}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
+  return `<header class="lp-rh"><p class="lp-ey">${t('ey_avail')}</p><h2>${t('lp_results', { a: `<span class="nw">${s.kel.split('-').reverse().join('.')}</span>`, b: `<span class="nw">${s.ket.split('-').reverse().join('.')}</span>`, n })}</h2></header><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}" style="--d:${i}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
       <div class="lp-r-main"><h3>${esc(r.nom)}</h3><p class="lp-facts">${r.m2} m²<i>·</i>${t('rm_kishi', { n: r.kishi })}<i>·</i>${esc(r.manzara)}</p>
       ${q.best ? `<span class="lp-tag">${t('of_' + q.best.k)} −${q.best.p}%</span>` : ''}${q.over ? `<span class="lp-tag bad">${t('qt_over', { n: r.kishi })}</span>` : ''}</div>
       <div class="lp-r-price"><small>${t('lp_total_n', { n })}</small><b>${money(q.total)}</b><small>${t('lp_per', { s: money(Math.round(q.total / n)) })}</small>

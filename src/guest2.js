@@ -111,7 +111,7 @@ function lpResults() {
   const s = srch(), n = daysBetween(s.kel, s.ket);
   if (!(n > 0)) return `<p class="empty">${t('bron_bad_ket')}</p>`;
   const rows = roomTypes().map((r, i) => ({ i, r, q: quote({ ...s, tur: i }, 0) }));
-  return `<header class="lp-rh"><p class="lp-ey">${t('ey_avail')}</p><h2>${t('lp_results', { a: s.kel, b: s.ket, n })}</h2></header><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}" style="--d:${i}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
+  return `<header class="lp-rh"><p class="lp-ey">${t('ey_avail')}</p><h2>${t('lp_results', { a: `<span class="nw">${s.kel.split('-').reverse().join('.')}</span>`, b: `<span class="nw">${s.ket.split('-').reverse().join('.')}</span>`, n })}</h2></header><div class="lp-res">${rows.map(({ i, r, q }) => `<article class="lp-r ${q.over ? 'over' : ''}" style="--d:${i}"><img src="${roomImg(r, i)}" alt="" loading="lazy">
       <div class="lp-r-main"><h3>${esc(r.nom)}</h3><p class="lp-facts">${r.m2} m²<i>·</i>${t('rm_kishi', { n: r.kishi })}<i>·</i>${esc(r.manzara)}</p>
       ${q.best ? `<span class="lp-tag">${t('of_' + q.best.k)} −${q.best.p}%</span>` : ''}${q.over ? `<span class="lp-tag bad">${t('qt_over', { n: r.kishi })}</span>` : ''}</div>
       <div class="lp-r-price"><small>${t('lp_total_n', { n })}</small><b>${money(q.total)}</b><small>${t('lp_per', { s: money(Math.round(q.total / n)) })}</small>
