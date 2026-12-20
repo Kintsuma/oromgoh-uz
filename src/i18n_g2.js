@@ -1,5 +1,15 @@
 /* ---- Raqobatchilardan olingan yangi bo'limlar: tarjimalar ---- */
 Object.assign(L.uz, {
+  nav_about: "Biz haqimizda", nav_rooms: "Xonalar", nav_amen: "Qulayliklar", nav_offers: "Takliflar", nav_gallery: "Galereya", nav_contact: "Aloqa",
+  about_h: "Tog'lar bag'ridagi oilaviy dam olish maskani", about_btn: "Xonalarni ko'rish", lp_night: "kecha",
+  ey_amen: "Qulayliklar", amen_h: "Dam olishingiz uchun hammasi bor", amen_lead: "Narxga kiradigan va qo'shimcha xizmatlar — barchasi bir joyda.",
+  am_pool: "Isitiladigan basseyn", am_pool_d: "Yil bo'yi ochiq, bolalar qismi bilan", am_spa: "SPA va sauna", am_spa_d: "Massaj, hammom, dam olish xonasi",
+  am_food: "Restoran", am_food_d: "Milliy va Yevropa taomlari, nonushta", am_hike: "Tog' sayrlari", am_hike_d: "Gid bilan yo'laklar va qayiqda sayr",
+  am_ski: "Chang'i va chana", am_ski_d: "Amirsoy va Beldersoy yaqinida, ijara bor", am_recep: "Qabulxona 24/7", am_recep_d: "Transfer, Wi‑Fi va bepul avtoturargoh",
+  ey_gallery: "Galereya", gal_h: "Oromgohdan lavhalar", gal_1: "Suv ombori bo'yi", gal_2: "Basseyn", gal_3: "Lyuks xona", gal_4: "Qishki mavsum", gal_5: "Restoran", gal_6: "SPA",
+  contact_h: "Bizni qanday topish mumkin", c_addr: "Manzil", c_addr_v: "Toshkent viloyati, Bo'stonliq tumani, Chorvoq suv ombori bo'yi", c_hours: "Qabulxona", c_hours_v: "Har kuni, 24 soat",
+  c_in: "Kirish / chiqish", c_in_v: "14:00 dan / 12:00 gacha", c_map: "Xaritada ochish", c_write: "Savol berish",
+  f_menu: "Menyu", f_guests: "Mehmonlarga", f_rights: "Barcha huquqlar himoyalangan",
   hero_ey: "Chorvoq suv ombori · Bo'stonliq tog'lari", lp_scroll: "Bron qilish", ey_about: "Oromgoh haqida", ey_avail: "Bo'sh xonalar va narxlar",
   intro_p: "Toshkentdan bir yarim soatlik yo'lda — tog'lar bag'rida, suv bo'yida. Yozda issiq basseyn va qayiqda sayr, qishda chang'i va kamin yonidagi oqshomlar.",
   st_road: "Toshkentdan", st_types: "xona va villa turi", st_terrace: "mehmonli terrasa", st_recep: "qabulxona",
@@ -45,6 +55,16 @@ Object.assign(L.uz, {
   h_gev: "Tadbir so'rovlari", h_gct: "Sovg'a sertifikatlari", h_grv: "Sharhlar (moderatsiya)", e_gev: "Tadbir so'rovi yo'q.", e_gct: "Sertifikat so'rovi yo'q.", e_grv: "Tekshiriladigan sharh yo'q."
 });
 Object.assign(L.ru, {
+  nav_about: "О нас", nav_rooms: "Номера", nav_amen: "Удобства", nav_offers: "Предложения", nav_gallery: "Галерея", nav_contact: "Контакты",
+  about_h: "Семейное место отдыха у подножия гор", about_btn: "Смотреть номера", lp_night: "ночь",
+  ey_amen: "Удобства", amen_h: "Всё для вашего отдыха", amen_lead: "Включённые и дополнительные услуги — всё в одном месте.",
+  am_pool: "Подогреваемый бассейн", am_pool_d: "Круглый год, с детской зоной", am_spa: "SPA и сауна", am_spa_d: "Массаж, хаммам, комната отдыха",
+  am_food: "Ресторан", am_food_d: "Национальная и европейская кухня, завтрак", am_hike: "Горные прогулки", am_hike_d: "Тропы с гидом и прогулки на лодке",
+  am_ski: "Лыжи и санки", am_ski_d: "Рядом Амирсой и Бельдерсай, прокат", am_recep: "Ресепшен 24/7", am_recep_d: "Трансфер, Wi‑Fi и бесплатная парковка",
+  ey_gallery: "Галерея", gal_h: "Кадры из Oromgoh", gal_1: "Берег водохранилища", gal_2: "Бассейн", gal_3: "Номер люкс", gal_4: "Зимний сезон", gal_5: "Ресторан", gal_6: "SPA",
+  contact_h: "Как нас найти", c_addr: "Адрес", c_addr_v: "Ташкентская обл., Бостанлыкский р-н, берег Чарвакского водохранилища", c_hours: "Ресепшен", c_hours_v: "Ежедневно, круглосуточно",
+  c_in: "Заезд / выезд", c_in_v: "с 14:00 / до 12:00", c_map: "Открыть на карте", c_write: "Задать вопрос",
+  f_menu: "Меню", f_guests: "Гостям", f_rights: "Все права защищены",
   hero_ey: "Чарвакское водохранилище · горы Бостанлыка", lp_scroll: "Забронировать", ey_about: "Об Oromgoh", ey_avail: "Свободные номера и цены",
   intro_p: "В полутора часах от Ташкента — у подножия гор, на берегу воды. Летом тёплый бассейн и прогулки на лодке, зимой лыжи и вечера у камина.",
   st_road: "от Ташкента", st_types: "типа номеров и вилл", st_terrace: "гостей на террасе", st_recep: "ресепшен",
@@ -90,6 +110,16 @@ Object.assign(L.ru, {
   h_gev: "Запросы на мероприятия", h_gct: "Подарочные сертификаты", h_grv: "Отзывы (модерация)", e_gev: "Запросов нет.", e_gct: "Заказов сертификатов нет.", e_grv: "Нет отзывов на проверку."
 });
 Object.assign(L.en, {
+  nav_about: "About", nav_rooms: "Rooms", nav_amen: "Amenities", nav_offers: "Offers", nav_gallery: "Gallery", nav_contact: "Contact",
+  about_h: "A family resort at the foot of the mountains", about_btn: "See the rooms", lp_night: "night",
+  ey_amen: "Amenities", amen_h: "Everything for your stay", amen_lead: "Included and extra services, all in one place.",
+  am_pool: "Heated pool", am_pool_d: "Open all year, with a kids' area", am_spa: "SPA and sauna", am_spa_d: "Massage, hammam, relaxation room",
+  am_food: "Restaurant", am_food_d: "Uzbek and European dishes, breakfast", am_hike: "Mountain walks", am_hike_d: "Guided trails and boat trips",
+  am_ski: "Skiing and sledging", am_ski_d: "Near Amirsoy and Beldersoy, rentals", am_recep: "24/7 reception", am_recep_d: "Transfer, Wi‑Fi and free parking",
+  ey_gallery: "Gallery", gal_h: "Moments at Oromgoh", gal_1: "Lakeside", gal_2: "Pool", gal_3: "Suite", gal_4: "Winter season", gal_5: "Restaurant", gal_6: "SPA",
+  contact_h: "How to find us", c_addr: "Address", c_addr_v: "Charvak Lake shore, Bostanliq district, Tashkent region", c_hours: "Reception", c_hours_v: "Every day, 24 hours",
+  c_in: "Check-in / out", c_in_v: "from 14:00 / until 12:00", c_map: "Open in maps", c_write: "Ask a question",
+  f_menu: "Menu", f_guests: "For guests", f_rights: "All rights reserved",
   hero_ey: "Charvak Lake · Bostanliq mountains", lp_scroll: "Book a stay", ey_about: "About Oromgoh", ey_avail: "Availability and prices",
   intro_p: "An hour and a half from Tashkent, at the foot of the mountains and by the water. A warm pool and boat trips in summer; skiing and fireside evenings in winter.",
   st_road: "from Tashkent", st_types: "room and villa types", st_terrace: "guests on the terrace", st_recep: "reception",

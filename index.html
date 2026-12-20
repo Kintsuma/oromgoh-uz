@@ -1020,12 +1020,101 @@ body:has(.gsite.landing){overflow-x:clip}
     -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10'/%3E%3C/svg%3E") center/contain no-repeat;
             mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10'/%3E%3C/svg%3E") center/contain no-repeat}
 }
+
+/* ---- menyu, qulayliklar, galereya, aloqa, footer (namunalar tuzilmasi bo'yicha) ---- */
+.lp-nav,.lp-cta,.lp-burger{display:none}
+.gsite.landing .lp-nav{display:flex;gap:clamp(14px,2.2vw,30px);margin-inline:auto;font-size:13px;font-weight:600;letter-spacing:.04em}
+.gsite.landing .lp-nav a{color:inherit;text-decoration:none;opacity:.88;position:relative;padding:6px 0}
+.gsite.landing .lp-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .4s var(--ease)}
+.gsite.landing .lp-nav a:hover{opacity:1}.gsite.landing .lp-nav a:hover::after,.gsite.landing .lp-nav a.on::after{transform:scaleX(1)}
+.gsite.landing .lp-cta{display:inline-flex;align-items:center;padding:9px 18px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1px solid currentColor;color:inherit;border-radius:2px;transition:background .3s,color .3s}
+.gsite.landing .lp-cta:hover{background:#fff;color:#1d2a2c}
+.gsite.landing .g-top.scrolled .lp-cta{background:var(--lapis);border-color:var(--lapis);color:var(--on-accent)}
+@media (max-width:1100px){.gsite.landing .g-curl{display:none}}
+@media (max-width:980px){
+  .gsite.landing .lp-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:38px;height:38px;border:0;background:none;color:inherit;cursor:pointer;padding:0 8px}
+  .lp-burger i{display:block;height:1.5px;background:currentColor;transition:transform .35s var(--ease),opacity .2s}
+  .lp-burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.lp-burger[aria-expanded="true"] i:nth-child(2){opacity:0}.lp-burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .gsite.landing .lp-nav{position:fixed;inset:64px 0 auto;flex-direction:column;gap:0;margin:0;padding:8px 20px 20px;background:var(--panel);color:var(--ink);box-shadow:0 20px 40px -20px rgba(0,0,0,.35);
+    transform:translateY(-12px);opacity:0;visibility:hidden;transition:opacity .3s,transform .4s var(--ease),visibility .3s;font-size:16px}
+  .gsite.landing .lp-nav.open{opacity:1;transform:none;visibility:visible}
+  .gsite.landing .lp-nav a{padding:14px 0;border-bottom:1px solid var(--line)}
+  .gsite.landing .lp-cta{display:none}
+}
+.lp-hc{text-align:center;justify-items:center;margin-inline:auto;grid-template-columns:1fr}
+.lp-hc .lp-k{display:none}.lp-hc .lp-lead{margin-inline:auto}
+/* biz haqimizda */
+.lp-about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.lp-col{position:relative;min-height:420px}
+.lp-col img{position:absolute;object-fit:cover;box-shadow:0 30px 60px -30px rgba(15,25,28,.45)}
+.lp-col img:first-child{left:0;top:0;width:62%;height:78%}
+.lp-col img:last-child{right:0;bottom:0;width:58%;height:64%;border:8px solid var(--bg)}
+.lp-about-t{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.lp-about-t h2{margin:0;font-size:clamp(32px,4vw,50px);line-height:1.06;font-weight:400}
+.lp-about-t p{margin:0;color:var(--muted);font-size:16px;max-width:52ch}
+.lp-btn{display:inline-flex;align-items:center;gap:12px;padding:14px 24px;background:var(--lapis);color:var(--on-accent);border:0;border-radius:2px;font:700 12px var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s}
+.lp-btn:hover{background:color-mix(in srgb,var(--lapis) 82%,#000)}.lp-btn:hover .arr{transform:translateX(5px)}
+.lp-btn.ghost{background:transparent;color:var(--lapis);border:1px solid var(--lapis)}
+.lp-about .lp-stats{width:100%;margin-top:8px}
+@media (max-width:820px){.lp-about{grid-template-columns:1fr}.lp-col{min-height:320px}}
+/* xona kartalari: panel ichida narx va tugma */
+.gsite .lp-room{background:var(--panel);box-shadow:0 1px 0 var(--line),0 24px 40px -36px rgba(15,25,28,.5);padding-bottom:18px;gap:10px}
+.gsite .lp-room h3,.gsite .lp-room .lp-facts,.gsite .lp-room .lp-row{margin-inline:18px}
+.lp-room .lp-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line)}
+.lp-row b{font-family:var(--display);font-size:22px;font-weight:500}.lp-row b small{font:500 12px var(--body);color:var(--muted)}
+.lp-row .lp-link{padding:4px 0}
+/* qulayliklar */
+.lp-amen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lp-am{display:flex;align-items:center;gap:16px;padding:20px;background:var(--panel);border:1px solid var(--line);transition:transform .45s var(--ease),box-shadow .45s,border-color .3s}
+.lp-am:hover{transform:translateY(-3px);border-color:var(--firuza);box-shadow:0 18px 30px -24px rgba(15,25,28,.5)}
+.lp-am img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.lp-am b{display:block;font-size:15px}.lp-am small{color:var(--muted);font-size:13px}
+@media (max-width:820px){.lp-amen{grid-template-columns:1fr 1fr}}@media (max-width:520px){.lp-amen{grid-template-columns:1fr}}
+/* galereya */
+.lp-gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:200px;gap:12px}
+.lp-gal figure{margin:0;overflow:hidden;position:relative}
+.lp-gal figure:nth-child(1){grid-column:span 2;grid-row:span 2}.lp-gal figure:nth-child(4){grid-row:span 2}
+.lp-gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.lp-gal figure:hover img{transform:scale(1.07)}
+.lp-gal figcaption{position:absolute;left:12px;bottom:10px;color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+@media (max-width:820px){.lp-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.lp-gal figure:nth-child(4){grid-row:span 1}}
+/* aloqa */
+.lp-contact{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--panel);border:1px solid var(--line)}
+.lp-contact>img{width:100%;height:100%;min-height:320px;object-fit:cover}
+.lp-ci{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:18px}
+.lp-ci h3{margin:0;font-size:34px;font-weight:400}
+.lp-ci dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:12px 18px;font-size:15px}
+.lp-ci dt{color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding-top:3px}
+.lp-ci dd{margin:0;user-select:all}
+.lp-ci .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:820px){.lp-contact{grid-template-columns:1fr}.lp-contact>img{min-height:220px}}
+/* footer */
+.lp-foot{margin-top:clamp(72px,10vw,120px);margin-inline:calc(50% - 50vw);background:#142427;color:#d9d3c7;padding:56px max(20px,calc(50vw - 600px)) 28px}
+.lp-foot-g{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.lp-foot .tb-brand{font-size:30px;color:#fff}.lp-foot .tb-brand span{color:#e7c99a}
+.lp-foot p{margin:12px 0 0;font-size:14px;opacity:.75;max-width:36ch}
+.lp-foot h4{margin:0 0 14px;font:700 11px var(--body);letter-spacing:.2em;text-transform:uppercase;color:#e7c99a}
+.lp-foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px}
+.lp-foot a{color:inherit;text-decoration:none;opacity:.85}.lp-foot a:hover{opacity:1;text-decoration:underline}
+.lp-foot-b{margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12.5px;opacity:.65}
+@media (max-width:820px){.lp-foot-g{grid-template-columns:1fr 1fr}}
+.gsite.landing .g-foot{display:none}
+.lp-col{min-height:520px}
+.lp-gal{grid-auto-rows:210px}
+.lp-gal figure:nth-child(1){grid-column:1/3;grid-row:1/3}.lp-gal figure:nth-child(2){grid-column:3;grid-row:1}.lp-gal figure:nth-child(3){grid-column:4;grid-row:1/3}
+.lp-gal figure:nth-child(4){grid-column:3;grid-row:2}.lp-gal figure:nth-child(5){grid-column:1/3;grid-row:3}.lp-gal figure:nth-child(6){grid-column:3/5;grid-row:3}
+@media (max-width:820px){.lp-gal{grid-auto-rows:150px}.lp-gal figure:nth-child(n){grid-column:auto;grid-row:auto}.lp-gal figure:nth-child(1){grid-column:1/3;grid-row:span 2}.lp-col{min-height:340px}}
+@media (max-width:820px){.lp-gal figure:nth-child(6){grid-column:1/3}}
+@media (max-width:520px){.lp-amen{grid-template-columns:1fr 1fr;gap:10px}.lp-am{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}.lp-am img{width:48px;height:48px}}
 </style>
 
 <div class="gsite" id="gsite" hidden>
   <header class="g-top">
     <div class="g-brand"><b class="tb-brand" id="g-logo">Oromgoh<span>.uz</span></b><span class="g-tag" data-t="g_tag"></span></div>
+    <nav class="lp-nav" id="lp-nav" aria-label="Menyu"><a href="#lp-about" data-t="nav_about"></a><a href="#lp-rooms" data-t="nav_rooms"></a><a href="#lp-amen" data-t="nav_amen"></a><a href="#lp-offers" data-t="nav_offers"></a><a href="#lp-gallery" data-t="nav_gallery"></a><a href="#lp-contact" data-t="nav_contact"></a></nav>
     <div class="g-right">
+      <a class="lp-cta" href="#lp-search" data-t="lp_book"></a>
+      <button type="button" class="lp-burger" id="lp-burger" aria-expanded="false" aria-controls="lp-nav" aria-label="Menyu"><i></i><i></i><i></i></button>
       <div class="langs" role="group" aria-label="Til / Язык / Language"><button type="button" data-lang="uz">UZ</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div>
       <label class="g-curl"><span class="sr" data-t="cur_l"></span><select id="g-cur" aria-label="Valyuta"><option value="UZS">UZS</option><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="RUB">RUB ₽</option></select></label>
       <span class="g-who" id="g-who" hidden><span class="av" id="g-who-av" aria-hidden="true"></span><b id="g-who-n"></b></span>
@@ -2647,6 +2736,16 @@ Object.assign(L.en, { img_hero: "Oromgoh.uz — on the shore of Charvak reservoi
 
 /* ---- Raqobatchilardan olingan yangi bo'limlar: tarjimalar ---- */
 Object.assign(L.uz, {
+  nav_about: "Biz haqimizda", nav_rooms: "Xonalar", nav_amen: "Qulayliklar", nav_offers: "Takliflar", nav_gallery: "Galereya", nav_contact: "Aloqa",
+  about_h: "Tog'lar bag'ridagi oilaviy dam olish maskani", about_btn: "Xonalarni ko'rish", lp_night: "kecha",
+  ey_amen: "Qulayliklar", amen_h: "Dam olishingiz uchun hammasi bor", amen_lead: "Narxga kiradigan va qo'shimcha xizmatlar — barchasi bir joyda.",
+  am_pool: "Isitiladigan basseyn", am_pool_d: "Yil bo'yi ochiq, bolalar qismi bilan", am_spa: "SPA va sauna", am_spa_d: "Massaj, hammom, dam olish xonasi",
+  am_food: "Restoran", am_food_d: "Milliy va Yevropa taomlari, nonushta", am_hike: "Tog' sayrlari", am_hike_d: "Gid bilan yo'laklar va qayiqda sayr",
+  am_ski: "Chang'i va chana", am_ski_d: "Amirsoy va Beldersoy yaqinida, ijara bor", am_recep: "Qabulxona 24/7", am_recep_d: "Transfer, Wi‑Fi va bepul avtoturargoh",
+  ey_gallery: "Galereya", gal_h: "Oromgohdan lavhalar", gal_1: "Suv ombori bo'yi", gal_2: "Basseyn", gal_3: "Lyuks xona", gal_4: "Qishki mavsum", gal_5: "Restoran", gal_6: "SPA",
+  contact_h: "Bizni qanday topish mumkin", c_addr: "Manzil", c_addr_v: "Toshkent viloyati, Bo'stonliq tumani, Chorvoq suv ombori bo'yi", c_hours: "Qabulxona", c_hours_v: "Har kuni, 24 soat",
+  c_in: "Kirish / chiqish", c_in_v: "14:00 dan / 12:00 gacha", c_map: "Xaritada ochish", c_write: "Savol berish",
+  f_menu: "Menyu", f_guests: "Mehmonlarga", f_rights: "Barcha huquqlar himoyalangan",
   hero_ey: "Chorvoq suv ombori · Bo'stonliq tog'lari", lp_scroll: "Bron qilish", ey_about: "Oromgoh haqida", ey_avail: "Bo'sh xonalar va narxlar",
   intro_p: "Toshkentdan bir yarim soatlik yo'lda — tog'lar bag'rida, suv bo'yida. Yozda issiq basseyn va qayiqda sayr, qishda chang'i va kamin yonidagi oqshomlar.",
   st_road: "Toshkentdan", st_types: "xona va villa turi", st_terrace: "mehmonli terrasa", st_recep: "qabulxona",
@@ -2692,6 +2791,16 @@ Object.assign(L.uz, {
   h_gev: "Tadbir so'rovlari", h_gct: "Sovg'a sertifikatlari", h_grv: "Sharhlar (moderatsiya)", e_gev: "Tadbir so'rovi yo'q.", e_gct: "Sertifikat so'rovi yo'q.", e_grv: "Tekshiriladigan sharh yo'q."
 });
 Object.assign(L.ru, {
+  nav_about: "О нас", nav_rooms: "Номера", nav_amen: "Удобства", nav_offers: "Предложения", nav_gallery: "Галерея", nav_contact: "Контакты",
+  about_h: "Семейное место отдыха у подножия гор", about_btn: "Смотреть номера", lp_night: "ночь",
+  ey_amen: "Удобства", amen_h: "Всё для вашего отдыха", amen_lead: "Включённые и дополнительные услуги — всё в одном месте.",
+  am_pool: "Подогреваемый бассейн", am_pool_d: "Круглый год, с детской зоной", am_spa: "SPA и сауна", am_spa_d: "Массаж, хаммам, комната отдыха",
+  am_food: "Ресторан", am_food_d: "Национальная и европейская кухня, завтрак", am_hike: "Горные прогулки", am_hike_d: "Тропы с гидом и прогулки на лодке",
+  am_ski: "Лыжи и санки", am_ski_d: "Рядом Амирсой и Бельдерсай, прокат", am_recep: "Ресепшен 24/7", am_recep_d: "Трансфер, Wi‑Fi и бесплатная парковка",
+  ey_gallery: "Галерея", gal_h: "Кадры из Oromgoh", gal_1: "Берег водохранилища", gal_2: "Бассейн", gal_3: "Номер люкс", gal_4: "Зимний сезон", gal_5: "Ресторан", gal_6: "SPA",
+  contact_h: "Как нас найти", c_addr: "Адрес", c_addr_v: "Ташкентская обл., Бостанлыкский р-н, берег Чарвакского водохранилища", c_hours: "Ресепшен", c_hours_v: "Ежедневно, круглосуточно",
+  c_in: "Заезд / выезд", c_in_v: "с 14:00 / до 12:00", c_map: "Открыть на карте", c_write: "Задать вопрос",
+  f_menu: "Меню", f_guests: "Гостям", f_rights: "Все права защищены",
   hero_ey: "Чарвакское водохранилище · горы Бостанлыка", lp_scroll: "Забронировать", ey_about: "Об Oromgoh", ey_avail: "Свободные номера и цены",
   intro_p: "В полутора часах от Ташкента — у подножия гор, на берегу воды. Летом тёплый бассейн и прогулки на лодке, зимой лыжи и вечера у камина.",
   st_road: "от Ташкента", st_types: "типа номеров и вилл", st_terrace: "гостей на террасе", st_recep: "ресепшен",
@@ -2737,6 +2846,16 @@ Object.assign(L.ru, {
   h_gev: "Запросы на мероприятия", h_gct: "Подарочные сертификаты", h_grv: "Отзывы (модерация)", e_gev: "Запросов нет.", e_gct: "Заказов сертификатов нет.", e_grv: "Нет отзывов на проверку."
 });
 Object.assign(L.en, {
+  nav_about: "About", nav_rooms: "Rooms", nav_amen: "Amenities", nav_offers: "Offers", nav_gallery: "Gallery", nav_contact: "Contact",
+  about_h: "A family resort at the foot of the mountains", about_btn: "See the rooms", lp_night: "night",
+  ey_amen: "Amenities", amen_h: "Everything for your stay", amen_lead: "Included and extra services, all in one place.",
+  am_pool: "Heated pool", am_pool_d: "Open all year, with a kids' area", am_spa: "SPA and sauna", am_spa_d: "Massage, hammam, relaxation room",
+  am_food: "Restaurant", am_food_d: "Uzbek and European dishes, breakfast", am_hike: "Mountain walks", am_hike_d: "Guided trails and boat trips",
+  am_ski: "Skiing and sledging", am_ski_d: "Near Amirsoy and Beldersoy, rentals", am_recep: "24/7 reception", am_recep_d: "Transfer, Wi‑Fi and free parking",
+  ey_gallery: "Gallery", gal_h: "Moments at Oromgoh", gal_1: "Lakeside", gal_2: "Pool", gal_3: "Suite", gal_4: "Winter season", gal_5: "Restaurant", gal_6: "SPA",
+  contact_h: "How to find us", c_addr: "Address", c_addr_v: "Charvak Lake shore, Bostanliq district, Tashkent region", c_hours: "Reception", c_hours_v: "Every day, 24 hours",
+  c_in: "Check-in / out", c_in_v: "from 14:00 / until 12:00", c_map: "Open in maps", c_write: "Ask a question",
+  f_menu: "Menu", f_guests: "For guests", f_rights: "All rights reserved",
   hero_ey: "Charvak Lake · Bostanliq mountains", lp_scroll: "Book a stay", ey_about: "About Oromgoh", ey_avail: "Availability and prices",
   intro_p: "An hour and a half from Tashkent, at the foot of the mountains and by the water. A warm pool and boat trips in summer; skiing and fireside evenings in winter.",
   st_road: "from Tashkent", st_types: "room and villa types", st_terrace: "guests on the terrace", st_recep: "reception",
@@ -4744,7 +4863,7 @@ const NEAR = [['near_dam', 5], ['near_amirsoy', 22], ['near_beldersoy', 24], ['n
 const CLIMATE = [3, 5, 11, 18, 23, 29, 32, 31, 26, 19, 11, 5];
 const HERO_IMGS = ['img/oromgoh.webp', 'img/basseyn.webp', 'img/qish.webp', 'img/spa.webp'];
 const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
-const lpHead = (k, ey, h, lead) => `<header class="lp-h" data-rv><span class="lp-k">${k}</span><p class="lp-ey">${t(ey)}</p><h2>${h}</h2>${lead ? `<p class="lp-lead">${lead}</p>` : ''}</header>`;
+ const lpHead = (k, ey, h, lead, c = 1) => `<header class="lp-h${c ? ' lp-hc' : ''}" data-rv><span class="lp-k">${k}</span><p class="lp-ey">${t(ey)}</p><h2>${h}</h2>${lead ? `<p class="lp-lead">${lead}</p>` : ''}</header>`;
 function gLanding(authHtml) {
   const s = srch(), types = roomTypes(), rev = KAT.sharhlar || [];
   const avg = rev.length ? (rev.reduce((a, r) => a + (+r.baho || 0), 0) / rev.length).toFixed(1) : null;
@@ -4770,29 +4889,44 @@ function gLanding(authHtml) {
     </form>
     <ul class="lp-trust" id="lp-book">${[['tr_cancel', 'M5 12l4 4 10-10'], ['tr_pay', 'M3 7h18v10H3zM3 11h18'], ['tr_kids', 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 21v-7l-2-4h12l-2 4v7'], ['tr_road', 'M4 20L10 4M20 20L14 4M12 6v2M12 11v2M12 16v2']].map(([k, d]) => `<li data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t(k)}</li>`).join('')}</ul>
     <section class="lp-sec lp-res-wrap" id="lp-results"></section>
-    <section class="lp-intro">
-      <div data-rv><p class="lp-ey">${t('ey_about')}</p><p class="lp-quote">${t('intro_p')}</p></div>
-      <dl class="lp-stats">${stats.map(([v, u, k]) => `<div data-rv><dt>${t(k)}</dt><dd><b data-count="${/^\d+$/.test(v) ? v : ''}">${v}</b>${u ? `<small>${u}</small>` : ''}</dd></div>`).join('')}</dl>
+    <section class="lp-sec lp-about" id="lp-about">
+      <div class="lp-col" data-rv><img src="img/qabulxona.webp" alt="" loading="lazy"><img src="img/sayr.webp" alt="" loading="lazy"></div>
+      <div class="lp-about-t" data-rv><p class="lp-ey">${t('ey_about')}</p><h2>${t('about_h')}</h2><p>${t('intro_p')}</p>
+        <dl class="lp-stats">${stats.map(([v, u, k]) => `<div><dt>${t(k)}</dt><dd><b data-count="${/^\d+$/.test(v) ? v : ''}">${v}</b>${u ? `<small>${u}</small>` : ''}</dd></div>`).join('')}</dl>
+        <a class="lp-btn" href="#lp-rooms">${t('about_btn')}${ARROW}</a></div>
     </section>
-    <section class="lp-sec">${lpHead('01', 'ey_rooms', t('lp_rooms'), t('rooms_lead'))}
+    <section class="lp-sec" id="lp-rooms">${lpHead('01', 'ey_rooms', t('lp_rooms'), t('rooms_lead'), 1)}
       <div class="lp-rooms">${types.map((r, i) => `<article class="lp-room" data-rv style="--d:${i}">
-        <figure><img src="${roomImg(r, i)}" alt="${esc(r.nom)}" loading="lazy"><figcaption>${t('lp_from', { s: money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000) })}</figcaption></figure>
+        <figure><img src="${roomImg(r, i)}" alt="${esc(r.nom)}" loading="lazy"></figure>
         <h3>${esc(r.nom)}</h3>
         <p class="lp-facts">${[r.m2 + ' m²', t('rm_kishi', { n: r.kishi }), esc(r.manzara)].join('<i>·</i>')}</p>
-        <button type="button" class="lp-link" data-lp-book="${i}">${t('lp_choose')}${ARROW}</button></article>`).join('')}</div></section>
-    <section class="lp-sec">${lpHead('02', 'ey_offers', t('lp_offers'))}
+        <div class="lp-row"><b>${money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000)} <small>/ ${t('lp_night')}</small></b><button type="button" class="lp-link" data-lp-book="${i}">${t('lp_book')}${ARROW}</button></div></article>`).join('')}</div></section>
+    <section class="lp-sec" id="lp-amen">${lpHead('', 'ey_amen', t('amen_h'), t('amen_lead'), 1)}
+      <div class="lp-amen">${[['basseyn', 'am_pool'], ['spa', 'am_spa'], ['taom', 'am_food'], ['sayr', 'am_hike'], ['qish', 'am_ski'], ['qabulxona', 'am_recep']].map(([im, k], i) => `<div class="lp-am" data-rv style="--d:${i % 3}"><img src="img/${im}.webp" alt="" loading="lazy"><div><b>${t(k)}</b><small>${t(k + '_d')}</small></div></div>`).join('')}</div></section>
+    <section class="lp-sec" id="lp-offers">${lpHead('02', 'ey_offers', t('lp_offers'), '', 1)}
       <div class="lp-offers">${OFFERS.map(o => [`−${o.p}%`, t('of_' + o.k), t('ofd_' + o.k)]).concat([[`0`, t('of_kids'), t('ofd_kids')]]).map(([b, h, d], i) => `<div class="lp-offer" data-rv style="--d:${i}"><b>${b}</b><span>${h}</span><small>${d}</small></div>`).join('')}</div></section>
     <section class="lp-sec">${lpHead('03', 'ey_seasons', t('ey_seasons_h'))}
       <div class="lp-split">${[['img/basseyn.webp', 'ss_yoz', 'ss_yoz_p'], ['img/qish.webp', 'ss_qish', 'ss_qish_p']].map(([src, h, p], i) => `<article class="lp-season${i ? ' rev' : ''}" data-rv>
         <div class="lp-pic" data-par><img src="${src}" alt="" loading="lazy"></div><div class="lp-txt"><span class="lp-k">${i ? 'II' : 'I'}</span><h3>${t(h)}</h3><p>${t(p)}</p></div></article>`).join('')}</div></section>
     <section class="lp-sec">${lpHead('04', 'ey_events', t('lp_events'), t('ev_how'))}
       <div class="lp-two">${[['img/banket.webp', 'ev_toy', 'ev_toy_p'], ['img/konferensiya.webp', 'ev_konf', 'ev_konf_p']].map(([src, h, p], i) => `<article class="lp-ev" data-rv style="--d:${i}"><img src="${src}" alt="" loading="lazy"><div><h3>${t(h)}</h3><p>${t(p)}</p></div></article>`).join('')}</div></section>
+    <section class="lp-sec" id="lp-gallery">${lpHead('', 'ey_gallery', t('gal_h'), '', 1)}
+      <div class="lp-gal">${[['oromgoh', 'gal_1'], ['basseyn', 'gal_2'], ['xona-lyuks', 'gal_3'], ['qish', 'gal_4'], ['taom', 'gal_5'], ['spa', 'gal_6']].map(([im, k], i) => `<figure data-rv style="--d:${i % 3}"><img src="img/${im}.webp" alt="${esc(t(k))}" loading="lazy"><figcaption>${t(k)}</figcaption></figure>`).join('')}</div></section>
     <section class="lp-sec">${lpHead('05', 'ey_reviews', t('lp_reviews') + (avg ? ` <span class="rv-avg">★ ${avg} · ${t('rv_count', { n: rev.length })}</span>` : ''))}
       ${rev.length ? `<div class="rv-list">${rev.slice(-6).reverse().map((r, i) => `<blockquote class="rv" data-rv style="--d:${i}"><b aria-label="${+r.baho || 0}/5">${'★'.repeat(+r.baho || 0)}${'☆'.repeat(5 - (+r.baho || 0))}</b><p>${esc(r.matn)}</p><footer>${esc(r.ism)} · ${esc(r.sana)}</footer></blockquote>`).join('')}</div>` : `<p class="lp-empty" data-rv>${t('rv_none')}</p>`}</section>
-    <section class="lp-sec">${lpHead('06', 'ey_place', t('lp_near'))}
-      <div class="lp-two"><ul class="near" data-rv>${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul>
+    <section class="lp-sec" id="lp-contact">${lpHead('06', 'ey_place', t('contact_h'), '', 1)}
+      <div class="lp-contact" data-rv><img src="img/oromgoh.webp" alt="" loading="lazy"><div class="lp-ci"><h3>Oromgoh<span style="color:var(--firuza)">.uz</span></h3>
+        <dl><dt>${t('c_addr')}</dt><dd>${t('c_addr_v')}</dd><dt>${t('c_hours')}</dt><dd>${t('c_hours_v')}</dd><dt>${t('c_in')}</dt><dd>${t('c_in_v')}</dd></dl>
+        <div class="acts"><a class="lp-btn" href="https://yandex.uz/maps/?text=${encodeURIComponent('Chorvoq suv ombori')}" target="_blank" rel="noopener">${t('c_map')}${ARROW}</a><a class="lp-btn ghost" href="#lp-auth">${t('c_write')}</a></div></div></div>
+      <div class="lp-two" style="margin-top:20px"><ul class="near" data-rv>${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul>
       <div data-rv><h3 class="lp-h3">${t('lp_climate')}</h3><div class="clim">${CLIMATE.map((v, i) => `<div class="clim-c"><i style="--h:${Math.max(6, v * 3)}px;--d:${i}"></i><b>${v}°</b><small>${(MONTHS_SHORT[LANG] || MONTHS_SHORT.uz)[i]}</small></div>`).join('')}</div><p class="hint">${t('clim_note')}</p></div></div></section>
-    <section class="lp-sec" id="lp-auth">${lpHead('07', 'ey_account', t('lp_account'), t('lp_account_p'))}<div data-rv>${authHtml}</div></section>`;
+    <section class="lp-sec" id="lp-auth">${lpHead('07', 'ey_account', t('lp_account'), t('lp_account_p'), 1)}<div data-rv>${authHtml}</div></section>
+    <footer class="lp-foot"><div class="lp-foot-g">
+      <div><b class="tb-brand">Oromgoh<span>.uz</span></b><p>${t('intro_p')}</p></div>
+      <div><h4>${t('f_menu')}</h4><ul>${[['lp-about', 'nav_about'], ['lp-rooms', 'nav_rooms'], ['lp-amen', 'nav_amen'], ['lp-gallery', 'nav_gallery']].map(([h, k]) => `<li><a href="#${h}">${t(k)}</a></li>`).join('')}</ul></div>
+      <div><h4>${t('f_guests')}</h4><ul><li><a href="#lp-search">${t('lp_book')}</a></li><li><a href="#lp-offers">${t('nav_offers')}</a></li><li><a href="#lp-auth">${t('ey_account')}</a></li></ul></div>
+      <div><h4>${t('nav_contact')}</h4><ul><li>${t('c_addr_v')}</li><li>${t('c_hours_v')}</li></ul></div>
+    </div><div class="lp-foot-b"><span>© ${new Date().getFullYear()} Oromgoh.uz</span><span>${t('f_rights')}</span></div></footer>`;
 }
 const MONTHS_SHORT = { uz: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'], ru: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
 function lpResults() {
@@ -4832,6 +4966,11 @@ function lpMotion() {
   clearInterval(LP_T); if (!rm) LP_T = setInterval(() => { if (!document.hidden && document.body.contains(H)) show(cur + 1); else if (!document.body.contains(H)) clearInterval(LP_T); }, 6500);
   dots.forEach((d, i) => d.onclick = () => { show(i); clearInterval(LP_T); if (!rm) LP_T = setInterval(() => show(cur + 1), 6500); });
   requestAnimationFrame(() => H.classList.add('ready'));
+  const nav = $('lp-nav'), bg = $('lp-burger');
+  if (bg && !bg.dataset.w) { bg.dataset.w = 1; bg.onclick = () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); bg.setAttribute('aria-expanded', String(o)); }; nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); } }); }
+  // faol bo'lim menyuda belgilanadi
+  const secs = ['lp-about', 'lp-rooms', 'lp-amen', 'lp-offers', 'lp-gallery', 'lp-contact'].map(id => $(id)).filter(Boolean);
+  if ('IntersectionObserver' in window) { const so = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' }); secs.forEach(x => so.observe(x)); }
   // paydo bo'lish
   const els = [...G.querySelectorAll('[data-rv], .clim, .lp-stats')];
   if (LP_IO) LP_IO.disconnect();

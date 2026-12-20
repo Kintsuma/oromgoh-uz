@@ -56,7 +56,7 @@ const NEAR = [['near_dam', 5], ['near_amirsoy', 22], ['near_beldersoy', 24], ['n
 const CLIMATE = [3, 5, 11, 18, 23, 29, 32, 31, 26, 19, 11, 5];
 const HERO_IMGS = ['img/oromgoh.webp', 'img/basseyn.webp', 'img/qish.webp', 'img/spa.webp'];
 const ARROW = '<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
-const lpHead = (k, ey, h, lead) => `<header class="lp-h" data-rv><span class="lp-k">${k}</span><p class="lp-ey">${t(ey)}</p><h2>${h}</h2>${lead ? `<p class="lp-lead">${lead}</p>` : ''}</header>`;
+ const lpHead = (k, ey, h, lead, c = 1) => `<header class="lp-h${c ? ' lp-hc' : ''}" data-rv><span class="lp-k">${k}</span><p class="lp-ey">${t(ey)}</p><h2>${h}</h2>${lead ? `<p class="lp-lead">${lead}</p>` : ''}</header>`;
 function gLanding(authHtml) {
   const s = srch(), types = roomTypes(), rev = KAT.sharhlar || [];
   const avg = rev.length ? (rev.reduce((a, r) => a + (+r.baho || 0), 0) / rev.length).toFixed(1) : null;
@@ -82,29 +82,44 @@ function gLanding(authHtml) {
     </form>
     <ul class="lp-trust" id="lp-book">${[['tr_cancel', 'M5 12l4 4 10-10'], ['tr_pay', 'M3 7h18v10H3zM3 11h18'], ['tr_kids', 'M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM8 21v-7l-2-4h12l-2 4v7'], ['tr_road', 'M4 20L10 4M20 20L14 4M12 6v2M12 11v2M12 16v2']].map(([k, d]) => `<li data-rv><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${t(k)}</li>`).join('')}</ul>
     <section class="lp-sec lp-res-wrap" id="lp-results"></section>
-    <section class="lp-intro">
-      <div data-rv><p class="lp-ey">${t('ey_about')}</p><p class="lp-quote">${t('intro_p')}</p></div>
-      <dl class="lp-stats">${stats.map(([v, u, k]) => `<div data-rv><dt>${t(k)}</dt><dd><b data-count="${/^\d+$/.test(v) ? v : ''}">${v}</b>${u ? `<small>${u}</small>` : ''}</dd></div>`).join('')}</dl>
+    <section class="lp-sec lp-about" id="lp-about">
+      <div class="lp-col" data-rv><img src="img/qabulxona.webp" alt="" loading="lazy"><img src="img/sayr.webp" alt="" loading="lazy"></div>
+      <div class="lp-about-t" data-rv><p class="lp-ey">${t('ey_about')}</p><h2>${t('about_h')}</h2><p>${t('intro_p')}</p>
+        <dl class="lp-stats">${stats.map(([v, u, k]) => `<div><dt>${t(k)}</dt><dd><b data-count="${/^\d+$/.test(v) ? v : ''}">${v}</b>${u ? `<small>${u}</small>` : ''}</dd></div>`).join('')}</dl>
+        <a class="lp-btn" href="#lp-rooms">${t('about_btn')}${ARROW}</a></div>
     </section>
-    <section class="lp-sec">${lpHead('01', 'ey_rooms', t('lp_rooms'), t('rooms_lead'))}
+    <section class="lp-sec" id="lp-rooms">${lpHead('01', 'ey_rooms', t('lp_rooms'), t('rooms_lead'), 1)}
       <div class="lp-rooms">${types.map((r, i) => `<article class="lp-room" data-rv style="--d:${i}">
-        <figure><img src="${roomImg(r, i)}" alt="${esc(r.nom)}" loading="lazy"><figcaption>${t('lp_from', { s: money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000) })}</figcaption></figure>
+        <figure><img src="${roomImg(r, i)}" alt="${esc(r.nom)}" loading="lazy"></figure>
         <h3>${esc(r.nom)}</h3>
         <p class="lp-facts">${[r.m2 + ' m²', t('rm_kishi', { n: r.kishi }), esc(r.manzara)].join('<i>·</i>')}</p>
-        <button type="button" class="lp-link" data-lp-book="${i}">${t('lp_choose')}${ARROW}</button></article>`).join('')}</div></section>
-    <section class="lp-sec">${lpHead('02', 'ey_offers', t('lp_offers'))}
+        <div class="lp-row"><b>${money(Math.round(soz().narx * r.k * mavsum().past / 1000) * 1000)} <small>/ ${t('lp_night')}</small></b><button type="button" class="lp-link" data-lp-book="${i}">${t('lp_book')}${ARROW}</button></div></article>`).join('')}</div></section>
+    <section class="lp-sec" id="lp-amen">${lpHead('', 'ey_amen', t('amen_h'), t('amen_lead'), 1)}
+      <div class="lp-amen">${[['basseyn', 'am_pool'], ['spa', 'am_spa'], ['taom', 'am_food'], ['sayr', 'am_hike'], ['qish', 'am_ski'], ['qabulxona', 'am_recep']].map(([im, k], i) => `<div class="lp-am" data-rv style="--d:${i % 3}"><img src="img/${im}.webp" alt="" loading="lazy"><div><b>${t(k)}</b><small>${t(k + '_d')}</small></div></div>`).join('')}</div></section>
+    <section class="lp-sec" id="lp-offers">${lpHead('02', 'ey_offers', t('lp_offers'), '', 1)}
       <div class="lp-offers">${OFFERS.map(o => [`−${o.p}%`, t('of_' + o.k), t('ofd_' + o.k)]).concat([[`0`, t('of_kids'), t('ofd_kids')]]).map(([b, h, d], i) => `<div class="lp-offer" data-rv style="--d:${i}"><b>${b}</b><span>${h}</span><small>${d}</small></div>`).join('')}</div></section>
     <section class="lp-sec">${lpHead('03', 'ey_seasons', t('ey_seasons_h'))}
       <div class="lp-split">${[['img/basseyn.webp', 'ss_yoz', 'ss_yoz_p'], ['img/qish.webp', 'ss_qish', 'ss_qish_p']].map(([src, h, p], i) => `<article class="lp-season${i ? ' rev' : ''}" data-rv>
         <div class="lp-pic" data-par><img src="${src}" alt="" loading="lazy"></div><div class="lp-txt"><span class="lp-k">${i ? 'II' : 'I'}</span><h3>${t(h)}</h3><p>${t(p)}</p></div></article>`).join('')}</div></section>
     <section class="lp-sec">${lpHead('04', 'ey_events', t('lp_events'), t('ev_how'))}
       <div class="lp-two">${[['img/banket.webp', 'ev_toy', 'ev_toy_p'], ['img/konferensiya.webp', 'ev_konf', 'ev_konf_p']].map(([src, h, p], i) => `<article class="lp-ev" data-rv style="--d:${i}"><img src="${src}" alt="" loading="lazy"><div><h3>${t(h)}</h3><p>${t(p)}</p></div></article>`).join('')}</div></section>
+    <section class="lp-sec" id="lp-gallery">${lpHead('', 'ey_gallery', t('gal_h'), '', 1)}
+      <div class="lp-gal">${[['oromgoh', 'gal_1'], ['basseyn', 'gal_2'], ['xona-lyuks', 'gal_3'], ['qish', 'gal_4'], ['taom', 'gal_5'], ['spa', 'gal_6']].map(([im, k], i) => `<figure data-rv style="--d:${i % 3}"><img src="img/${im}.webp" alt="${esc(t(k))}" loading="lazy"><figcaption>${t(k)}</figcaption></figure>`).join('')}</div></section>
     <section class="lp-sec">${lpHead('05', 'ey_reviews', t('lp_reviews') + (avg ? ` <span class="rv-avg">★ ${avg} · ${t('rv_count', { n: rev.length })}</span>` : ''))}
       ${rev.length ? `<div class="rv-list">${rev.slice(-6).reverse().map((r, i) => `<blockquote class="rv" data-rv style="--d:${i}"><b aria-label="${+r.baho || 0}/5">${'★'.repeat(+r.baho || 0)}${'☆'.repeat(5 - (+r.baho || 0))}</b><p>${esc(r.matn)}</p><footer>${esc(r.ism)} · ${esc(r.sana)}</footer></blockquote>`).join('')}</div>` : `<p class="lp-empty" data-rv>${t('rv_none')}</p>`}</section>
-    <section class="lp-sec">${lpHead('06', 'ey_place', t('lp_near'))}
-      <div class="lp-two"><ul class="near" data-rv>${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul>
+    <section class="lp-sec" id="lp-contact">${lpHead('06', 'ey_place', t('contact_h'), '', 1)}
+      <div class="lp-contact" data-rv><img src="img/oromgoh.webp" alt="" loading="lazy"><div class="lp-ci"><h3>Oromgoh<span style="color:var(--firuza)">.uz</span></h3>
+        <dl><dt>${t('c_addr')}</dt><dd>${t('c_addr_v')}</dd><dt>${t('c_hours')}</dt><dd>${t('c_hours_v')}</dd><dt>${t('c_in')}</dt><dd>${t('c_in_v')}</dd></dl>
+        <div class="acts"><a class="lp-btn" href="https://yandex.uz/maps/?text=${encodeURIComponent('Chorvoq suv ombori')}" target="_blank" rel="noopener">${t('c_map')}${ARROW}</a><a class="lp-btn ghost" href="#lp-auth">${t('c_write')}</a></div></div></div>
+      <div class="lp-two" style="margin-top:20px"><ul class="near" data-rv>${NEAR.map(([k, km]) => `<li><span>${t(k)}</span><b>${km < 2 ? t('near_here') : '≈ ' + km + ' km'}</b></li>`).join('')}</ul>
       <div data-rv><h3 class="lp-h3">${t('lp_climate')}</h3><div class="clim">${CLIMATE.map((v, i) => `<div class="clim-c"><i style="--h:${Math.max(6, v * 3)}px;--d:${i}"></i><b>${v}°</b><small>${(MONTHS_SHORT[LANG] || MONTHS_SHORT.uz)[i]}</small></div>`).join('')}</div><p class="hint">${t('clim_note')}</p></div></div></section>
-    <section class="lp-sec" id="lp-auth">${lpHead('07', 'ey_account', t('lp_account'), t('lp_account_p'))}<div data-rv>${authHtml}</div></section>`;
+    <section class="lp-sec" id="lp-auth">${lpHead('07', 'ey_account', t('lp_account'), t('lp_account_p'), 1)}<div data-rv>${authHtml}</div></section>
+    <footer class="lp-foot"><div class="lp-foot-g">
+      <div><b class="tb-brand">Oromgoh<span>.uz</span></b><p>${t('intro_p')}</p></div>
+      <div><h4>${t('f_menu')}</h4><ul>${[['lp-about', 'nav_about'], ['lp-rooms', 'nav_rooms'], ['lp-amen', 'nav_amen'], ['lp-gallery', 'nav_gallery']].map(([h, k]) => `<li><a href="#${h}">${t(k)}</a></li>`).join('')}</ul></div>
+      <div><h4>${t('f_guests')}</h4><ul><li><a href="#lp-search">${t('lp_book')}</a></li><li><a href="#lp-offers">${t('nav_offers')}</a></li><li><a href="#lp-auth">${t('ey_account')}</a></li></ul></div>
+      <div><h4>${t('nav_contact')}</h4><ul><li>${t('c_addr_v')}</li><li>${t('c_hours_v')}</li></ul></div>
+    </div><div class="lp-foot-b"><span>© ${new Date().getFullYear()} Oromgoh.uz</span><span>${t('f_rights')}</span></div></footer>`;
 }
 const MONTHS_SHORT = { uz: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'], ru: ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
 function lpResults() {
@@ -144,6 +159,11 @@ function lpMotion() {
   clearInterval(LP_T); if (!rm) LP_T = setInterval(() => { if (!document.hidden && document.body.contains(H)) show(cur + 1); else if (!document.body.contains(H)) clearInterval(LP_T); }, 6500);
   dots.forEach((d, i) => d.onclick = () => { show(i); clearInterval(LP_T); if (!rm) LP_T = setInterval(() => show(cur + 1), 6500); });
   requestAnimationFrame(() => H.classList.add('ready'));
+  const nav = $('lp-nav'), bg = $('lp-burger');
+  if (bg && !bg.dataset.w) { bg.dataset.w = 1; bg.onclick = () => { const o = !nav.classList.contains('open'); nav.classList.toggle('open', o); bg.setAttribute('aria-expanded', String(o)); }; nav.addEventListener('click', e => { if (e.target.closest('a')) { nav.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); } }); }
+  // faol bo'lim menyuda belgilanadi
+  const secs = ['lp-about', 'lp-rooms', 'lp-amen', 'lp-offers', 'lp-gallery', 'lp-contact'].map(id => $(id)).filter(Boolean);
+  if ('IntersectionObserver' in window) { const so = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) nav.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-45% 0px -50% 0px' }); secs.forEach(x => so.observe(x)); }
   // paydo bo'lish
   const els = [...G.querySelectorAll('[data-rv], .clim, .lp-stats')];
   if (LP_IO) LP_IO.disconnect();
